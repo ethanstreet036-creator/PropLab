@@ -1,0 +1,333 @@
+fetched,date,time,home,away,player,stat,line,over,under
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Darius Acuff,rebounds,3.5,2.23,1.62
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,De'Andre Hunter,rebounds,4.5,2.0,1.79
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Domantas Sabonis,rebounds,11.5,1.77,2.0
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Joel Embiid,rebounds,8.5,2.0,1.74
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,LeBron James,rebounds,6.5,2.0,1.78
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Precious Achiuwa,rebounds,7.5,2.18,1.68
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,VJ Edgecombe,rebounds,5.5,1.95,1.83
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Darius Acuff,threes,2.5,1.83,1.95
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,De'Andre Hunter,threes,1.5,1.82,1.95
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Jaylen Brown,threes,4.5,2.62,1.79
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Joel Embiid,threes,0.5,1.69,2.09
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Tyrese Maxey,threes,2.5,1.83,1.92
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,VJ Edgecombe,threes,1.5,1.74,2.03
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Zach LaVine,threes,2.5,2.0,1.77
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Jaylen Brown,rebounds,5.5,2.1,1.67
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Tyrese Maxey,rebounds,3.5,2.1,1.71
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Zach LaVine,rebounds,3.5,2.14,1.68
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Domantas Sabonis,threes,0.5,3.0,
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,LeBron James,threes,1.5,1.75,2.0
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Precious Achiuwa,threes,0.5,2.8,1.39
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Darius Acuff,assists,7.5,2.17,1.67
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,LeBron James,assists,6.5,2.0,1.78
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Tyrese Maxey,assists,5.5,2.0,1.76
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,VJ Edgecombe,assists,4.5,1.92,1.85
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Darius Acuff,points,24.5,1.98,1.83
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,De'Andre Hunter,points,13.5,1.97,1.81
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Domantas Sabonis,points,13.5,1.8,1.95
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Jaylen Brown,points,20.5,1.91,1.87
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Joel Embiid,points,22.5,1.83,1.91
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,LeBron James,points,19.5,2.0,1.8
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Precious Achiuwa,points,11.5,1.88,1.87
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Tyrese Maxey,points,26.5,1.83,1.89
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,VJ Edgecombe,points,14.5,1.83,1.93
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Zach LaVine,points,17.5,1.85,1.91
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,De'Andre Hunter,assists,1.5,1.69,2.08
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Domantas Sabonis,assists,3.5,1.77,2.0
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Jaylen Brown,assists,1.5,2.55,1.52
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Joel Embiid,assists,3.5,1.67,2.11
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Precious Achiuwa,assists,1.5,2.32,1.56
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Zach LaVine,assists,2.5,2.0,1.75
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Maxime Raynaud,points,6.5,1.9,1.91
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Maxime Raynaud,rebounds,4.5,1.92,1.83
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Maxime Raynaud,threes,0.5,3.03,
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Anfernee Simons,points,10.5,1.91,1.79
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Maxime Raynaud,assists,1.5,2.05,1.74
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Anfernee Simons,assists,1.5,2.27,1.62
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Anfernee Simons,rebounds,1.5,1.9,1.8
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Anfernee Simons,threes,2.5,2.31,1.57
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Gabe Vincent,points,4.5,1.91,1.76
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Malik Monk,points,11.5,2.17,1.31
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Gabe Vincent,threes,0.5,1.5,2.2
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Malik Monk,threes,1.5,2.16,1.59
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Malik Monk,assists,3.5,2.27,1.46
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Dean Wade,points,4.5,1.83,1.91
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Dean Wade,rebounds,4.5,2.0,1.73
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Dean Wade,threes,0.5,1.48,2.59
+2026-12-30 02:31,2026-12-30,03:00,Sacramento Kings,Philadelphia 76ers,Dean Wade,assists,2.5,5.25,
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Danny Wolf,assists,1.5,1.62,2.2
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Day'Ron Sharpe,assists,3.5,2.0,1.8
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Egor Demin,points,9.5,1.93,1.83
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Mikel Brown Jr.,rebounds,2.5,1.97,1.81
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Trey Murphy III,rebounds,3.5,1.65,2.15
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Julius Randle,rebounds,6.5,1.81,1.96
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Mikel Brown Jr.,points,17.5,1.9,1.87
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Danny Wolf,rebounds,5.5,2.06,1.72
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Julius Randle,threes,1.5,1.88,1.89
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Egor Demin,assists,2.5,2.25,1.61
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Julius Randle,assists,3.5,1.76,2.0
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Mikel Brown Jr.,assists,3.5,1.61,2.23
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Trey Murphy III,assists,2.5,2.15,1.65
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Danny Wolf,points,7.5,1.81,1.98
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Day'Ron Sharpe,points,9.5,1.97,1.8
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Julius Randle,points,20.5,1.83,1.92
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Trey Murphy III,points,15.5,1.91,1.83
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Day'Ron Sharpe,rebounds,8.5,2.0,1.77
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Egor Demin,rebounds,1.5,1.56,2.3
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Danny Wolf,threes,1.5,2.0,1.77
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Egor Demin,threes,1.5,1.87,1.9
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Mikel Brown Jr.,threes,2.5,1.87,1.9
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Trey Murphy III,threes,2.5,2.04,1.76
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Damian Lillard,assists,3.5,1.77,2.0
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Deni Avdija,assists,5.5,1.95,1.83
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Damian Lillard,points,17.5,1.83,1.94
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Deni Avdija,points,22.5,1.88,1.88
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Donovan Clingan,points,10.5,1.96,1.8
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Ja Morant,points,16.5,1.85,1.93
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Toumani Camara,points,12.5,1.89,1.88
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Damian Lillard,threes,2.5,1.77,2.01
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Deni Avdija,threes,1.5,1.83,1.97
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Toumani Camara,threes,2.5,1.8,2.0
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Donovan Clingan,assists,1.5,1.81,1.96
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Damian Lillard,rebounds,2.5,1.79,1.98
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Ja Morant,threes,1.5,2.05,1.74
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Donovan Clingan,threes,0.5,1.74,2.0
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Ja Morant,rebounds,3.5,2.25,1.6
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Ja Morant,assists,5.5,1.71,2.06
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Deni Avdija,rebounds,6.5,1.69,2.09
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Donovan Clingan,rebounds,10.5,2.05,1.72
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Toumani Camara,assists,1.5,1.75,2.0
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Toumani Camara,rebounds,4.5,1.8,1.97
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Day'Ron Sharpe,threes,0.5,2.87,1.38
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Jrue Holiday,assists,4.5,2.19,1.63
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Jrue Holiday,points,11.5,1.87,1.89
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Jrue Holiday,rebounds,3.5,1.76,2.0
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Jrue Holiday,threes,1.5,1.58,2.3
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Robert Williams III,points,5.5,1.85,1.93
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Robert Williams III,rebounds,6.5,2.0,1.8
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Scoot Henderson,points,8.5,1.89,1.83
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Scoot Henderson,threes,1.5,2.29,1.59
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Scoot Henderson,assists,1.5,1.95,1.17
+2026-12-30 02:31,2026-12-30,03:00,Portland Trail Blazers,Brooklyn Nets,Scoot Henderson,rebounds,1.5,1.75,2.02
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Alperen Sengun,rebounds,8.5,1.76,2.04
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Amen Thompson,rebounds,6.5,1.81,1.95
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Austin Reaves,rebounds,3.5,1.7,2.1
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Fred VanVleet,rebounds,2.5,1.91,1.85
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Jabari Smith Jr.,rebounds,5.5,1.69,2.1
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Jake LaRavia,rebounds,3.5,1.69,2.13
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Kevin Durant,rebounds,4.5,2.06,1.72
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Luka Dončić,rebounds,5.5,1.74,2.04
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Tari Eason,rebounds,4.5,1.54,1.67
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Walker Kessler,rebounds,10.5,1.8,1.95
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Alperen Sengun,threes,0.5,1.88,1.91
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Amen Thompson,threes,0.5,2.2,1.62
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Austin Reaves,threes,2.5,2.19,1.67
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Jabari Smith Jr.,threes,1.5,1.66,2.15
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Kevin Durant,threes,1.5,1.81,1.96
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Luka Dončić,threes,4.5,2.15,1.67
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Reed Sheppard,threes,1.5,1.68,2.05
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Matisse Thybulle,rebounds,2.5,2.08,1.7
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Marcus Smart,rebounds,2.5,2.0,1.83
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Fred VanVleet,threes,2.5,2.1,1.69
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Jake LaRavia,threes,0.5,1.62,2.22
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Marcus Smart,threes,1.5,2.3,1.57
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Matisse Thybulle,threes,1.5,2.48,1.51
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Tari Eason,threes,1.5,2.55,1.49
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Alperen Sengun,assists,6.5,1.88,1.87
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Amen Thompson,assists,3.5,2.15,1.66
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Austin Reaves,assists,5.5,2.2,1.64
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Fred VanVleet,assists,5.5,2.24,1.65
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Jabari Smith Jr.,assists,1.5,2.06,1.71
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Jake LaRavia,assists,1.5,1.87,1.87
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Kevin Durant,assists,3.5,1.95,1.83
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Luka Dončić,assists,6.5,1.74,2.03
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Marcus Smart,assists,2.5,1.78,2.0
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Matisse Thybulle,assists,2.5,5.75,
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Reed Sheppard,assists,1.5,1.57,2.31
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Tari Eason,assists,2.5,4.5,
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Walker Kessler,assists,1.5,1.83,1.91
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Alperen Sengun,points,21.5,1.88,1.87
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Amen Thompson,points,15.5,1.82,1.93
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Austin Reaves,points,24.5,1.91,1.83
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Fred VanVleet,points,11.5,1.91,1.85
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Jabari Smith Jr.,points,13.5,1.83,1.94
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Jake LaRavia,points,6.5,1.83,1.91
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Kevin Durant,points,21.5,1.93,1.82
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Luka Dončić,points,32.5,1.87,1.87
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Marcus Smart,points,7.5,1.91,1.87
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Matisse Thybulle,points,5.5,1.95,1.8
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Reed Sheppard,points,8.5,1.96,1.83
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Tari Eason,points,9.5,1.83,1.83
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Walker Kessler,points,10.5,1.88,1.88
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Reed Sheppard,rebounds,2.5,4.2,
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Quentin Grimes,points,8.5,1.83,1.98
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Quentin Grimes,rebounds,2.5,1.94,1.81
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Quentin Grimes,threes,1.5,2.37,1.54
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Quentin Grimes,assists,1.5,1.68,2.1
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Ziaire Williams,threes,0.5,1.5,2.5
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Ziaire Williams,points,5.5,1.86,1.91
+2026-12-30 03:22,2026-12-30,03:30,Los Angeles Lakers,Houston Rockets,Ziaire Williams,rebounds,2.5,2.4,1.54
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Ausar Thompson,assists,5.5,1.89,1.87
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Daniss Jenkins,assists,4.5,1.83,2.0
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Derik Queen,assists,2.5,2.4,1.53
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Duncan Robinson,assists,2.5,1.96,1.78
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Isaiah Joe,assists,2.5,1.68,2.05
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jalen Duren,assists,1.5,1.86,1.87
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jalen Green,assists,2.5,1.66,2.12
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jeremiah Fears,assists,4.5,1.98,1.93
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Kevin Huerter,assists,3.5,1.89,1.83
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Michael Porter Jr.,assists,1.5,1.56,2.3
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Paul Reed,assists,2.5,2.02,1.71
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Saddiq Bey,assists,1.5,1.87,2.0
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Zion Williamson,assists,2.5,1.79,1.93
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Ausar Thompson,points,12.5,1.97,1.8
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Daniss Jenkins,points,15.5,1.95,1.8
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Derik Queen,points,8.5,1.89,1.91
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Duncan Robinson,points,14.5,1.81,1.95
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Isaiah Joe,points,15.5,1.88,1.91
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jalen Duren,points,10.5,1.82,1.94
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jalen Green,points,14.5,1.79,1.94
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jeremiah Fears,points,13.5,1.88,1.89
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Kevin Huerter,points,10.5,2.0,1.79
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Michael Porter Jr.,points,17.5,1.95,1.79
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Paul Reed,points,13.5,1.92,1.85
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Saddiq Bey,points,10.5,1.95,1.79
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Zion Williamson,points,21.5,1.88,1.91
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Ausar Thompson,rebounds,8.5,1.83,1.89
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Daniss Jenkins,rebounds,3.5,2.0,1.79
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Derik Queen,rebounds,5.5,1.95,1.8
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Duncan Robinson,rebounds,2.5,1.91,1.83
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Isaiah Joe,rebounds,2.5,1.69,2.05
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jalen Duren,rebounds,6.5,1.8,2.0
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jalen Green,rebounds,2.5,1.63,2.17
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jeremiah Fears,rebounds,3.5,1.67,2.1
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Kevin Huerter,rebounds,3.5,2.11,1.66
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Michael Porter Jr.,rebounds,6.5,2.06,1.7
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Paul Reed,rebounds,8.5,2.02,1.72
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Saddiq Bey,rebounds,3.5,1.97,1.78
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Zion Williamson,rebounds,5.5,2.16,1.64
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Daniss Jenkins,threes,2.5,2.32,1.56
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Duncan Robinson,threes,3.5,2.35,1.55
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Isaiah Joe,threes,3.5,2.28,1.57
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jalen Green,threes,1.5,2.1,1.68
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Jeremiah Fears,threes,1.5,2.7,1.42
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Kevin Huerter,threes,1.5,1.95,1.8
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Michael Porter Jr.,threes,2.5,1.91,1.87
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Saddiq Bey,threes,1.5,1.85,1.88
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,DeAndre Jordan,rebounds,4.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Herb Jones,threes,0.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Herb Jones,rebounds,3.5,2.0,
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Derik Queen,threes,0.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:00,Detroit Pistons,New Orleans Pelicans,Zion Williamson,threes,0.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,AJ Dybantsa,rebounds,6.5,1.85,1.88
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Alexandre Sarr,rebounds,7.5,2.1,1.67
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Allen Graves,rebounds,5.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Bilal Coulibaly,rebounds,3.5,1.82,1.95
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Bub Carrington,rebounds,2.5,2.1,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Collin Murray-Boyles,rebounds,6.5,1.76,1.97
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Immanuel Quickley,rebounds,3.5,1.83,1.91
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Ja'Kobe Walter,rebounds,3.5,1.85,1.94
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Jakob Poeltl,rebounds,7.5,1.78,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Jamison Battle,rebounds,3.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Kyshawn George,rebounds,4.5,1.83,1.89
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,RJ Barrett,rebounds,5.5,1.71,2.04
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Trae Young,rebounds,2.5,1.73,2.02
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Tre Johnson,rebounds,2.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Will Riley,rebounds,3.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Alexandre Sarr,threes,1.5,2.15,1.62
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Bub Carrington,threes,1.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Immanuel Quickley,threes,2.5,1.95,1.85
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,RJ Barrett,threes,1.5,1.87,1.91
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Tre Johnson,threes,1.5,1.86,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Jamal Shead,rebounds,3.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,AJ Dybantsa,threes,1.5,2.51,1.5
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Allen Graves,threes,0.5,1.76,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Bilal Coulibaly,threes,0.5,1.54,2.32
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Collin Murray-Boyles,threes,0.5,2.0,1.77
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Ja'Kobe Walter,threes,1.5,1.62,2.2
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Jamal Shead,threes,0.5,1.54,2.16
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Jamison Battle,threes,1.5,2.0,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Kyshawn George,threes,1.5,1.68,2.08
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Trae Young,threes,2.5,2.33,1.56
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Will Riley,threes,0.5,1.54,2.16
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Collin Murray-Boyles,assists,2.5,1.59,2.22
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Immanuel Quickley,assists,7.5,2.0,1.75
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Jamal Shead,assists,5.5,1.67,2.1
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Kyshawn George,assists,3.5,1.71,2.05
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,RJ Barrett,assists,4.5,1.68,2.06
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Trae Young,assists,8.5,2.1,1.69
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,AJ Dybantsa,points,19.5,1.89,1.87
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Alexandre Sarr,points,12.5,1.85,1.95
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Allen Graves,points,9.5,2.6,
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Bilal Coulibaly,points,7.5,1.89,1.85
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Bub Carrington,points,4.5,1.41,
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Collin Murray-Boyles,points,15.5,1.88,1.93
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Immanuel Quickley,points,19.5,1.82,1.93
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Ja'Kobe Walter,points,10.5,1.81,1.95
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Jakob Poeltl,points,12.5,1.98,1.78
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Jamal Shead,points,8.5,1.83,1.91
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Jamison Battle,points,9.5,2.0,
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Kyshawn George,points,16.5,1.83,1.89
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,RJ Barrett,points,23.5,1.95,1.8
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Trae Young,points,18.5,1.92,1.88
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Tre Johnson,points,9.5,1.82,1.91
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Will Riley,points,8.5,1.74,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,AJ Dybantsa,assists,3.5,2.15,1.65
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Alexandre Sarr,assists,1.5,1.98,1.77
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Bilal Coulibaly,assists,1.5,2.52,1.47
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Ja'Kobe Walter,assists,1.5,1.78,2.0
+2026-12-30 03:41,2026-12-31,00:30,Toronto Raptors,Washington Wizards,Jakob Poeltl,assists,1.5,1.78,1.4
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Baylor Scheierman,assists,1.5,1.93,1.85
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Derrick White,assists,4.5,1.65,2.15
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Jayson Tatum,assists,6.5,1.85,1.94
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Neemias Queta,assists,1.5,1.54,2.35
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Paul George,assists,3.5,1.95,1.83
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Payton Pritchard,assists,4.5,1.9,1.87
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Baylor Scheierman,points,6.5,1.89,1.83
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Derrick White,points,14.5,1.92,1.87
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Jayson Tatum,points,27.5,1.88,1.87
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Jordan Walsh,points,5.5,1.92,1.87
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Mitchell Robinson,points,5.5,1.85,1.88
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Neemias Queta,points,11.5,1.93,1.87
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Paul George,points,18.5,1.93,1.82
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Payton Pritchard,points,14.5,1.87,1.95
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Baylor Scheierman,rebounds,3.5,1.72,2.05
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Derrick White,rebounds,3.5,1.74,2.0
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Jayson Tatum,rebounds,7.5,1.89,1.89
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Jordan Walsh,rebounds,3.5,1.88,1.86
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Mitchell Robinson,rebounds,6.5,1.79,1.98
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Neemias Queta,rebounds,7.5,1.76,2.02
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Paul George,rebounds,4.5,1.8,1.95
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Payton Pritchard,rebounds,2.5,1.67,2.15
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Baylor Scheierman,threes,1.5,2.4,1.53
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Derrick White,threes,2.5,2.15,1.64
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Jayson Tatum,threes,2.5,1.57,2.25
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Jordan Walsh,threes,0.5,1.63,2.17
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Paul George,threes,3.5,2.3,1.56
+2026-12-30 03:41,2026-12-31,01:00,Chicago Bulls,Boston Celtics,Payton Pritchard,threes,2.5,2.05,1.71
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Jalen Brunson,assists,6.5,1.93,1.87
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Josh Hart,assists,4.5,1.68,2.1
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Karl-Anthony Towns,assists,3.5,1.88,1.95
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Landry Shamet,assists,1.5,1.76,1.99
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Mikal Bridges,assists,2.5,1.57,2.28
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,OG Anunoby,assists,1.5,1.6,2.2
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Jalen Brunson,points,28.5,1.87,1.85
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Jose Alvarado,points,4.5,1.79,1.95
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Josh Hart,points,8.5,1.89,1.85
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Karl-Anthony Towns,points,20.5,1.91,1.91
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Landry Shamet,points,9.5,1.88,1.85
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Mikal Bridges,points,14.5,1.89,1.83
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,OG Anunoby,points,16.5,1.92,1.83
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Jalen Brunson,rebounds,3.5,2.32,1.56
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Josh Hart,rebounds,6.5,1.7,2.02
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Karl-Anthony Towns,rebounds,12.5,1.77,2.0
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Landry Shamet,rebounds,2.5,2.37,1.56
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Mikal Bridges,rebounds,3.5,1.87,1.88
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,OG Anunoby,rebounds,5.5,2.1,1.69
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Jalen Brunson,threes,2.5,2.22,1.61
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Josh Hart,threes,1.5,2.15,1.66
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Karl-Anthony Towns,threes,1.5,1.93,1.85
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Landry Shamet,threes,1.5,1.6,2.25
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,Mikal Bridges,threes,2.5,2.25,1.57
+2026-12-30 03:41,2026-12-31,02:00,Utah Jazz,New York Knicks,OG Anunoby,threes,2.5,2.2,1.61

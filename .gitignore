@@ -1,0 +1,12 @@
+# keys never go online
+*key*.txt
+*.txt
+!requirements.txt
+kaggle.json
+access_token
+# big or temporary files
+games/
+PlayerStatistics.csv*
+logs_old.csv
+logs_before_update.csv
+__pycache__/
