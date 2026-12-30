@@ -105,6 +105,8 @@ section[data-testid="stSidebar"] [data-testid="stExpander"] {border: none; backg
 .st-key-side_filters [data-testid="stMarkdownContainer"]:has(> table) {overflow-x: auto;}
 .st-key-side_filters table {font-size: 0.8rem;}
 .st-key-side_filters td, .st-key-side_filters th {padding: 3px 4px !important;}
+@media (min-width: 641px) {.st-key-view_switch {display: none;}}
+@media (max-width: 640px) {.st-key-view_switch {padding-left: 3.5rem;}}
 /* phones only: the PC layout is not touched */
 @media (max-width: 640px) {
     html {font-size: 13px !important;}  /* zoomed out by itself, so more fits across */
@@ -117,6 +119,24 @@ section[data-testid="stSidebar"] [data-testid="stExpander"] {border: none; backg
 }
 </style>
 """, unsafe_allow_html=True)
+
+# phones only: a switch to lay the page out like it is on a computer. It is kept in the web address.
+with st.container(key="view_switch"):
+    computer = st.toggle("Computer view", value=st.query_params.get("view") == "computer", key="computer_view")
+if computer:
+    st.query_params["view"] = "computer"
+    st.html("""<style>@media (max-width: 640px) {
+        html {font-size: 15px !important;}
+        [data-testid="stMain"] .block-container {zoom: 0.55;}
+        [data-testid="stMain"] [data-testid="stHorizontalBlock"] {flex-wrap: nowrap !important;}
+        [data-testid="stMain"] [data-testid="stColumn"] {min-width: 0 !important;}
+        [data-testid="stMain"] [data-testid="stWidgetLabel"] p {white-space: normal !important;}
+        /* the graph is measured by the browser, so it is put back to full size or it draws too narrow */
+        .st-key-graph {overflow-x: hidden; direction: ltr !important; zoom: 1.818;}
+        .st-key-graph [data-testid="stElementContainer"] {min-width: 0 !important;}
+    }</style>""")
+elif "view" in st.query_params:
+    del st.query_params["view"]
 
 
 @st.cache_data
@@ -860,7 +880,7 @@ def bigger(chart):
                             titleColor="#8b919e", gridColor="#1f232b", domain=False, ticks=False))
 
 
-def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, stat_name="", blue_name="", coming=None):
+def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, stat_name="", blue_name="", coming=None, small=False):
     """One bar per game: opponent underneath, the number inside the bar, and the line across."""
     data = pd.DataFrame({
         "game": games.date.dt.strftime("%d %b %y") + "|" + games.opponent.astype(str),
@@ -915,16 +935,16 @@ def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, st
         color=alt.Color("result:N", legend=None,
                         scale=alt.Scale(domain=["Over", "Under", "Next"], range=["#22a06b", "#c9474d", "#4b5160"])),
         tooltip=tips)
-    numbers = alt.Chart(data).mark_text(dy=-13, fontSize=13 if compact else 16, fontWeight=600, color="#ffffff",
+    numbers = alt.Chart(data).mark_text(dy=-13, fontSize=10 if small else 13 if compact else 16, fontWeight=600, color="#ffffff",
                                         stroke=None).encode(
         x=x, y=alt.datum(0), text="shown:N", tooltip=tips)  # inside the bar, near the bottom
     mark = alt.Chart(pd.DataFrame({"line": [line]})).mark_rule(
         color="#e5e7eb", strokeWidth=1.5, strokeDash=[6, 4]).encode(y="line:Q")
     chart = bars + mark + numbers
     if use_logos:
-        chart += alt.Chart(data).mark_image(width=24 if compact else 32, height=24 if compact else 32).encode(
+        chart += alt.Chart(data).mark_image(width=16 if small else 24 if compact else 32, height=16 if small else 24 if compact else 32).encode(
             x=x, y=alt.datum(bottom * 0.36), url="logo:N", tooltip=tips)
-        chart += alt.Chart(data).mark_text(fontSize=11 if compact else 13, color="#9aa0ad", lineBreak="\n").encode(
+        chart += alt.Chart(data).mark_text(fontSize=8 if small else 11 if compact else 13, color="#9aa0ad", lineBreak="\n").encode(
             x=x, y=alt.datum(bottom * 0.78), text="label:N")
     if ranks is not None:  # blue line: every opponent's defense rank, on its own 1-30 scale
         data["rank"] = data.opponent.map(ranks)
@@ -936,12 +956,14 @@ def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, st
         blue = alt.Chart(ranked).encode(
             x=x, y=alt.Y("rank:Q", scale=alt.Scale(domain=[low, low + span], nice=False),
                          axis=alt.Axis(orient="right", values=[1, 5, 10, 15, 20, 25, 30], grid=False,
-                                       title="Defense rank (30 = softest)", titleColor="#7c93b8",
+                                       title=None if small else "Defense rank (30 = softest)", titleColor="#7c93b8",
                                        labelColor="#7c93b8")),
             tooltip=tips)
         dots = blue.mark_line(color="#7c93b8", strokeWidth=1.5, opacity=0.8,
                               point=alt.OverlayMarkDef(fill="#7c93b8", size=28))
         chart = alt.layer(chart, dots).resolve_scale(y="independent")
+    if small:  # a phone showing the computer layout: little room beside the filters
+        return bigger(chart.properties(height=360))
     if compact:  # narrow bars packed close together
         return bigger(chart.properties(height=380, width=alt.Step(30)))
     return bigger(chart.properties(height=540))
@@ -1740,7 +1762,9 @@ def player_page(df, modified, z):
                 ranks = table["rank"].astype(int).to_dict()
                 ranked_on = choice.lower() + " (all positions)"
         with graph_here:
-            drawn = games.tail(40 if focus else 30)
+            # computer view on a phone has less room for bars, so it draws the latest 10
+            small = bool(st.session_state.get("computer_view"))
+            drawn = games.tail(10 if small else 40 if focus else 30)
             coming = next_opponent(team)  # one more slot at the end for the game still to be played
             # on a phone each game keeps a readable width and the graph swipes sideways
             st.html(f"<style>@media (max-width: 640px) {{.st-key-graph [data-testid='stElementContainer'] "
@@ -1748,9 +1772,9 @@ def player_page(df, modified, z):
             st.container(key="graph").altair_chart(line_chart(drawn, stat, line, compact, ranks,
                                        span_ranks(modified, position, stat, span_games()), label,
                                        choice if show_rank and choices[choice] != ("stat", label) else "",
-                                       coming),
-                            width="content" if compact else "stretch")
-        words = (f"Last {len(games.tail(30))} matching games, oldest on the left. "
+                                       coming, small),
+                            width="content" if compact and not small else "stretch")
+        words = (f"Last {len(drawn)} matching games, oldest on the left. "
                  f"Green is over {line:g}, red is at or under.")
         if coming:
             words += " The grey bar with ? is his next game."
