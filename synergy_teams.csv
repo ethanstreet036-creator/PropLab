@@ -1,0 +1,331 @@
+full_name,playtype,GP,Points,year
+Minnesota Timberwolves,oreb,34,202,2027
+Washington Wizards,oreb,33,202,2027
+Memphis Grizzlies,oreb,33,200,2027
+Cleveland Cavaliers,oreb,33,194,2027
+Houston Rockets,oreb,32,193,2027
+Toronto Raptors,oreb,32,192,2027
+New York Knicks,misc,32,156,2027
+Dallas Mavericks,oreb,30,192,2027
+Brooklyn Nets,oreb,33,178,2027
+Atlanta Hawks,oreb,30,182,2027
+Miami Heat,oreb,33,182,2027
+Boston Celtics,oreb,30,175,2027
+Charlotte Hornets,oreb,32,168,2027
+Orlando Magic,oreb,32,151,2027
+Brooklyn Nets,misc,33,168,2027
+San Antonio Spurs,oreb,33,211,2027
+New York Knicks,oreb,32,191,2027
+Philadelphia 76ers,oreb,32,214,2027
+Oklahoma City Thunder,oreb,33,238,2027
+Denver Nuggets,oreb,31,216,2027
+Portland Trail Blazers,misc,32,155,2027
+Charlotte Hornets,cut,32,284,2027
+Minnesota Timberwolves,cut,34,283,2027
+Oklahoma City Thunder,cut,33,276,2027
+Sacramento Kings,cut,31,250,2027
+Boston Celtics,cut,30,231,2027
+Los Angeles Lakers,oreb,33,266,2027
+Detroit Pistons,oreb,31,256,2027
+New Orleans Pelicans,oreb,34,254,2027
+Indiana Pacers,oreb,33,249,2027
+Phoenix Suns,oreb,32,234,2027
+Utah Jazz,oreb,33,233,2027
+Chicago Bulls,oreb,32,233,2027
+Sacramento Kings,oreb,31,225,2027
+Portland Trail Blazers,oreb,32,218,2027
+Golden State Warriors,oreb,33,217,2027
+Milwaukee Bucks,oreb,34,217,2027
+LA Clippers,oreb,32,216,2027
+Toronto Raptors,misc,32,155,2027
+Toronto Raptors,post,32,113,2027
+Charlotte Hornets,misc,32,144,2027
+Philadelphia 76ers,misc,32,84,2027
+Oklahoma City Thunder,misc,33,82,2027
+Dallas Mavericks,misc,30,81,2027
+Chicago Bulls,post,32,195,2027
+Indiana Pacers,post,33,171,2027
+New Orleans Pelicans,post,34,161,2027
+Atlanta Hawks,post,30,152,2027
+Golden State Warriors,misc,33,90,2027
+Cleveland Cavaliers,post,33,149,2027
+LA Clippers,post,32,135,2027
+Utah Jazz,post,33,131,2027
+Milwaukee Bucks,post,34,126,2027
+Charlotte Hornets,post,32,122,2027
+Detroit Pistons,post,31,121,2027
+Philadelphia 76ers,post,32,118,2027
+New York Knicks,post,32,117,2027
+Sacramento Kings,post,31,135,2027
+Denver Nuggets,misc,31,91,2027
+Indiana Pacers,misc,33,92,2027
+San Antonio Spurs,misc,33,100,2027
+Minnesota Timberwolves,misc,34,141,2027
+Utah Jazz,misc,33,138,2027
+Washington Wizards,misc,33,133,2027
+Los Angeles Lakers,misc,33,127,2027
+Memphis Grizzlies,misc,33,122,2027
+Milwaukee Bucks,misc,34,121,2027
+Orlando Magic,misc,32,120,2027
+Chicago Bulls,misc,32,119,2027
+New Orleans Pelicans,misc,34,115,2027
+Cleveland Cavaliers,misc,33,114,2027
+Miami Heat,misc,33,111,2027
+Detroit Pistons,misc,31,111,2027
+Atlanta Hawks,misc,30,109,2027
+Boston Celtics,misc,30,109,2027
+Houston Rockets,misc,32,106,2027
+Sacramento Kings,misc,31,103,2027
+LA Clippers,misc,32,102,2027
+Phoenix Suns,misc,32,145,2027
+New York Knicks,cut,32,289,2027
+Orlando Magic,off_screen,32,161,2027
+Dallas Mavericks,cut,30,292,2027
+Memphis Grizzlies,off_screen,33,118,2027
+Brooklyn Nets,off_screen,33,117,2027
+Boston Celtics,off_screen,30,117,2027
+San Antonio Spurs,off_screen,33,116,2027
+Atlanta Hawks,off_screen,30,115,2027
+Dallas Mavericks,off_screen,30,106,2027
+Philadelphia 76ers,off_screen,32,88,2027
+San Antonio Spurs,hand_off,33,246,2027
+Portland Trail Blazers,hand_off,32,239,2027
+New Orleans Pelicans,hand_off,34,222,2027
+Milwaukee Bucks,hand_off,34,221,2027
+Washington Wizards,hand_off,33,211,2027
+Orlando Magic,hand_off,32,206,2027
+Memphis Grizzlies,hand_off,33,204,2027
+Boston Celtics,hand_off,30,194,2027
+Charlotte Hornets,hand_off,32,194,2027
+Indiana Pacers,hand_off,33,187,2027
+Houston Rockets,off_screen,32,118,2027
+Cleveland Cavaliers,hand_off,33,185,2027
+Cleveland Cavaliers,off_screen,33,121,2027
+Toronto Raptors,off_screen,32,124,2027
+Golden State Warriors,post,33,107,2027
+Miami Heat,off_screen,33,160,2027
+Milwaukee Bucks,off_screen,34,160,2027
+New Orleans Pelicans,off_screen,34,156,2027
+Detroit Pistons,off_screen,31,143,2027
+Indiana Pacers,off_screen,33,142,2027
+Oklahoma City Thunder,off_screen,33,141,2027
+Charlotte Hornets,off_screen,32,141,2027
+Minnesota Timberwolves,off_screen,34,141,2027
+Phoenix Suns,off_screen,32,140,2027
+Washington Wizards,off_screen,33,137,2027
+LA Clippers,off_screen,32,132,2027
+Portland Trail Blazers,off_screen,32,130,2027
+Denver Nuggets,off_screen,31,130,2027
+Los Angeles Lakers,off_screen,33,128,2027
+Sacramento Kings,off_screen,31,128,2027
+New York Knicks,off_screen,32,126,2027
+Golden State Warriors,off_screen,33,124,2027
+Orlando Magic,cut,32,292,2027
+Minnesota Timberwolves,hand_off,34,175,2027
+Miami Heat,hand_off,33,172,2027
+Cleveland Cavaliers,cut,33,337,2027
+LA Clippers,cut,32,335,2027
+New Orleans Pelicans,cut,34,332,2027
+Indiana Pacers,cut,33,328,2027
+Phoenix Suns,cut,32,328,2027
+Memphis Grizzlies,cut,33,326,2027
+Philadelphia 76ers,cut,32,326,2027
+Washington Wizards,cut,33,324,2027
+Miami Heat,cut,33,324,2027
+Chicago Bulls,cut,32,322,2027
+Houston Rockets,cut,32,319,2027
+Atlanta Hawks,cut,30,314,2027
+Detroit Pistons,cut,31,310,2027
+Utah Jazz,cut,33,308,2027
+Portland Trail Blazers,cut,32,304,2027
+San Antonio Spurs,cut,33,297,2027
+Toronto Raptors,cut,32,294,2027
+Golden State Warriors,cut,33,340,2027
+Philadelphia 76ers,hand_off,32,174,2027
+Denver Nuggets,cut,31,346,2027
+Los Angeles Lakers,cut,33,355,2027
+Phoenix Suns,hand_off,32,164,2027
+Utah Jazz,hand_off,33,164,2027
+Oklahoma City Thunder,hand_off,33,161,2027
+Golden State Warriors,hand_off,33,160,2027
+New York Knicks,hand_off,32,158,2027
+Houston Rockets,hand_off,32,155,2027
+Denver Nuggets,hand_off,31,155,2027
+Sacramento Kings,hand_off,31,145,2027
+Detroit Pistons,hand_off,31,145,2027
+Chicago Bulls,hand_off,32,142,2027
+Dallas Mavericks,hand_off,30,137,2027
+LA Clippers,hand_off,32,134,2027
+Atlanta Hawks,hand_off,30,131,2027
+Toronto Raptors,hand_off,32,128,2027
+Brooklyn Nets,hand_off,33,115,2027
+Los Angeles Lakers,hand_off,33,111,2027
+Brooklyn Nets,cut,33,356,2027
+Milwaukee Bucks,cut,34,353,2027
+Dallas Mavericks,post,30,105,2027
+Golden State Warriors,spot,33,973,2027
+Phoenix Suns,post,32,105,2027
+Memphis Grizzlies,pr_ball,33,594,2027
+Charlotte Hornets,pr_ball,32,593,2027
+San Antonio Spurs,pr_ball,33,593,2027
+Houston Rockets,pr_ball,32,582,2027
+Milwaukee Bucks,pr_ball,34,575,2027
+Philadelphia 76ers,pr_ball,32,571,2027
+Sacramento Kings,pr_ball,31,564,2027
+Washington Wizards,pr_ball,33,594,2027
+Oklahoma City Thunder,pr_ball,33,559,2027
+Toronto Raptors,pr_ball,32,551,2027
+Orlando Magic,pr_ball,32,529,2027
+LA Clippers,pr_ball,32,528,2027
+Phoenix Suns,pr_ball,32,522,2027
+New Orleans Pelicans,pr_ball,34,506,2027
+Miami Heat,pr_ball,33,480,2027
+Cleveland Cavaliers,pr_ball,33,463,2027
+Portland Trail Blazers,pr_ball,32,556,2027
+Minnesota Timberwolves,pr_ball,34,668,2027
+Utah Jazz,pr_ball,33,715,2027
+Minnesota Timberwolves,spot,34,714,2027
+Boston Celtics,spot,30,939,2027
+LA Clippers,spot,32,936,2027
+New Orleans Pelicans,spot,34,934,2027
+Dallas Mavericks,spot,30,927,2027
+Sacramento Kings,spot,31,913,2027
+Memphis Grizzlies,spot,33,913,2027
+Atlanta Hawks,spot,30,878,2027
+Phoenix Suns,spot,32,877,2027
+Orlando Magic,spot,32,868,2027
+Chicago Bulls,spot,32,855,2027
+Philadelphia 76ers,spot,32,834,2027
+San Antonio Spurs,spot,33,826,2027
+Detroit Pistons,spot,31,817,2027
+Utah Jazz,spot,33,810,2027
+Portland Trail Blazers,spot,32,801,2027
+Houston Rockets,spot,32,779,2027
+Charlotte Hornets,spot,32,776,2027
+Los Angeles Lakers,pr_ball,33,449,2027
+Atlanta Hawks,pr_ball,30,445,2027
+Dallas Mavericks,pr_ball,30,430,2027
+Denver Nuggets,pr_ball,31,429,2027
+Washington Wizards,tran,33,698,2027
+Miami Heat,tran,33,681,2027
+Phoenix Suns,tran,32,664,2027
+Portland Trail Blazers,tran,32,659,2027
+Dallas Mavericks,tran,30,649,2027
+Charlotte Hornets,tran,32,642,2027
+Indiana Pacers,tran,33,635,2027
+Memphis Grizzlies,tran,33,630,2027
+Oklahoma City Thunder,tran,33,628,2027
+Orlando Magic,tran,32,624,2027
+Detroit Pistons,tran,31,578,2027
+New York Knicks,tran,32,575,2027
+Boston Celtics,tran,30,571,2027
+Atlanta Hawks,tran,30,570,2027
+San Antonio Spurs,tran,33,569,2027
+Toronto Raptors,tran,32,561,2027
+Chicago Bulls,off_screen,32,166,2027
+LA Clippers,tran,32,707,2027
+Indiana Pacers,spot,33,964,2027
+Sacramento Kings,tran,31,708,2027
+Houston Rockets,tran,32,715,2027
+Chicago Bulls,pr_ball,32,428,2027
+Indiana Pacers,pr_ball,33,425,2027
+Golden State Warriors,pr_ball,33,418,2027
+Detroit Pistons,pr_ball,31,416,2027
+Brooklyn Nets,pr_ball,33,412,2027
+Boston Celtics,pr_ball,30,403,2027
+New York Knicks,pr_ball,32,389,2027
+Milwaukee Bucks,tran,34,854,2027
+New Orleans Pelicans,tran,34,841,2027
+Utah Jazz,tran,33,840,2027
+Golden State Warriors,tran,33,826,2027
+Cleveland Cavaliers,tran,33,812,2027
+Minnesota Timberwolves,tran,34,805,2027
+Los Angeles Lakers,tran,33,791,2027
+Brooklyn Nets,tran,33,777,2027
+Chicago Bulls,tran,32,763,2027
+Philadelphia 76ers,tran,32,752,2027
+Denver Nuggets,tran,31,710,2027
+Washington Wizards,post,33,105,2027
+Brooklyn Nets,spot,33,966,2027
+New York Knicks,spot,32,970,2027
+Washington Wizards,pr_roll,33,248,2027
+LA Clippers,pr_roll,32,246,2027
+Indiana Pacers,pr_roll,33,236,2027
+Golden State Warriors,pr_roll,33,235,2027
+Orlando Magic,pr_roll,32,231,2027
+Milwaukee Bucks,pr_roll,34,228,2027
+Philadelphia 76ers,pr_roll,32,218,2027
+New Orleans Pelicans,pr_roll,34,250,2027
+Chicago Bulls,pr_roll,32,214,2027
+Phoenix Suns,pr_roll,32,210,2027
+Memphis Grizzlies,pr_roll,33,210,2027
+Cleveland Cavaliers,pr_roll,33,201,2027
+Utah Jazz,pr_roll,33,200,2027
+Detroit Pistons,pr_roll,31,199,2027
+Denver Nuggets,pr_roll,31,199,2027
+Portland Trail Blazers,pr_roll,32,195,2027
+Houston Rockets,pr_roll,32,211,2027
+New York Knicks,pr_roll,32,251,2027
+Toronto Raptors,pr_roll,32,253,2027
+San Antonio Spurs,pr_roll,33,253,2027
+Oklahoma City Thunder,post,33,104,2027
+Houston Rockets,post,32,104,2027
+Brooklyn Nets,post,33,103,2027
+Miami Heat,post,33,99,2027
+Portland Trail Blazers,post,32,97,2027
+Minnesota Timberwolves,post,34,96,2027
+Boston Celtics,post,30,91,2027
+Memphis Grizzlies,post,33,86,2027
+Denver Nuggets,post,31,81,2027
+Orlando Magic,post,32,81,2027
+Los Angeles Lakers,post,33,64,2027
+San Antonio Spurs,post,33,41,2027
+Sacramento Kings,pr_roll,31,292,2027
+Brooklyn Nets,pr_roll,33,274,2027
+Minnesota Timberwolves,pr_roll,34,272,2027
+Miami Heat,pr_roll,33,262,2027
+Atlanta Hawks,pr_roll,30,255,2027
+Oklahoma City Thunder,pr_roll,33,190,2027
+Los Angeles Lakers,pr_roll,33,178,2027
+Dallas Mavericks,pr_roll,30,173,2027
+Charlotte Hornets,pr_roll,32,166,2027
+New York Knicks,iso,32,181,2027
+Philadelphia 76ers,iso,32,181,2027
+Portland Trail Blazers,iso,32,178,2027
+Los Angeles Lakers,iso,33,177,2027
+Orlando Magic,iso,32,171,2027
+Minnesota Timberwolves,iso,34,170,2027
+Oklahoma City Thunder,iso,33,161,2027
+Washington Wizards,iso,33,161,2027
+Utah Jazz,iso,33,152,2027
+Boston Celtics,iso,30,146,2027
+Oklahoma City Thunder,spot,33,1085,2027
+Miami Heat,spot,33,1055,2027
+Cleveland Cavaliers,spot,33,1041,2027
+Los Angeles Lakers,spot,33,1040,2027
+Milwaukee Bucks,spot,34,995,2027
+Denver Nuggets,spot,31,982,2027
+Washington Wizards,spot,33,974,2027
+Denver Nuggets,iso,31,184,2027
+Toronto Raptors,spot,32,966,2027
+San Antonio Spurs,iso,33,201,2027
+Memphis Grizzlies,iso,33,212,2027
+Boston Celtics,pr_roll,30,156,2027
+Chicago Bulls,iso,32,335,2027
+Miami Heat,iso,33,334,2027
+Brooklyn Nets,iso,33,305,2027
+Indiana Pacers,iso,33,286,2027
+LA Clippers,iso,32,242,2027
+Cleveland Cavaliers,iso,33,237,2027
+Golden State Warriors,iso,33,236,2027
+Dallas Mavericks,iso,30,227,2027
+Sacramento Kings,iso,31,224,2027
+Phoenix Suns,iso,32,224,2027
+New Orleans Pelicans,iso,34,221,2027
+Houston Rockets,iso,32,218,2027
+Charlotte Hornets,iso,32,217,2027
+Atlanta Hawks,iso,30,217,2027
+Detroit Pistons,iso,31,217,2027
+Toronto Raptors,iso,32,215,2027
+Milwaukee Bucks,iso,34,208,2027
+Utah Jazz,off_screen,33,176,2027

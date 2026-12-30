@@ -7,6 +7,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 
+import gamepack
 import scores
 import update
 
@@ -74,8 +75,15 @@ def save_picks():
         raise RuntimeError(problems[0])
 
 
+def pack_games():
+    gamepack.pack(gamepack.games_folder(HERE), os.path.join(HERE, gamepack.PACKS))
+
+
+gamepack.unpack(HERE)
 worked = [step("Results", update.results), step("Shot data", shot_data), step("Game summary", summary),
+          step("Play types", update.play_types),
           step("Fixtures", update.schedule), step("Injuries", update.injuries), step("Lines", update.lines),
           step("Save picks", save_picks)]
+step("Pack games", pack_games)
 if not any(worked):
     raise SystemExit("Nothing worked")

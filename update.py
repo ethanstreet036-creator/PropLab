@@ -67,6 +67,11 @@ def shots():
         run(["export.py"])
 
 
+def play_types():
+    import synergy
+    print("Real play types for", synergy.download(), "players")
+
+
 def schedule():
     import fetch_nba
     print("Fixtures:", len(fetch_nba.fixtures()), "games")
@@ -88,7 +93,7 @@ def main():
         print("Already updated today.")
         return
     worked = {}
-    for name, job in [("Results", results), ("Shot data", shots), ("Fixtures", schedule),
+    for name, job in [("Results", results), ("Shot data", shots), ("Play types", play_types), ("Fixtures", schedule),
                       ("Injuries", injuries), ("Lines", lines)]:
         print(f"\n--- {name} ---")
         try:

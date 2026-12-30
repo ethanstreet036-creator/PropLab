@@ -18,6 +18,8 @@ import numpy as np
 import pandas as pd
 import requests
 import streamlit as st
+import gamepack
+import synergy
 import zonematch
 
 from defense import COLUMNS, STATS, cut
@@ -25,6 +27,17 @@ from nba_projections import probabilities
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSV = os.path.join(HERE, "logs.csv")
+
+
+@st.cache_resource(show_spinner="Unpacking the games...")
+def unpack_games(changed):
+    return gamepack.unpack(HERE)
+
+
+# online, the games arrive packed up; on your PC there is nothing to unpack
+_packs = os.path.join(HERE, gamepack.PACKS)
+if os.path.isdir(_packs):
+    unpack_games(tuple(sorted((f.name, f.stat().st_size) for f in os.scandir(_packs))))
 
 st.set_page_config(page_title="NBA Props", page_icon="🏀", layout="wide")
 
@@ -88,6 +101,19 @@ section[data-testid="stSidebar"] [data-testid="stExpander"] {border: none; backg
 .st-key-side_pick [data-testid="stButtonGroup"] button[aria-pressed="true"],
 .st-key-side_pick [data-testid="stButtonGroup"] button[kind="pillsActive"] {
     background: #20232b; color: #fff; box-shadow: inset 3px 0 0 #f97316;}
+/* the filters column beside the graph: wide tables swipe inside it */
+.st-key-side_filters [data-testid="stMarkdownContainer"]:has(> table) {overflow-x: auto;}
+.st-key-side_filters table {font-size: 0.8rem;}
+.st-key-side_filters td, .st-key-side_filters th {padding: 3px 4px !important;}
+/* phones only: the PC layout is not touched */
+@media (max-width: 640px) {
+    .block-container {padding: 3.2rem 0.5rem 3rem 0.5rem;}
+    [class*="st-key-box_"] {padding: 10px 8px !important;}
+    /* wide graphs and tables swipe sideways; the graph starts at the newest games */
+    .st-key-graph {overflow-x: auto; direction: rtl;}
+    .st-key-graph > div {direction: ltr; flex-shrink: 0;}
+    [data-testid="stMarkdownContainer"]:has(> table) {overflow-x: auto;}
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -112,9 +138,59 @@ def latest_teams(modified):
     return df.sort_values("date").groupby("player").team.last().dropna()
 
 
-FILE_STATS = {"off_reb": "Off. rebounds", "def_reb": "Def. rebounds", "paint": "Paint points", "ftm": "FT made",
+# play types: every shot goes into exactly one, so they add up to everything he takes
+# (name on screen, column for its points, name in the game file table)
+PLAY_TYPES = [("Spot-up pts", "spot", "Spot-up points"), ("Other jumper pts", "otherjump", "Other jumper points"), ("Step-back pts", "stepback", "Step-back points"),
+              ("Floater pts", "floater", "Floater points"), ("Hook pts", "hook", "Hook shot points"),
+              ("Fade/turnaround pts", "fade", "Fadeaway points"), ("Drive pts", "drive", "Driving points"),
+              ("Cut/alley-oop pts", "cut", "Cutting points"), ("Putback pts", "putback", "Putback points"),
+              ("Other at-rim pts", "rimother", "Other at-rim points")]
+# pull-ups were already counted; they are one of the play types too
+BREAKDOWN = [("Pull-up", "Pull-up points")] + [(label[:-4], name) for label, _, name in PLAY_TYPES]
+ATTEMPTS = [name + " tried" for _, name in BREAKDOWN]
+
+
+def play_type_of(shot):
+    """The one play type a shot (made or missed) belongs to, from how the play-by-play describes it."""
+    words = str(shot.get("descriptor", "")).lower().replace("-", "").replace(" ", "")
+    kind = str(shot.get("subType", "")).lower().replace("-", "").replace(" ", "")
+    both = words + " " + kind
+    for texts, name in [(("pullup",), "Pull-up points"),  # first, so it matches the pull-up numbers elsewhere
+                        (("putback", "tip"), "Putback points"), (("cutting", "alleyoop"), "Cutting points"),
+                        (("stepback",), "Step-back points"),
+                        (("float",), "Floater points"), (("hook",), "Hook shot points"),
+                        (("fade", "turnaround"), "Fadeaway points"), (("driving",), "Driving points"),
+                        (("layup", "dunk"), "Other at-rim points")]:
+        if any(t in both for t in texts):
+            return name
+    x, y = shot.get("xLegacy"), shot.get("yLegacy")
+    if shot.get("actionType") == "2pt" and x is not None and y is not None and (x * x + y * y) ** 0.5 / 10 < 4:
+        return "Other at-rim points"
+    return "Spot-up points"  # a standing jumper: no dribble move described
+
+
+# finer splits for assists (where the basket he set up came from) and made threes (how the shot was taken)
+AST_TYPES = [("To corner 3s", "ast_corner", "Ast to corner 3s", "Assisted corner threes"),
+             ("To other 3s", "ast_arc", "Ast to other 3s", "Assisted above-the-break threes"),
+             ("At the rim", "ast_rim", "Ast at rim", "Assisted baskets at rim"),
+             ("To short mid-range", "ast_short", "Ast to short mid", "Assisted short mid-range"),
+             ("To long mid-range", "ast_long", "Ast to long mid", "Assisted long mid-range")]
+THREE_TYPES = [("Spot-up", "spot3", "Spot-up 3s", "Spot-up threes"),
+               ("Pull-up", "pull3", "Pull-up 3s", "Pull-up threes"),
+               ("Step-back", "step3", "Step-back 3s", "Step-back threes"),
+               ("Other", "other3", "Other 3s", "Other threes")]
+# the same assists again, by how the teammate scored
+AST_PLAYS = [("To spot-up shooters", "ast_spot", "Ast to spot-ups", "Assisted spot-ups"),
+             ("To cutters", "ast_cut", "Ast to cuts", "Assisted cuts"),
+             ("To drives", "ast_drive", "Ast to drives", "Assisted drives"),
+             ("To other layups and dunks", "ast_layup", "Ast to layups/dunks", "Assisted layups and dunks"),
+             ("To other shots", "ast_other", "Ast to other shots", "Assisted other shots")]
+SPLITS = AST_TYPES + AST_PLAYS + THREE_TYPES
+FILE_STATS = {**{c: n for _, c, _, n in SPLITS}, "off_reb": "Off. rebounds", "def_reb": "Def. rebounds", "paint": "Paint points", "ftm": "FT made",
               "pullup_pts": "Pull-up points", "pullup_att": "Pull-up attempts", "fastbreak": "Fast break points",
-              "second": "2nd chance points", "turnover_pts": "Points off turnovers"}
+              "second": "2nd chance points", "turnover_pts": "Points off turnovers",
+              "rim": "At rim points", "mid": "Mid-range points", **{c: n for _, c, n in PLAY_TYPES},
+              "fta_file": "FT attempts", **{f"tried{i}": n for i, n in enumerate(ATTEMPTS)}}
 
 
 def add_game_file_stats(df):
@@ -156,6 +232,31 @@ def soft_ranks(modified, position, stat, window, dates, opponents, min_games=5):
         ranked = list(means.sort_values(ascending=True).index)
         out.append((ranked.index(opp) + 1, len(ranked)))
     return out
+
+
+SPANS = {"Season": 0, "Last 30": 30, "Last 15": 15, "Last 10": 10, "Last 5": 5}
+
+
+def span_games():
+    """How many of each team's latest games the rankings use on Player splits. 0 = the season."""
+    return SPANS.get(st.session_state.get("rank_span") or "Season", 0)
+
+
+def span_words():
+    return f"last {span_games()} games" if span_games() else "this season"
+
+
+@st.cache_data
+def span_ranks(modified, position, stat, span):
+    """{opponent: rank} as things stand now, this season or each team's last N games. 1 = toughest."""
+    df = load(modified)
+    g = df[(df.season == df.season.max()) & (df.position == position)].dropna(subset=[stat])
+    g = g.groupby(["opponent", "date"])[stat].sum().reset_index().sort_values("date")
+    if span:
+        g = g.groupby("opponent").tail(span)
+    grouped = g.groupby("opponent")[stat]
+    means = grouped.mean()[grouped.count() >= 5]
+    return {team: int(rank) for team, rank in means.rank(ascending=True, method="min").items()}
 
 
 def rank_style(table, ranks, fmt):
@@ -243,8 +344,8 @@ def zone_filter(games, z, zone, measure, lo, hi, window):
     return games.assign(zone_rank=ranks)[pd.Series(keep, index=games.index, dtype=bool)]
 
 
-def zone_controls(key):
-    c = st.columns(3)
+def zone_controls(key, narrow=False):
+    c = [st, st, st] if narrow else st.columns(3)
     zone = c[0].selectbox("Shot zone", ["Any"] + list(ZONES), key=key + "zone")
     measure = c[1].selectbox("Measured by", list(MEASURES), key=key + "measure")
     window = c[2].number_input("Team's last N games (0 = season)", 0, 82, 0, key=key + "window")
@@ -560,6 +661,39 @@ def team_breakdown(df, z):
     similar_players(df, team, "sim_")
 
 
+@st.cache_data
+def _saved_lines(stamps):
+    """The last line seen before each game: {(US date, player, stat): line}."""
+    out = {}
+    # later files win: saved picks, then every line fetched, then true closing lines
+    for name in ("picks_history.csv", "lines_history.csv", "closing_lines.csv"):
+        path = os.path.join(HERE, name)
+        if not os.path.exists(path):
+            continue
+        t = pd.read_csv(path)
+        t.columns = [c.lower() for c in t.columns]
+        if name == "closing_lines.csv":
+            t = t.assign(day=t.game_date.astype(str).str[:10], player=t.player_name,
+                         stat=t.market.str.replace("player_", "", regex=False))
+        elif name == "picks_history.csv":
+            t = t.assign(day=t.us_date.astype(str).str[:10])
+        else:  # UK date and time; the logs use the American date
+            start = pd.to_datetime(t.date.astype(str) + " " + t.time.astype(str), errors="coerce")
+            start = start.dt.tz_localize("Europe/London", ambiguous="NaT", nonexistent="NaT")
+            t = t.assign(day=start.dt.tz_convert("America/New_York").dt.strftime("%Y-%m-%d"))
+        for r in t.dropna(subset=["day", "player", "stat", "line"]).itertuples():
+            out[(r.day, plain(r.player), str(r.stat).lower())] = float(r.line)
+    return out
+
+
+def saved_lines(games, stat):
+    """The closing line for each of these games (player and date), blank where none was saved."""
+    paths = [os.path.join(HERE, x) for x in ("picks_history.csv", "lines_history.csv", "closing_lines.csv")]
+    have = _saved_lines(tuple(os.path.getmtime(x) if os.path.exists(x) else 0 for x in paths))
+    return pd.Series([have.get((d, plain(n), stat), np.nan)
+                      for d, n in zip(games.date.dt.strftime("%Y-%m-%d"), games.player)], index=games.index)
+
+
 def similar_players(df, team, key, position=None, minutes=(20, 48)):
     st.subheader(f"How similar players did against the {team}")
     now = df[df.season == df.season.max()]
@@ -576,12 +710,20 @@ def similar_players(df, team, key, position=None, minutes=(20, 48)):
     shown = games_vs.sort_values(["date", "minutes"], ascending=False)
     table = pd.DataFrame({"Date": shown.date.dt.date, "Player": shown.player, "Team": shown.team,
                           "Minutes": shown.minutes.round(0)})
-    for stat in ["points", "rebounds", "assists"]:
+    record = []
+    for stat in ["points", "rebounds", "assists", "threes"]:
         table[stat.title()] = shown[stat].astype(int)
-        table[stat.title() + " vs his avg"] = (shown[stat] - shown.player.map(usual[stat])).round(1)
-    table["Threes"] = shown.threes.astype(int)
+        line = saved_lines(shown, stat)
+        if line.notna().any():
+            table[stat.title() + " line"] = line
+            have = line.notna()
+            record.append(f"{stat} {(shown[stat][have] > line[have]).sum()} of {have.sum()}")
+        if stat != "threes":
+            table[stat.title() + " vs his avg"] = (shown[stat] - shown.player.map(usual[stat])).round(1)
     beat = (table["Points vs his avg"] > 0).sum()
-    st.caption(f"{len(table)} games this season. {beat} of them scored above their own average.")
+    st.caption(f"{len(table)} games this season. {beat} of them scored above their own average."
+               + (f" Over their closing line: {', '.join(record)}." if record else
+                  " No closing lines saved for these games yet."))
     st.dataframe(table, hide_index=True, width="stretch")
 
 
@@ -603,8 +745,51 @@ def zones_page(z, df):
     st.dataframe(rank_style(table, ranks, "{:.1f}"), height=1090, width="stretch")
 
 
+def play_type_defense(df):
+    """Points a game each team allows from every shot type, to one position."""
+    have = df.dropna(subset=["drive"])
+    if have.empty:
+        st.info("Play types come from the games folder, and it has no games yet.")
+        return
+    column = {name: c for c, name in FILE_STATS.items()}
+    types = {name: column[raw] for name, raw in BREAKDOWN}
+    types.update({"Free throws": "ftm", "All points": "points"})
+    with st.container(border=True, key="box_def_plays"):
+        c = st.columns(4)
+        positions = [p for p in ["G", "F", "C", "G-F", "F-C"] if p in set(df.position)]
+        pos = c[0].selectbox("Position", positions, key="play_def_pos")
+        season = c[1].selectbox("Season", sorted(have.season.unique(), reverse=True), key="play_def_season")
+        span = c[2].selectbox("Games", COLUMNS, key="play_def_span")
+        sort = c[3].selectbox("Sort by", list(types), index=len(types) - 1, key="play_def_sort")
+    part = have[(have.season == season) & (have.position == pos)]
+    games = part.groupby(["opponent", "date"], as_index=False)[list(types.values())].sum()
+    table = cut(games, span, "opponent").groupby("opponent")[list(types.values())].mean()
+    table.columns = list(types)
+    table = table.sort_values(sort)
+    table.index.name = "Team"
+    st.caption(f"Rank (points a game allowed to {pos}). Rank 1 = allows the least, 30 = allows the most. "
+               "The shot types and free throws add up to All points.")
+    st.dataframe(rank_style(table, table.rank(method="min"), "{:.1f}"), height=1090, width="stretch")
+
+
 def defense_page(df):
     st.header("Defense rankings")
+    data = real_data()
+    views = ["Stats", "Shot types"] + (["Real play types"] if data else [])
+    view = st.segmented_control("Show", views, default="Stats", key="def_view",
+                                label_visibility="collapsed") or "Stats"
+    if view == "Real play types":
+        allowed = data[1].rename(columns=synergy.TYPES)
+        sort = st.selectbox("Sort by", REAL_TYPES, key="real_def_sort")
+        table = allowed[REAL_TYPES].sort_values(sort)
+        table.index.name = "Team"
+        st.caption("Rank (points a game allowed). Rank 1 = allows the least, 30 = the most. Real NBA numbers, "
+                   "whole season, all positions.")
+        st.dataframe(rank_style(table, table.rank(method="min"), "{:.1f}"), height=1090, width="stretch")
+        return
+    if view == "Shot types":
+        play_type_defense(df)
+        return
     with st.container(border=True, key="box_def_filters"):
         c = st.columns(4)
         stat = c[0].selectbox("Stat", STATS + ["three_attempts", "fta", "pace"],
@@ -674,7 +859,7 @@ def bigger(chart):
                             titleColor="#8b919e", gridColor="#1f232b", domain=False, ticks=False))
 
 
-def line_chart(games, stat, line, compact=False, ranks=None):
+def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, stat_name="", blue_name="", coming=None):
     """One bar per game: opponent underneath, the number inside the bar, and the line across."""
     data = pd.DataFrame({
         "game": games.date.dt.strftime("%d %b %y") + "|" + games.opponent.astype(str),
@@ -684,6 +869,33 @@ def line_chart(games, stat, line, compact=False, ranks=None):
     })
     data["label"] = games.date.dt.strftime("%b\n%d").values
     data["result"] = ["Over" if v > line else "Under" for v in data.value]
+    data["shown"] = data.value.astype(str)
+    # everything shown in the little box when the mouse is over a bar
+    tips = [alt.Tooltip("date:N", title="Date"), alt.Tooltip("opponent:N", title="Against")]
+    wanted = [("minutes", "Minutes"), ("points", "Points"), ("fga", "Field goal attempts"),
+              ("three_attempts", "3-point attempts"), ("ftm", "Free throws made"), ("fta", "Free throws tried")]
+    if stat != "points":
+        wanted.insert(1, (stat, stat_name or "This stat"))
+    for i, (column, title) in enumerate(wanted):
+        if column in games:
+            data[f"tip{i}"] = ["-" if pd.isna(v) else f"{v:.0f}" for v in games[column]]
+            tips.append(alt.Tooltip(f"tip{i}:N", title=title))
+    if stat_ranks:
+        data["stat_rank"] = [str(stat_ranks.get(o, "-")) for o in data.opponent]
+        tips.append(alt.Tooltip("stat_rank:N", title=f"Opp {stat_name.lower()} rank (30 = softest)"))
+    if ranks is not None and blue_name:
+        data["blue_rank"] = [str(ranks.get(o, "-")) for o in data.opponent]
+        tips.append(alt.Tooltip("blue_rank:N", title=f"Blue line: {blue_name}"))
+    if coming:  # his next game: a faded bar at the line, with a ? until he has played it
+        opp, day = coming[0], pd.Timestamp(coming[1])
+        row = {column: "-" for column in data.columns}
+        row.update(game=day.strftime("%d %b %y") + "|" + opp, date=day.strftime("%d %b %Y"), opponent=opp,
+                   value=line, label=day.strftime("%b\n%d"), result="Next", shown="?")
+        if "stat_rank" in row:
+            row["stat_rank"] = str(stat_ranks.get(opp, "-"))
+        if "blue_rank" in row:
+            row["blue_rank"] = str(ranks.get(opp, "-"))
+        data = pd.concat([data, pd.DataFrame([row])], ignore_index=True)
     logos = team_logos()
     data["logo"] = data.opponent.map(logos)
     use_logos = data.logo.notna().all()
@@ -700,17 +912,17 @@ def line_chart(games, stat, line, compact=False, ranks=None):
     base = alt.Chart(data).encode(x=x, y=y)
     bars = base.mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
         color=alt.Color("result:N", legend=None,
-                        scale=alt.Scale(domain=["Over", "Under"], range=["#22a06b", "#c9474d"])),
-        tooltip=["date", "opponent", "value"])
+                        scale=alt.Scale(domain=["Over", "Under", "Next"], range=["#22a06b", "#c9474d", "#4b5160"])),
+        tooltip=tips)
     numbers = alt.Chart(data).mark_text(dy=-13, fontSize=13 if compact else 16, fontWeight=600, color="#ffffff",
                                         stroke=None).encode(
-        x=x, y=alt.datum(0), text="value:Q")  # inside the bar, near the bottom
+        x=x, y=alt.datum(0), text="shown:N", tooltip=tips)  # inside the bar, near the bottom
     mark = alt.Chart(pd.DataFrame({"line": [line]})).mark_rule(
         color="#e5e7eb", strokeWidth=1.5, strokeDash=[6, 4]).encode(y="line:Q")
     chart = bars + mark + numbers
     if use_logos:
         chart += alt.Chart(data).mark_image(width=24 if compact else 32, height=24 if compact else 32).encode(
-            x=x, y=alt.datum(bottom * 0.36), url="logo:N", tooltip=["date", "opponent", "value"])
+            x=x, y=alt.datum(bottom * 0.36), url="logo:N", tooltip=tips)
         chart += alt.Chart(data).mark_text(fontSize=11 if compact else 13, color="#9aa0ad", lineBreak="\n").encode(
             x=x, y=alt.datum(bottom * 0.78), text="label:N")
     if ranks is not None:  # blue line: every opponent's defense rank, on its own 1-30 scale
@@ -725,7 +937,7 @@ def line_chart(games, stat, line, compact=False, ranks=None):
                          axis=alt.Axis(orient="right", values=[1, 5, 10, 15, 20, 25, 30], grid=False,
                                        title="Defense rank (30 = softest)", titleColor="#7c93b8",
                                        labelColor="#7c93b8")),
-            tooltip=["date", "opponent", alt.Tooltip("rank:Q", title="defense rank")])
+            tooltip=tips)
         dots = blue.mark_line(color="#7c93b8", strokeWidth=1.5, opacity=0.8,
                               point=alt.OverlayMarkDef(fill="#7c93b8", size=28))
         chart = alt.layer(chart, dots).resolve_scale(y="independent")
@@ -735,19 +947,19 @@ def line_chart(games, stat, line, compact=False, ranks=None):
 
 
 def pick_player(df, modified, key):
-    """Team first, then every player on that team as buttons underneath."""
+    """Two matching drop-downs side by side: team first, then every player on that team."""
     latest = latest_teams(modified)
     now = df[df.season == df.season.max()]
-    with st.sidebar.container(key="side_pick"):
-        team = st.selectbox("Team", sorted(now.team.dropna().unique()) + ["All teams"], key=key + "team")
-        if team == "All teams":
-            return st.selectbox("Player (click and type to search)", sorted(latest.index), key=key + "any")
-        # this season's players still on the team, most minutes first
-        here = now[now.player.isin(latest[latest == team].index)]
-        names = list(here.groupby("player").minutes.mean().sort_values(ascending=False).index)
-        st.session_state.setdefault(key + "pills" + team, names[0])
-        player = st.pills("Player", names, key=key + "pills" + team)
-    return player or names[0]
+    left, right = st.columns(2)
+    team = left.selectbox("Team", sorted(now.team.dropna().unique()) + ["All teams"], key=key + "team")
+    if team == "All teams":
+        return right.selectbox("Player (click and type to search)", sorted(latest.index), key=key + "any")
+    # this season's players still on the team, most minutes first
+    here = now[now.player.isin(latest[latest == team].index)]
+    names = list(here.groupby("player").minutes.mean().sort_values(ascending=False).index)
+    if st.session_state.get(key + "pills" + team) not in names:
+        st.session_state[key + "pills" + team] = names[0]
+    return right.selectbox("Player", names, key=key + "pills" + team)
 
 
 # ---------- player splits ----------
@@ -756,24 +968,97 @@ TABS = {"Points": "points", "Assists": "assists", "Rebounds": "rebounds", "Three
         "3PA": "three_attempts", "FTA": "fta",
         "FTM": "ftm", "Off reb": "off_reb", "Def reb": "def_reb", "Paint pts": "paint",
         "Pull-up pts": "pullup_pts", "Pull-up att": "pullup_att", "Fast break pts": "fastbreak",
-        "2nd chance pts": "second", "Off TO pts": "turnover_pts"}
+        "2nd chance pts": "second", "Off TO pts": "turnover_pts", "At rim pts": "rim",
+        "Mid-range pts": "mid", **{label: c for label, c, _ in PLAY_TYPES},
+        **{label: c for _, c, label, _ in SPLITS}}
 # everything a defense can be ranked on
 FILTER_STATS = ["Points", "Rebounds", "Assists", "Threes", "3PA", "FTA", "FTM", "Off reb", "Def reb", "Paint pts",
-                "Pull-up pts", "Pull-up att", "Fast break pts", "2nd chance pts", "Off TO pts"]
+                "Pull-up pts", "Pull-up att", "Fast break pts", "2nd chance pts", "Off TO pts",
+                "At rim pts", "Mid-range pts"] + [label for label, _, _ in PLAY_TYPES] + [t[2] for t in SPLITS]
 # the player's own stats that get tabs and hit rates
 HIT_STATS = ["Points", "Rebounds", "Assists", "Threes"]
 SHOWN_TABS = ["Points", "Assists", "Rebounds", "Threes", "Pts+Ast", "Pts+Reb", "Reb+Ast", "Pts+Reb+Ast"]
 
 
-def ranking_filters(key, df):
+POINT_RANKS = ["Points", "Pull-up pts", "Pull-up att", "At rim pts", "Paint pts", "Mid-range pts",
+               "Threes", "3PA", "FTA", "FTM", "Fast break pts", "2nd chance pts", "Off TO pts"]
+POINT_RANKS += [label for label, _, _ in PLAY_TYPES]
+STAT_RANKS = {"Points": POINT_RANKS, "Rebounds": ["Rebounds", "Off reb", "Def reb"],
+              "Assists": ["Assists", "Points", "Threes", "Spot-up pts"] + [t[2] for t in AST_TYPES + AST_PLAYS],
+              "Threes": ["Threes", "3PA", "Spot-up pts"] + [t[2] for t in THREE_TYPES]}
+PARTS = {"Pts+Ast": ["Points", "Assists"], "Pts+Reb": ["Points", "Rebounds"], "Reb+Ast": ["Rebounds", "Assists"],
+         "Pts+Reb+Ast": ["Points", "Rebounds", "Assists"]}
+
+
+REAL_TYPES = list(synergy.TYPES.values())
+
+
+@st.cache_data(ttl=3600, show_spinner="Getting the real play types...")
+def _real(marker):
+    players = synergy.players()
+    allowed, ranks = synergy.defence(NAMES)
+    if players is None or allowed is None:
+        return None
+    return players, allowed, ranks
+
+
+def real_data():
+    """(players' points a game by type, what each team allows, its ranks), or None if never fetched."""
+    synergy.refresh()
+    if not os.path.exists(synergy.PLAYERS):
+        return None
+    try:
+        return _real(os.path.getmtime(synergy.PLAYERS))
+    except Exception:
+        return None
+
+
+def real_player(df, player):
+    """His points a game from each real play type, and what is left of his average that none of them cover."""
+    data = real_data()
+    if data is None or plain(player) == "" or synergy.plain(player) not in data[0].index:
+        return None
+    points = data[0].loc[synergy.plain(player)].rename(synergy.TYPES)
+    mine = df[(df.player == player) & (df.season == df.season.max()) & (df.minutes > 0)]
+    average = mine.points.mean() if len(mine) else 0
+    if points.sum() <= 0:
+        return None
+    return points, max(average - points.sum(), 0.0)
+
+
+def real_ranks(label):
+    """{opponent: rank} for one real play type."""
+    data = real_data()
+    if data is None:
+        return {}
+    code = next(c for c, name in synergy.TYPES.items() if name == label)
+    return data[2][code].to_dict()
+
+
+def full_name(stat):
+    """Spell out the two that people read as something else."""
+    if str(stat).startswith("real:"):
+        return "Real " + stat[5:]
+    return {"FTM": "Free throws made", "FTA": "Free throws tried"}.get(stat, stat)
+
+
+def rankings_for(df, label):
+    """The rankings that have something to do with the stat on the graph, its own first."""
+    names = [x for part in PARTS.get(label, [label]) for x in STAT_RANKS.get(part, [part])]
+    return [x for x in dict.fromkeys([label] + names) if df[TABS[x]].notna().any()]
+
+
+def ranking_filters(key, df, only=None, narrow=False):
     """Pick anything the opponent allows, each with its own 1 to 30 range."""
     names = [x for x in FILTER_STATS if df[TABS[x]].notna().any()]
+    if only is not None:  # keep anything already picked, so it does not vanish
+        names = [x for x in names if x in only or x in st.session_state.get(key, [])]
     chosen = st.multiselect("Opponent ranking filters (offensive rebounds allowed, pull-up points allowed...)",
-                            names, key=key)
+                            names, key=key, format_func=full_name)
     ranges = {}
-    cols = st.columns(2)
+    cols = [st, st] if narrow else st.columns(2)
     for i, name in enumerate(chosen):
-        ranges[name] = cols[i % 2].slider(f"{name} allowed: rank", 1, 30, (21, 30), key=f"{key}_{name}")
+        ranges[name] = cols[i % 2].slider(f"{full_name(name)} allowed: rank", 1, 30, (21, 30), key=f"{key}_{name}")
     if chosen:
         st.caption("1 = allows the least (toughest), 30 = allows the most (softest), against his position.")
     return ranges
@@ -800,7 +1085,33 @@ def headshot(name, shots):
     return f"url(https://cdn.nba.com/headshots/nba/latest/1040x760/{int(ids[-1])}.png)"
 
 
-def player_header(player, position, team, photo, games, stat, label, line):
+def next_projection(df, modified, player, label):
+    """(projection, opponent) for his next game, the same number as the Player projections page. None if no game."""
+    try:
+        stamp = model_stamp()
+        games, _ = slate(df, modified)
+        game = next((g for g in games if g[0] == player), None)
+        if game is None:
+            return None
+        table = all_projections(modified, stamp, tuple(games)).set_index("player")
+        if player not in table.index:
+            return None
+        book = picks(df, modified) if upcoming_lines() is not None else pd.DataFrame()
+        if len(book):
+            found = book[(book.Player == player) & (book.Stat == label)]
+            if len(found):
+                return float(found.Projected.iloc[0]), game[3]
+        total = 0.0
+        for part in PARTS.get(label, [label]):
+            col = TABS[part]
+            total += (table.at[player, col] * matchup_factor(modified, game[2], game[3], col)
+                      * zone_factor(modified, player, game[3], col) * learned(df, col))
+        return float(total), game[3]
+    except Exception:  # the graph still matters if the model cannot run
+        return None
+
+
+def player_header(player, position, team, photo, games, stat, label, line, projection=None):
     over = int((games[stat] > line).sum())
     rate = over / len(games)
     colour = "#22c55e" if rate >= 0.5 else "#ef4444"
@@ -820,6 +1131,11 @@ def player_header(player, position, team, photo, games, stat, label, line):
         f'background:#0c0d10 {photo} center/cover"></div>'
         f'<div><div style="font-size:1.6rem;font-weight:800">{player} <span style="color:#9aa0ad;font-size:1rem">'
         f'{position} · {team}</span></div><div style="color:#9aa0ad">{line:g} {label}</div></div>'
+        + ("" if projection is None else
+           '<div style="text-align:center;border:1px solid #f97316;border-radius:10px;padding:4px 16px">'
+           '<div style="font-size:.8rem;color:#9aa0ad">PROJECTION</div>'
+           f'<div style="font-size:1.8rem;font-weight:800;color:#f97316">{projection[0]:.1f}</div>'
+           f'<div style="font-size:.75rem;color:#9aa0ad">next game v {projection[1]}</div></div>')
         + block("HIT RATE", f"{rate:.0%} ({over}/{len(games)})", f"average {games[stat].mean():.1f}, "
                 f"median {games[stat].median():.1f}", colour)
         + f'<div style="display:flex;gap:14px;flex-wrap:wrap;margin-left:auto">{stats}</div></div>',
@@ -896,17 +1212,29 @@ def similar_panel(df, player, position, opp, stat, label):
     average = vs.player.map(usual)
     diff = vs[stat] - average
     percent = 100 * diff / average
-    c = st.columns(3)
+    line = saved_lines(vs, stat)
+    have = line.notna() & (vs[stat] != line)
+    over = vs[stat] > line
+    c = st.columns(4)
+    if have.any():
+        c[3].metric("Over their line", f"{over[have].mean():.0%}", f"{over[have].sum()} of {have.sum()}",
+                    delta_color="off")
+    else:
+        c[3].metric("Over their line", "-", "no lines saved yet", delta_color="off")
     c[0].metric("Avg diff", f"{diff.mean():+.2f}")
     c[1].metric("Avg diff %", f"{percent.mean():+.0f}%")
     c[2].metric("Beat average", f"{(diff > 0).mean():.0%}", f"{(diff > 0).sum()} of {len(vs)}", delta_color="off")
     table = pd.DataFrame({"Date": vs.date.dt.strftime("%b %d"), "Team": vs.team, "Player": vs.player,
-                          "His avg": average, "Result": vs[stat].astype(int), "Diff %": percent})
+                          "His avg": average, "Line": line, "Result": vs[stat].astype(int), "Diff %": percent})
     colour = lambda v: f"background-color: {'#166534' if v > 0 else '#991b1b'}; color: white"
-    st.dataframe(table.style.map(colour, subset=["Diff %"]).format({"His avg": "{:.1f}", "Diff %": "{:+.0f}%"}),
+    beaten = pd.DataFrame("", index=table.index, columns=table.columns)
+    beaten.loc[have & over, "Line"] = beaten.loc[have & over, "Result"] = colour(1)
+    beaten.loc[have & ~over, "Line"] = beaten.loc[have & ~over, "Result"] = colour(-1)
+    st.dataframe(table.style.apply(lambda _: beaten, axis=None).map(colour, subset=["Diff %"])
+                 .format({"His avg": "{:.1f}", "Diff %": "{:+.0f}%", "Line": "{:g}"}, na_rep="-"),
                  hide_index=True, width="stretch", height="content")
-    st.caption(f"Players listed as {position}. Each result is compared with that player's season average, "
-               "not a bookmaker line.")
+    st.caption(f"Players listed as {position}. Line is the last one saved before that game, so it fills in "
+               "from now on. Diff % compares the result with that player's season average.")
 
 
 def scoring_panel(games):
@@ -939,12 +1267,251 @@ def chips(title, words):
     st.markdown(f'<div style="padding-bottom:14px"><b>{title}:</b>&nbsp; {pills}</div>', unsafe_allow_html=True)
 
 
+def rank_box(rank):
+    """A table cell coloured red (1 = toughest) to green (30 = softest)."""
+    if rank is None or pd.isna(rank):
+        return '<td style="border:none;text-align:center;color:#8b919e">-</td>'
+    return (f'<td style="border:none;border-radius:8px;text-align:center;font-weight:700;padding:4px 10px;'
+            f'background:hsl({(rank - 1) / 29 * 120:.0f},55%,30%)">{int(rank)}</td>')
+
+
+def rank_grid(heads, rows):
+    """rows = [(name, [cells already made with rank_box or plain td])]"""
+    top = "".join(f'<th style="border:none;text-align:{"left" if not i else "center"};padding:4px 10px;'
+                  f'font-size:0.85rem;color:#8b919e">{html.escape(h)}</th>' for i, h in enumerate(heads))
+    body = "".join(f'<tr><td style="border:none;padding:4px 10px">{html.escape(n)}</td>{"".join(c)}</tr>'
+                   for n, c in rows)
+    st.markdown(f'<table style="border-collapse:separate;border-spacing:4px;border:none;margin-bottom:12px">'
+                f'<tr>{top}</tr>{body}</table>', unsafe_allow_html=True)
+
+
+def stat_rank_grid(df, modified, opp, position, names, window, title, narrow=False):
+    """Where this opponent ranks now for each thing they allow, the same way the filters rank it."""
+    soon = (pd.Timestamp.today().normalize() + pd.Timedelta(days=2),)
+    cells = []
+    for name in names:
+        rank = span_ranks(modified, position, TABS[name], span_games()).get(opp)
+        cells.append((f"{full_name(name)} allowed", [rank_box(rank)]))
+    st.markdown(f"**{title}** (1 = toughest, 30 = softest)")
+    if narrow:
+        rank_grid(["Stat", "Rank"], cells)
+        return
+    half = (len(cells) + 1) // 2
+    for col, part in zip(st.columns(2), [cells[:half], cells[half:]]):
+        with col:
+            rank_grid(["Stat", "Rank"], part)
+
+
+def zone_rank_grid(df, modified, z, opp, player, window):
+    """Where this opponent ranks in every shot zone, beside how much of his game comes from there."""
+    this = z[z.date >= df[df.season == df.season.max()].date.min()]
+    zm = zone_matchup(modified)
+    shares = {}
+    for kind, stat in [("points", "points"), ("assists", "assists")]:
+        share = zm.shares(player, stat)[0] if zm else None
+        shares[kind] = share
+    measures = list(MEASURES)
+    tables = {(zone, m): zone_table(zone_games(this, zone, m), window=window) for zone in ZONES for m in measures}
+    rows = []
+    for zone, code in ZONES.items():
+        cells = []
+        for kind in ["points", "assists"]:
+            text = "-" if shares[kind] is None else f"{100 * shares[kind].get(code, 0):.0f}%"
+            cells.append(f'<td style="border:none;text-align:center">{text}</td>')
+        for m in measures:
+            t = tables[(zone, m)]
+            cells.append(rank_box(t["rank"].get(opp)))
+        rows.append((zone, cells))
+    st.markdown(f"**{opp} by shot zone** (1 = toughest, 30 = softest, all positions)")
+    rank_grid(["Zone", "His points", "His assists", "Shots rank", "Makes rank", "Assists rank"], rows)
+
+
+def top_plays(mine, most=2):
+    """The play types he scores from most (at least 15% of his points)."""
+    total = mine.dropna(subset=["drive"]).points.sum()
+    if not total:
+        return []
+    share = {label: mine[c].sum() / total for label, c, _ in PLAY_TYPES}
+    return [x for x in sorted(share, key=share.get, reverse=True)[:most] if share[x] >= 0.15]
+
+
+def real_table(df, player, opp):
+    """Rows for the real play types: (name, points a game, share, opponent allows, rank)."""
+    real, data = real_player(df, player), real_data()
+    if not real or opp not in data[1].index:
+        return None
+    points, rest = real
+    total = points.sum() + rest
+    allowed, ranks = data[1].rename(columns=synergy.TYPES), data[2].rename(columns=synergy.TYPES)
+    rows = [(name, value, value / total, allowed.at[opp, name], int(ranks.at[opp, name]))
+            for name, value in points.sort_values(ascending=False).items()]
+    if rest >= 0.05:
+        rows.append(("Not listed", rest, rest / total, None, None))
+    return rows
+
+
+def real_panel(df, player, opp):
+    rows = real_table(df, player, opp)
+    if rows is None:
+        return False
+    cell = lambda text: f'<td style="border:none;text-align:center">{text}</td>'
+    st.markdown(f"**How {player} scores, and what the {opp} allow** (1 = toughest, 30 = softest)")
+    total = sum(r[1] for r in rows)
+    rank_grid(["Play type", "His points a game", "Share", f"{opp} allow a game", f"{opp} rank"],
+              [(n, [cell(f"{v:.1f}"), cell(f"{100 * share:.0f}%"), cell("-" if a is None else f"{a:.1f}"),
+                    rank_box(r)]) for n, v, share, a, r in rows]
+              + [("Total", [cell(f"<b>{total:.1f}</b>"), cell("<b>100%</b>"), cell("-"), rank_box(None)])])
+    st.caption("Real NBA (Synergy) numbers for the whole season, so the last-games buttons do not change them. "
+               "The opponent figures are for all positions. Not listed is the part of his average the source "
+               "does not break down.")
+    return True
+
+
+def play_type_panel(df, modified, player, position, opp):
+    """Every way he scores, beside how much of it this opponent allows to his position."""
+    mine = df[(df.player == player) & (df.season == df.season.max()) & (df.minutes > 0)].dropna(subset=["drive"])
+    if mine.empty or not mine.points.sum():
+        st.info("Play types come from the games folder, and there are no games for him there yet.")
+        return
+    column = {name: c for c, name in FILE_STATS.items()}
+    soon = (pd.Timestamp.today().normalize() + pd.Timedelta(days=2),)
+    rank_of = {"Pull-up points": "Pull-up pts", **{name: label for label, _, name in PLAY_TYPES}, "FT made": "FTM"}
+    points = {name: mine[column[name]] for _, name in BREAKDOWN}
+    points["FT made"] = mine.ftm
+    tried = {name: mine[column[name + " tried"]] for _, name in BREAKDOWN}
+    # a miss has no assist to go by, so plain jumpers are split the way his makes are
+    both = tried["Spot-up points"] + tried["Other jumper points"]
+    spot, other = points["Spot-up points"].sum(), points["Other jumper points"].sum()
+    if spot + other:
+        tried["Spot-up points"] = both * spot / (spot + other)
+        tried["Other jumper points"] = both * other / (spot + other)
+    all_points, all_tried = sum(x.sum() for x in points.values()), sum(x.sum() for x in tried.values())
+    cell = lambda text: f'<td style="border:none;text-align:center">{text}</td>'
+    rows = []
+    for name, key in BREAKDOWN + [("Free throws", "FT made")]:
+        shots = tried.get(key, mine.fta_file)
+        rank = span_ranks(modified, position, TABS[rank_of[key]], span_games()).get(opp)
+        rows.append((points[key].sum(), name, [
+            cell(f"{shots.mean():.1f}" + (" FTs" if key == "FT made" else "")),
+            cell("-" if key == "FT made" else f"{100 * shots.sum() / max(all_tried, 1):.0f}%"),
+            cell(f"{points[key].mean():.1f}"), cell(f"{100 * points[key].sum() / max(all_points, 1):.0f}%"),
+            rank_box(rank)]))
+    rows.sort(key=lambda r: -r[0])
+    total = [cell(f"<b>{sum(x.mean() for x in tried.values()):.1f}</b>"), cell("<b>100%</b>"),
+             cell(f"<b>{all_points / len(mine):.1f}</b>"), cell("<b>100%</b>"), rank_box(None)]
+    st.markdown(f"**How {player} scores, and where {opp} rank against {position}** (1 = toughest, 30 = softest)")
+    rank_grid(["Play type", "Shots a game", "Share of shots", "Points a game", "Share of points", f"{opp} rank"],
+              [(n, c) for _, n, c in rows] + [("Total", total)])
+    st.caption("Every shot is in exactly one row, going by how the play-by-play describes it, so nothing is left "
+               "out or counted twice. Spot-up means an assisted jump shot with no dribble move, so it is an estimate, and misses are split "
+               "between spot-ups and other jumpers the same way his makes are. "
+               f"Ranks are for {span_words()}.")
+
+
+def menu_choices(label):
+    """[(group, what it counts, {name: (column, ranking)})] for the stat on the graph."""
+    points = {name: (col, "Pull-up pts" if name == "Pull-up" else "FTM" if name == "Free throws" else name + " pts")
+              for name, col in shot_type_columns().items()}
+    groups = {"Points": ("Points", "points", points),
+              "Assists": ("Assist", "assists", {n: (c, r) for n, c, r, _ in AST_TYPES}),
+              "Rebounds": ("Rebound", "rebounds", {"Offensive": ("off_reb", "Off reb"),
+                                                   "Defensive": ("def_reb", "Def reb")}),
+              "Threes": ("Three", "threes", {n: (c, r) for n, c, r, _ in THREE_TYPES})}
+    found = [groups[x] for x in PARTS.get(label, [label]) if x in groups]
+    if "Assists" in PARTS.get(label, [label]):  # who the assists go to, beside where from
+        found.append(("Assist to", "assists", {n: (c, r) for n, c, r, _ in AST_PLAYS}))
+    return found
+
+
+def filter_box(df, modified, z, player, label):
+    """Every defensive ranking beside the graph, with the opponent's place in each. Picking one moves the
+    blue line, and the slider under it keeps only games against that range."""
+    mine = df[(df.player == player) & (df.season == df.season.max()) & (df.minutes > 0)]
+    if mine.empty:
+        return
+    position, team = mine.sort_values("date")[["position", "team"]].iloc[-1]
+    coming = next_opponent(team)
+    clubs = set(df[df.season == df.season.max()].opponent.dropna())
+    opp = st.session_state.get("rank_for" + team) or (coming[0] if coming and coming[0] in clubs else None)
+    soon = (pd.Timestamp.today().normalize() + pd.Timedelta(days=2),)
+
+    options = {}  # name in the list -> (words before the rank, stat or None, zone ranking or None)
+    real = real_player(df, player)
+    estimates = {t[0] for t in PLAY_TYPES} | {"Pull-up pts"}
+    if real and "Points" in PARTS.get(label, [label]):
+        points, rest = real
+        total = points.sum() + rest
+        for name, value in points.sort_values(ascending=False).items():
+            options[f"Real: {name}"] = (f"{name} {100 * value / total:.0f}%", f"real:{name}", None)
+    if "drive" in df:
+        files = mine.dropna(subset=["drive"])
+        for group, word, types in menu_choices(label):
+            if real and group == "Points":
+                continue
+            totals = {name: files[col].sum() for name, (col, _) in types.items()}
+            total = sum(totals.values())
+            for name in sorted(totals, key=totals.get, reverse=True):
+                if total > 0:
+                    stat = types[name][1]
+                    options[f"{group}: {name}"] = (f"{name} {100 * totals[name] / total:.0f}%", stat, None)
+    listed_ = {v[1] for v in options.values()}
+    for name, (kind, what) in blue_line_choices(df, z, label).items():
+        if kind == "zone":
+            options[name] = (name, None, what)
+        elif kind == "stat" and what not in listed_ and not (real and what in estimates):
+            options[name] = (full_name(what), what, None)
+    this = None if z is None else z[z.date >= df[df.season == df.season.max()].date.min()]
+
+    games_back = span_games()
+
+    def words(key):
+        if key is None:
+            return f"{label} (normal)"
+        text, stat, zone = options[key]
+        if opp:
+            if stat and stat.startswith("real:"):
+                rank = real_ranks(stat[5:]).get(opp)
+            elif stat:
+                rank = span_ranks(modified, position, TABS[stat], games_back).get(opp)
+            else:
+                rank = zone_table(zone_games(this, *zone), window=games_back)["rank"].get(opp)
+            if rank is not None and not pd.isna(rank):
+                colour = "red" if rank <= 10 else "orange" if rank <= 20 else "green"
+                text += f" :{colour}-background[{int(rank)}]"
+        return text
+
+    key = "side_pick" + label + player
+
+    def show():
+        picked = st.session_state.get(key)
+        st.session_state["rank_line"] = True
+        if picked is None:
+            stat = rankings_for(df, label)[0]
+            st.session_state["rank_on" + label] = f"{full_name(stat)} allowed"
+            st.session_state.pop("side_stat", None)
+            return
+        _, stat, zone = options[picked]
+        st.session_state["rank_on" + label] = f"{full_name(stat)} allowed" if stat else picked
+        st.session_state["side_stat"] = (player, label, stat)
+        st.session_state["side_range" + label] = (1, 30)
+
+    st.markdown("**Filters**" + (f" v {opp}" if opp else ""))
+    with st.container(height=400, border=True):
+        st.radio("Filters", [None] + list(options), format_func=words, key=key, on_change=show,
+                 label_visibility="collapsed")
+    picked = st.session_state.get(key)
+    if picked and options.get(picked, (None, None))[1]:
+        st.slider("Only games against ranks", 1, 30, (1, 30), key="side_range" + label)
+    st.caption("% = his share. Box = opponent rank (1 = toughest, 30 = softest)."
+               + (" Play types are the real NBA ones: whole season, all positions." if real else ""))
+
+
 def player_page(df, modified, z):
     with st.container(border=True, key="box_pick"):
-        player = pick_player(df, modified, "split_")
         st.session_state.setdefault("split_stat", "Points")
         label = st.segmented_control("Stat", SHOWN_TABS, key="split_stat",
                                      label_visibility="collapsed") or "Points"
+        player = pick_player(df, modified, "split_")  # just above his name and hit rate
         stat = TABS[label]
 
     mine = df[df.player == player].sort_values("date")
@@ -962,42 +1529,68 @@ def player_page(df, modified, z):
         if len(found):
             real = float(found.line.iloc[0])
 
-    main_box = st.container(border=True, key="box_line")  # line, filters and graph together
+    main_box = st.container(border=True, key="box_line")  # the graph on the left, every filter on the right
     with main_box:
-        c = st.columns([1, 5])
+        chart_area, side = st.columns([5, 2])
+    with chart_area:
+        c = st.columns([1, 3])
         st.session_state.setdefault(f"line_{player}_{stat}", real or float(int(recent.median())) + 0.5)
         line = c[0].number_input("Line", 0.0, 120.0, step=0.5, key=f"line_{player}_{stat}")
-        # --- every filter lives in this one drop down ---
-        with c[1].expander("Filters"):
-            names = ["Games", "Opponent rankings"] + (["Shot zone"] if z is not None else [])
-            tabs = st.tabs(names)
-            with tabs[0]:
-                c = st.columns(4)
-                opps = c[0].multiselect("Against teams", sorted(df.opponent.dropna().unique()))
-                years = sorted(mine.season.unique(), reverse=True)
-                seasons = c[1].multiselect("Seasons", years, default=years[:1], key="split_seasons" + player)
-                venue = c[2].selectbox("Home or away", ["Both", "Home", "Away"])
-                last = c[3].number_input("Only his last N games (0 = all)", 0, 500, 0)
-
-                c = st.columns(4)
-                top = int(max(mine.minutes.max(), 1)) + 1
-                lo, hi = c[0].slider("Minutes", 0, top, (0, top))
-                teammates = sorted(df[df.team.isin(mine.team.unique())].player.dropna().unique())
-                teammates = [p for p in teammates if p != player]
-                with_p = c[1].multiselect("With teammates", teammates)
-                without_p = c[2].multiselect("Without teammates", teammates)
-                rest = c[3].selectbox("Rest", ["Any", "Back-to-back", "1+ days off"])
-            with tabs[1]:
-                c = st.columns([3, 1])
-                lo_rank, hi_rank = c[0].slider("Opponent rank vs his position (1 = toughest, 30 = softest)",
-                                               1, 30, (1, 30))
-                window = c[1].number_input("Ranking uses each team's last N games", 5, 100, 30)
-                allow = ranking_filters("split_rank", df)
-            zone = "Any"
-            if z is not None:
-                with tabs[2]:
-                    st.caption("This season only. Teams need at least 5 earlier games to be ranked.")
-                    zone, measure, zlo, zhi, zwindow = zone_controls("split_")
+        c = st.columns([3, 2], vertical_alignment="bottom")
+        c[0].segmented_control("Rankings over (each opponent's games)", list(SPANS), key="rank_span",
+                               default="Season")
+        guess, guess_from = tonight_minutes(df, modified, player)
+        near = None
+        if not pd.isna(guess):
+            near = (max(int(round(guess)) - 5, 0), int(round(guess)) + 5)
+            if not c[1].toggle(f"Expected minutes ({near[0]} to {near[1]})", key="exp_mins",
+                               help=f"Only games where he played about {guess:.0f} minutes, from {guess_from}."):
+                near = None
+        graph_box = st.container()
+    with side.container(key="side_filters"):
+        filter_box(df, modified, z, player, label)
+        with st.expander("Games"):
+            opps = st.multiselect("Against teams", sorted(df.opponent.dropna().unique()))
+            years = sorted(mine.season.unique(), reverse=True)
+            seasons = st.multiselect("Seasons", years, default=years[:1], key="split_seasons" + player)
+            venue = st.selectbox("Home or away", ["Both", "Home", "Away"])
+            last = st.number_input("Only his last N games (0 = all)", 0, 500, 0)
+            top = int(max(mine.minutes.max(), 1)) + 1
+            lo, hi = st.slider("Minutes", 0, top, (0, top))
+            teammates = sorted(df[df.team.isin(mine.team.unique())].player.dropna().unique())
+            teammates = [p for p in teammates if p != player]
+            with_p = st.multiselect("With teammates", teammates)
+            without_p = st.multiselect("Without teammates", teammates)
+            rest = st.selectbox("Rest", ["Any", "Back-to-back", "1+ days off"])
+        with st.expander("Opponent rankings"):
+            clubs = sorted(df[df.season == df.season.max()].opponent.dropna().unique())
+            coming = next_opponent(team)
+            facing = st.selectbox("Show ranks for (his next opponent is picked)", clubs,
+                                  index=clubs.index(coming[0]) if coming and coming[0] in clubs else 0,
+                                  key="rank_for" + team)
+            lo_rank, hi_rank = st.slider("Opponent rank vs his position (1 = toughest, 30 = softest)",
+                                         1, 30, (1, 30))
+            window = span_games() or 100  # set by the "Rankings over" buttons above the graph
+            st.caption(f"Ranks use {span_words()}.")
+            mine_ranks = rankings_for(df, label)
+            every = st.session_state.get("all_ranks", False)
+            stat_rank_grid(df, modified, facing, position, mine_ranks, window,
+                           f"{facing} against {position}: {label.lower()}", narrow=True)
+            if "Spot-up pts" in mine_ranks:
+                st.caption("Spot-up is an estimate: assisted jump shots with no dribble move in the play-by-play.")
+            allow = ranking_filters("split_rank", df, None if every else mine_ranks, narrow=True)
+            st.toggle("All rankings", key="all_ranks")
+            if every:
+                others = [x for x in FILTER_STATS if x not in mine_ranks and df[TABS[x]].notna().any()]
+                stat_rank_grid(df, modified, facing, position, others, window, "Everything else", narrow=True)
+        zone = "Any"
+        if z is not None:
+            with st.expander("Shot zone"):
+                st.caption("This season only. Teams need at least 5 earlier games to be ranked.")
+                ranks_here = st.container()  # ranks sit above the filter they help with
+                zone, measure, zlo, zhi, zwindow = zone_controls("split_", narrow=True)
+                with ranks_here:
+                    zone_rank_grid(df, modified, z, facing, player, span_games())
 
     games = mine.dropna(subset=[stat])
     # rest is worked out from his team's schedule, before any filtering
@@ -1037,6 +1630,30 @@ def player_page(df, modified, z):
     if zone != "Any" and not games.empty:
         games = zone_filter(games, z, zone, measure, zlo, zhi, zwindow)
 
+    side_note = None
+    if near and not games.empty:
+        kept = games[games.minutes.between(near[0] - 0.5, near[1] + 0.49)]
+        if kept.empty:
+            side_note, near = f"No games with {near[0]} to {near[1]} minutes, so that is not applied.", None
+        else:
+            games = kept
+
+    # the range picked in the Filters box beside the graph
+    picked = st.session_state.get("side_stat")
+    if picked and picked[:2] == (player, label) and picked[2]:
+        slo, shi = st.session_state.get("side_range" + label, (1, 30))
+        if (slo, shi) != (1, 30) and not games.empty:
+            if picked[2].startswith("real:"):  # where each opponent ranks now
+                kept = games[games.opponent.map(real_ranks(picked[2][5:])).between(slo, shi)]
+            else:
+                ranks = soft_ranks(modified, position, TABS[picked[2]], span_games() or 100,
+                                   tuple(games.date), tuple(games.opponent))
+                kept = games[[r is not None and total >= shi and slo <= r <= shi for r, total in ranks]]
+            if kept.empty:
+                side_note = "No games against that rank range, so it is not applied."
+            else:
+                games, allow = kept, {**allow, picked[2]: (slo, shi)}
+
     focus = st.session_state.get("focus")
     if focus and (focus["player"] != player or focus["stat"] != stat):
         del st.session_state["focus"]
@@ -1048,10 +1665,11 @@ def player_page(df, modified, z):
         c[1].button("Show all games", on_click=lambda: st.session_state.pop("focus", None))
 
     if games.empty:
-        st.info("No games match these filters.")
+        graph_box.info("No games match these filters.")
         return
     with top_line:
-        player_header(player, position, team, headshot(player, get_shots()), games, stat, label, line)
+        player_header(player, position, team, headshot(player, get_shots()), games, stat, label, line,
+                      next_projection(df, modified, player, label))
         if real is not None:
             try:
                 mine_pick = picks(df, modified)
@@ -1071,6 +1689,8 @@ def player_page(df, modified, z):
         applied.append(f"Last {last} games")
     if (lo, hi) != (0, top):
         applied.append(f"{lo} to {hi} minutes")
+    if near:
+        applied.append(f"Expected minutes: {near[0]} to {near[1]}")
     applied += [f"With {n}" for n in with_p] + [f"Without {n}" for n in without_p]
     if rest != "Any":
         applied.append(rest)
@@ -1082,36 +1702,59 @@ def player_page(df, modified, z):
     if focus:
         applied.append("From Hit rates: " + focus["words"])
 
-    with main_box:
+    with graph_box:
+        if side_note:
+            st.warning(side_note)
         chips("Filters applied", applied)
         ranks = None
-        chart_area = st.container()
-        c = st.columns([1, 1, 2], vertical_alignment="bottom")
+        graph_here = st.container()
+        c = st.columns(2)
         compact = c[0].toggle("Compact graph", key="compact_graph")
         show_rank = c[1].toggle("Blue defense rank line", value=True, key="rank_line")
         ranked_on = f"{label.lower()} allowed to {position}"
         if show_rank:
             choices = blue_line_choices(df, z, label)
-            choice = c[2].selectbox("Blue line ranks defenses on", list(choices), key="rank_on" + label)
+            active = {}
+            if (lo_rank, hi_rank) != (1, 30):
+                active[list(choices)[0]] = (lo_rank, hi_rank)
+            active.update({f"{full_name(name)} allowed": span for name, span in allow.items()})
+            if zone != "Any":
+                active[zone_choice(zone, measure)] = (zlo, zhi, zwindow)
+            follow_filters(label, choices, active)
+            # no drop-down: the line follows whichever filter was picked or changed last
+            choice = st.session_state.get("rank_on" + label)
+            if choice not in choices:
+                choice = list(choices)[0]
             kind, what = choices[choice]
-            if kind == "stat":
+            if kind == "real":
+                ranks = real_ranks(what)
+                ranked_on = f"real {what.lower()} points allowed (all positions, whole season)"
+            elif kind == "stat":
                 col = TABS[what]
-                now = df[(df.season == df.season.max()) & (df.position == position)].dropna(subset=[col])
-                allowed = now.groupby(["opponent", "date"])[col].sum().groupby("opponent").mean()
-                ranks = allowed.rank(method="min").astype(int).to_dict()
+                ranks = span_ranks(modified, position, col, span_games())
                 ranked_on = f"{stat_words(what)} allowed to {position}"
             else:
                 this = z[z.date >= df[df.season == df.season.max()].date.min()]
-                table = zone_table(zone_games(this, *what))
+                table = zone_table(zone_games(this, *what), window=span_games())
                 ranks = table["rank"].astype(int).to_dict()
                 ranked_on = choice.lower() + " (all positions)"
-        with chart_area:
-            st.altair_chart(line_chart(games.tail(40 if focus else 30), stat, line, compact, ranks),
+        with graph_here:
+            drawn = games.tail(40 if focus else 30)
+            coming = next_opponent(team)  # one more slot at the end for the game still to be played
+            # on a phone each game keeps a readable width and the graph swipes sideways
+            st.html(f"<style>@media (max-width: 640px) {{.st-key-graph [data-testid='stElementContainer'] "
+                    f"{{min-width: {(len(drawn) + bool(coming)) * 34 + 90}px;}}}}</style>")
+            st.container(key="graph").altair_chart(line_chart(drawn, stat, line, compact, ranks,
+                                       span_ranks(modified, position, stat, span_games()), label,
+                                       choice if show_rank and choices[choice] != ("stat", label) else "",
+                                       coming),
                             width="content" if compact else "stretch")
         words = (f"Last {len(games.tail(30))} matching games, oldest on the left. "
                  f"Green is over {line:g}, red is at or under.")
+        if coming:
+            words += " The grey bar with ? is his next game."
         if show_rank:
-            words += (f" Blue line: where each opponent ranks this season for {ranked_on} "
+            words += (f" Blue line: where each opponent ranks ({span_words()}) for {ranked_on} "
                       "(1 = toughest, 30 = softest).")
         st.caption(words)
 
@@ -1128,17 +1771,26 @@ def player_page(df, modified, z):
             st.caption(f"Next game: {team} v {fixture[0]}, {fixture[1]:%a %d %b} {fixture[2]} UK time.")
         c = st.columns(3)
         opp = c[0].selectbox("Against", teams, index=first, key="split_opp" + team)
-        window = c[1].selectbox("Zone games", ["Season", "L5", "L10", "L15"], key="split_zone_games")
+        st.session_state["rank_span_match"] = st.session_state.get("rank_span") or "Season"
+        c[1].selectbox("Games", list(SPANS), key="rank_span_match",
+                       on_change=lambda: st.session_state.update(rank_span=st.session_state["rank_span_match"]))
+        window = f"L{span_games()}" if span_games() else "Season"
         with c[2]:
             group = position_picker("split_group", shots)
-        tabs = st.tabs(["Shooting zones", "Similar players", "More stats", "Game log"])
+        tabs = st.tabs(["Shooting zones", "Play types", "Similar players", "More stats", "Game log"])
+        with tabs[1]:
+            if real_panel(df, player, opp):
+                with st.expander("Shot styles from your game files (these follow the last-games buttons)"):
+                    play_type_panel(df, modified, player, position, opp)
+            else:
+                play_type_panel(df, modified, player, position, opp)
         with tabs[0]:
             zones_panel(df, shots, z, player, opp, group, window, stat)
-        with tabs[1]:
-            similar_panel(df, player, position, opp, stat, label)
         with tabs[2]:
-            extra_panel(df, player, opp, group, window)
+            similar_panel(df, player, position, opp, stat, label)
         with tabs[3]:
+            extra_panel(df, player, opp, group, window)
+        with tabs[4]:
             cols = ["date", "opponent", "home", "minutes"] + [TABS[x] for x in SHOWN_TABS]
             if "def_rank" in games:
                 cols.insert(2, "def_rank")
@@ -1152,7 +1804,8 @@ def player_page(df, modified, z):
 
 # ---------- extra stats from the game files ----------
 EXTRA = ["Off. rebounds", "Def. rebounds", "Paint points", "Fast break points", "2nd chance points",
-         "Points off turnovers", "FT made", "FT attempts", "Pull-up points", "Pull-up attempts"]
+         "Points off turnovers", "FT made", "FT attempts", "Pull-up points", "Pull-up attempts",
+         "At rim points", "Mid-range points"] + [n for _, _, n in PLAY_TYPES] + ATTEMPTS + [n for *_, n in SPLITS]
 
 
 @st.cache_data(show_spinner="Reading rebounds, free throws and more from your games folder...")
@@ -1190,6 +1843,44 @@ def load_extra(folder, files, modified):
                                 ("2ndchance", "2nd chance points"), ("fromturnover", "Points off turnovers")]:
                 if tag in tags:
                     row[column] += points
+            if kind == "3pt" and made:
+                style = play_type_of(p)
+                if style == "Spot-up points" and not p.get("assistPersonId"):
+                    style = "Other"
+                name = {"Spot-up points": "Spot-up threes", "Pull-up points": "Pull-up threes",
+                        "Step-back points": "Step-back threes"}.get(style, "Other threes")
+                row[name] += 1
+            passer = p.get("assistPersonId")
+            if kind != "freethrow" and made and passer:
+                other_row = rows.get((game, passer))
+                if other_row is None:
+                    other_row = rows[(game, passer)] = dict.fromkeys(EXTRA, 0)
+                    other_row.update(game_id=game, player_id=passer,
+                                     defense=next((t for t in teams if t != team), None))
+                x, y = p.get("xLegacy"), p.get("yLegacy")
+                if x is not None and y is not None:
+                    feet = (x * x + y * y) ** 0.5 / 10
+                    spot = (("Assisted corner threes" if y <= 87 else "Assisted above-the-break threes")
+                            if kind == "3pt" else "Assisted baskets at rim" if feet < 4
+                            else "Assisted short mid-range" if feet < 14 else "Assisted long mid-range")
+                    other_row[spot] += 1
+                other_row[{"Spot-up points": "Assisted spot-ups", "Cutting points": "Assisted cuts",
+                           "Driving points": "Assisted drives",
+                           "Other at-rim points": "Assisted layups and dunks"}.get(
+                               play_type_of(p), "Assisted other shots")] += 1
+            if kind != "freethrow":
+                play = play_type_of(p)
+                if play == "Spot-up points" and made and not passer:
+                    play = "Other jumper points"  # nobody set him up, so it was not a spot-up
+                row[play + " tried"] += 1
+                row[play] += points if play != "Pull-up points" else 0  # pull-up points are added below
+            x, y = p.get("xLegacy"), p.get("yLegacy")
+            if points and kind != "freethrow" and x is not None and y is not None:
+                at_rim = kind == "2pt" and (x * x + y * y) ** 0.5 / 10 < 4
+                if at_rim:
+                    row["At rim points"] += points
+                elif kind == "2pt":
+                    row["Mid-range points"] += points
             if kind == "freethrow":
                 row["FT attempts"] += 1
                 row["FT made"] += int(made)
@@ -1415,14 +2106,39 @@ def status_warning(player):
 
 def blue_line_choices(df, z, label):
     """What the blue line can rank defenses on: the graph's own stat first, then anything else they allow."""
-    have = [x for x in FILTER_STATS if x != label and df[TABS[x]].notna().any()]
-    out = {f"{x} allowed": ("stat", x) for x in [label] + have}
+    mine = rankings_for(df, label)
+    have = [x for x in FILTER_STATS if x not in mine and df[TABS[x]].notna().any()]
+    out = {f"{full_name(x)} allowed": ("stat", x) for x in mine + have}
+    if real_data() is not None:
+        for name in REAL_TYPES:
+            out[f"Real {name} allowed"] = ("real", name)
     if z is not None:
-        for zone in ZONES:
-            out[f"{zone}: makes allowed"] = ("zone", (zone, "Makes allowed"))
-        for zone in ZONES:
-            out[f"{zone}: assists allowed"] = ("zone", (zone, "Assisted makes allowed (assist zones)"))
+        for measure in MEASURES:
+            for zone in ZONES:
+                out[zone_choice(zone, measure)] = ("zone", (zone, measure))
     return out
+
+
+def zone_choice(zone, measure):
+    """The name of a shot zone ranking in the blue line's list."""
+    words = {"Makes allowed": "makes allowed", "Assisted makes allowed (assist zones)": "assists allowed"}
+    return f"{zone}: {words.get(measure, measure.lower())}"
+
+
+def follow_filters(label, choices, active):
+    """Point the blue line at whichever ranking filter was added or changed last.
+    active = {name in the blue line's list: that filter's setting}"""
+    before_label, before = st.session_state.get("blue_follows", (label, {}))
+    if before_label != label:
+        before = {}
+    active = {name: setting for name, setting in active.items() if name in choices}
+    changed = [name for name, setting in active.items() if before.get(name) != setting]
+    key = "rank_on" + label
+    if changed:
+        st.session_state[key] = changed[-1]
+    elif st.session_state.get(key) in before and st.session_state.get(key) not in active:
+        st.session_state[key] = list(active)[-1] if active else list(choices)[0]  # that filter was removed
+    st.session_state["blue_follows"] = (label, active)
 
 
 def softness(modified, position, stat):
@@ -1584,14 +2300,35 @@ def expected_minutes(df, player, out):
     return float(recent)
 
 
+def tonight_minutes(df, modified, player):
+    """(minutes expected in his next game, how we know). The same figure as the Player projections page."""
+    try:
+        stamp = model_stamp()
+        games, _ = slate(df, modified)
+        if any(g[0] == player for g in games):
+            table = all_projections(modified, stamp, tuple(games)).set_index("player")
+            if player in table.index:
+                return float(table.at[player, "minutes"]), "his projection for the next game"
+    except Exception:  # the button still works if the model cannot run
+        pass
+    return expected_minutes(df, player, []), "his last 10 games"
+
+
 STAT_WORDS = {"3PA": "three attempts", "FTA": "free throw attempts", "FTM": "free throws made",
               "Off reb": "offensive rebounds", "Def reb": "defensive rebounds", "Paint pts": "paint points",
-              "Pull-up pts": "pull-up points", "Pull-up att": "pull-up attempts",
+              "Pull-up pts": "pull-up points", "Pull-up att": "pull-up attempts", "Spot-up pts": "spot-up points",
+              "At rim pts": "at rim points", "Mid-range pts": "mid-range points",
               "Fast break pts": "fast break points", "2nd chance pts": "second chance points",
               "Off TO pts": "points off turnovers"}
 
 
+STAT_WORDS.update({label: name.lower() for label, _, name in PLAY_TYPES})
+STAT_WORDS.update({label: name.lower() for _, _, label, name in SPLITS})
+
+
 def stat_words(label):
+    if str(label).startswith("real:"):
+        return "real " + label[5:].lower() + " points"
     return STAT_WORDS.get(label, label.lower())
 
 
@@ -1684,7 +2421,7 @@ def player_angles(df, modified):
         position = now[now.player == player].sort_values("date").position.iloc[-1]
         others = sorted(now[(now.team == team) & (now.player != player)].player.unique())
         auto = [n for n in key_outs(df, team, player) if n in others]
-        related = {"Points": ["Paint pts", "FTA", "Pull-up pts"], "Rebounds": ["Off reb", "Def reb"],
+        related = {"Points": ["Paint pts", "FTA", "Pull-up pts", "Spot-up pts"], "Rebounds": ["Off reb", "Def reb"],
                    "Assists": ["Points", "Threes"], "Threes": ["3PA", "Points"], "3PA": ["Threes"],
                    "FTA": ["FTM"], "FTM": ["FTA"], "Off reb": ["Rebounds"], "Def reb": ["Rebounds"],
                    "Paint pts": ["Points"], "Pull-up pts": ["Points"], "Pull-up att": ["Points"]}
@@ -1714,7 +2451,9 @@ def player_angles(df, modified):
                 extras = st.multiselect(
                     "Also combine with what the defense allows",
                     [x for x in FILTER_STATS if x != label and now[TABS[x]].notna().any()],
-                    default=[x for x in related.get(label, []) if now[TABS[x]].notna().any()],
+                    default=list(dict.fromkeys(
+                        [x for x in related.get(label, []) if now[TABS[x]].notna().any()]
+                        + (top_plays(now[now.player == player]) if label == "Points" else []))),
                     key="angle_extra" + stat)
                 ranges = ranking_filters("angle_rank", df)
         if fixture:
@@ -1841,7 +2580,7 @@ def streaks(modified, low_rank, high_rank, gap, last, extras, venues, number, fe
 
 
 # the other things a defense allows that go with each stat
-RELATED = {"Points": ["Pull-up pts", "Paint pts", "FTA"], "Rebounds": ["Off reb", "Def reb"],
+RELATED = {"Points": ["Pull-up pts", "Paint pts", "FTA", "Spot-up pts"], "Rebounds": ["Off reb", "Def reb"],
            "Assists": ["Points", "Threes"], "Threes": ["3PA", "Points"]}
 
 
@@ -1856,7 +2595,8 @@ def best_angles(modified, low_rank, high_rank, last, shift, extras, venue, numbe
     now = df[df.season == df.season.max()].sort_values("date")
 
     softness_of = {}  # column -> {(position, opponent): 1 = softest}
-    for label in set(HIT_STATS) | {x for names in RELATED.values() for x in names} | {e[0] for e in extras}:
+    for label in (set(HIT_STATS) | {x for names in RELATED.values() for x in names} | {e[0] for e in extras}
+                  | {x for x, _, _ in PLAY_TYPES}):
         col = TABS[label]
         have = now.dropna(subset=[col])
         if have.empty:
@@ -1920,7 +2660,7 @@ def best_angles(modified, low_rank, high_rank, last, shift, extras, venue, numbe
             order = 31 - ranks[label]  # 1 = toughest, for your slider
             start = have & (order >= low_rank) & (order <= high_rank)
             defense = [("", everything)]
-            for name in [label] + RELATED.get(label, []):
+            for name in [label] + RELATED.get(label, []) + (top_plays(mine) if label == "Points" else []):
                 if name not in ranks:
                     continue
                 theirs = softness_of[name].get((position, nxt[0])) if nxt else None
@@ -2157,10 +2897,67 @@ def zone_matchup(modified):
     return _zone_matchup(modified, folder, os.path.getmtime(folder))
 
 
+def shot_type_columns():
+    """{shot type: column of its points in the game logs}. Together they are all of a player's points."""
+    column = {name: c for c, name in FILE_STATS.items()}
+    return {**{name: column[raw] for name, raw in BREAKDOWN}, "Free throws": "ftm"}
+
+
+@st.cache_data
+def shot_type_ratios(modified, position):
+    """What each team allows to this position from every shot type, against the league (1.10 = 10% more),
+    averaged over its last 5, 10, 15 and 30 games and the season."""
+    df = load(modified)
+    if "drive" not in df:
+        return None
+    cols = list(shot_type_columns().values())
+    have = df[(df.season == df.season.max()) & (df.position == position)].dropna(subset=["drive"])
+    if have.empty:
+        return None
+    games = have.groupby(["opponent", "date"], as_index=False)[cols].sum().sort_values("date")
+    league = games[cols].mean().replace(0, float("nan"))
+    ratios = []
+    for n in (5, 10, 15, 30, 0):
+        recent = games.groupby("opponent").tail(n) if n else games
+        ratios.append(recent.groupby("opponent")[cols].mean() / league)
+    ratio = sum(ratios) / len(ratios)
+    played = games.groupby("opponent").size().reindex(ratio.index)
+    return ratio[played >= 5].fillna(1.0).clip(0.5, 1.5)
+
+
+def shot_type_factor(modified, player, opp):
+    """Points up or down for how he scores against what this team allows. None if there is nothing to go on."""
+    df = load(modified)
+    real, data = real_player(df, player), real_data()
+    if real and opp in data[1].index:
+        points = real[0]
+        allowed = data[1].rename(columns=synergy.TYPES)
+        ratio = (allowed.loc[opp] / allowed.mean().replace(0, float("nan"))).fillna(1.0).clip(0.5, 1.5)
+        edge = float((points / points.sum() * (ratio - 1)).sum())
+        return 1 + min(max(edge, -0.10), 0.10)
+    if "drive" not in df:
+        return None
+    mine = df[(df.player == player) & (df.season == df.season.max()) & (df.minutes > 0)].dropna(subset=["drive"])
+    if mine.empty:
+        return None
+    ratios = shot_type_ratios(modified, mine.sort_values("date").position.iloc[-1])
+    totals = mine[list(shot_type_columns().values())].sum()
+    if ratios is None or opp not in ratios.index or totals.sum() <= 0:
+        return None
+    edge = float((totals / totals.sum() * (ratios.loc[opp] - 1)).sum())  # weighted by where he gets them
+    edge *= totals.sum() / (totals.sum() + 100)  # little to go on = smaller move
+    return 1 + min(max(edge, -0.10), 0.10)
+
+
 def zone_factor(modified, player, opp, stat):
     """Raise or lower a projection for where he gets his points or assists against what they allow there."""
     zm = zone_matchup(modified)
-    return 1.0 if zm is None else zm.factor(player, opp, stat)
+    zone = 1.0 if zm is None else zm.factor(player, opp, stat)
+    types = shot_type_factor(modified, player, opp) if stat == "points" else None
+    if types is None:
+        return zone
+    # both describe the same matchup, so they are averaged rather than stacked
+    return types if zm is None else (zone + types) / 2
 
 
 LEARN_FROM = 100  # finished picks needed for a stat before its projections are corrected
@@ -2834,9 +3631,153 @@ def sheet_page(df, modified):
                        file_name=f"projections {day} {team}.csv", mime="text/csv")
 
 
+def shot_type_boxes(df, modified, players):
+    """A box for each player: share of his points from each shot type, and the opponent's rank against it."""
+    if real_data() is not None:
+        cols, shown = None, 0
+        for name, _, opp in players:
+            rows = real_table(df, name, opp)
+            if rows is None:
+                continue
+            if not shown:
+                st.markdown("#### Play types")
+            if shown % 3 == 0:
+                cols = st.columns(3)
+            with cols[shown % 3].container(border=True):
+                st.markdown(f"**{name}** vs {opp}")
+                rank_grid(["Play type", "His points", "Rank"],
+                          [(n, [f'<td style="border:none;text-align:center">{100 * share:.0f}%</td>', rank_box(r)])
+                           for n, _, share, _, r in rows if share >= 0.005])
+            shown += 1
+        if shown:
+            st.caption("Real NBA play types, whole season. Rank = what the opponent allows from it, all positions "
+                       "(1 = toughest, 30 = softest).")
+            return
+    soon = (pd.Timestamp.today().normalize() + pd.Timedelta(days=2),)
+    rank_of = {name: ("Pull-up pts" if name == "Pull-up" else "FTM" if name == "Free throws" else name + " pts")
+               for name in shot_type_columns()}
+    cols = None
+    shown = 0
+    for name, position, opp in players:
+        mine = df[(df.player == name) & (df.season == df.season.max()) & (df.minutes > 0)]
+        if "drive" not in mine:
+            return
+        mine = mine.dropna(subset=["drive"])
+        totals = pd.Series({k: mine[c].sum() for k, c in shot_type_columns().items()})
+        if totals.sum() <= 0:
+            continue
+        if not shown:
+            st.markdown("#### Shot types")
+        if shown % 3 == 0:
+            cols = st.columns(3)
+        share = (totals / totals.sum()).sort_values(ascending=False)
+        rows = [(k, [f'<td style="border:none;text-align:center">{100 * v:.0f}%</td>',
+                     rank_box(soft_ranks(modified, position, TABS[rank_of[k]], 30, soon, (opp,))[0][0])])
+                for k, v in share.items() if v >= 0.005]
+        with cols[shown % 3].container(border=True):
+            st.markdown(f"**{name}** vs {opp}")
+            rank_grid(["Shot type", "His points", "Rank"], rows)
+        shown += 1
+    if shown:
+        st.caption("His points = share of his points this season. Rank = what the opponent allows to his "
+                   "position from that shot, last 30 games (1 = toughest, 30 = softest).")
+
+
+def real_play_page(df, tonight):
+    with st.container(border=True, key="box_plays"):
+        c = st.columns(4)
+        kind = c[0].selectbox("Play type", ["All"] + REAL_TYPES, key="real_type")
+        least = c[1].slider("At least this % of his points", 5, 60, 20, key="plays_share")
+        softest = c[2].slider("Opponent rank at least (30 = softest)", 1, 30, 21, key="plays_rank")
+        minutes = c[3].slider("At least this many minutes a game", 0, 40, 20, key="plays_mins")
+    season = df[(df.season == df.season.max()) & (df.minutes > 0)]
+    usual = season.groupby("player")[["minutes", "points"]].mean()
+    rows = []
+    for name, team, _, opp, *_ in tonight:
+        if name not in usual.index or usual.at[name, "minutes"] < minutes:
+            continue
+        for label, value, share, allowed, rank in real_table(df, name, opp) or []:
+            if rank is None or (kind != "All" and label != kind) or 100 * share < least or rank < softest:
+                continue
+            rows.append({"Player": name, "Team": team, "Opponent": opp, "Play type": label,
+                         "Share of his points": 100 * share, "Points a game from it": value,
+                         "Opponent allows": allowed, "Opponent rank": rank,
+                         "His points a game": usual.at[name, "points"]})
+    if not rows:
+        st.info("Nothing tonight fits those settings. Try a lower share or rank.")
+        return
+    table = pd.DataFrame(rows).sort_values(["Opponent rank", "Share of his points"], ascending=False)
+    shade = lambda r: f"background-color: hsl({(r - 1) / 29 * 120:.0f}, 55%, 30%); color: white"
+    st.dataframe(table.style.map(shade, subset=["Opponent rank"]).format(
+        {"Share of his points": "{:.0f}%", "Points a game from it": "{:.1f}", "Opponent allows": "{:.1f}",
+         "His points a game": "{:.1f}"}), hide_index=True, width="stretch", height="content")
+    st.caption("Real NBA play types, whole season. Softest matchups first. Rank = what the opponent allows from "
+               "that play type, all positions (1 = toughest, 30 = softest).")
+
+
+def play_types_page(df, modified):
+    """Tonight's players beside what their opponent allows from the shots they score with most."""
+    st.header("Play types")
+    if "drive" not in df and real_data() is None:
+        st.info("Play types come from the games folder, and there are no games in it yet.")
+        return
+    try:
+        games, _ = slate(df, modified)
+    except FileNotFoundError:
+        st.warning("Put model.py in the same folder as app.py.")
+        return
+    tonight = [g for g in games if g[1] in tonight_teams()] or games
+    if not tonight:
+        st.info("No upcoming fixtures. Press Update fixtures, injuries and lines on the left.")
+        return
+    if real_data() is not None:
+        real_play_page(df, tonight)
+        return
+    columns = shot_type_columns()
+    with st.container(border=True, key="box_plays"):
+        c = st.columns(4)
+        kind = c[0].selectbox("Shot type", ["All"] + list(columns), key="plays_type")
+        least = c[1].slider("At least this % of his points", 5, 60, 20, key="plays_share")
+        softest = c[2].slider("Opponent rank at least (30 = softest)", 1, 30, 21, key="plays_rank")
+        minutes = c[3].slider("At least this many minutes a game", 0, 40, 20, key="plays_mins")
+    season = df[(df.season == df.season.max()) & (df.minutes > 0)].dropna(subset=["drive"])
+    by_player = dict(tuple(season.groupby("player")))
+    soon = (pd.Timestamp.today().normalize() + pd.Timedelta(days=2),)
+    ranks, rows = {}, []
+    for name, team, position, opp, *_ in tonight:
+        mine = by_player.get(name)
+        if mine is None or mine.minutes.mean() < minutes:
+            continue
+        total = sum(mine[x].sum() for x in columns.values())
+        for label, col in columns.items():
+            if total <= 0 or (kind != "All" and label != kind) or 100 * mine[col].sum() / total < least:
+                continue
+            key = (position, label, opp)
+            if key not in ranks:
+                stat = "Pull-up pts" if label == "Pull-up" else "FTM" if label == "Free throws" else label + " pts"
+                ranks[key] = soft_ranks(modified, position, TABS[stat], 30, soon, (opp,))[0][0]
+            rank = ranks[key]
+            if rank is None or pd.isna(rank) or rank < softest:
+                continue
+            rows.append({"Player": name, "Team": team, "Opponent": opp, "Shot type": label,
+                         "Share of his points": 100 * mine[col].sum() / total,
+                         "Points a game from it": mine[col].mean(), "Opponent rank": int(rank),
+                         "His points a game": mine.points.mean()})
+    if not rows:
+        st.info("Nothing tonight fits those settings. Try a lower share or rank.")
+        return
+    table = pd.DataFrame(rows).sort_values(["Opponent rank", "Share of his points"], ascending=False)
+    shade = lambda r: f"background-color: hsl({(r - 1) / 29 * 120:.0f}, 55%, 30%); color: white"
+    st.dataframe(table.style.map(shade, subset=["Opponent rank"]).format(
+        {"Share of his points": "{:.0f}%", "Points a game from it": "{:.1f}", "His points a game": "{:.1f}"}),
+        hide_index=True, width="stretch", height="content")
+    st.caption("Softest matchups first. Rank = what the opponent allows to his position from that shot over "
+               "its last 30 games (1 = toughest, 30 = softest).")
+
+
 def teams_page(df, modified):
     """One team at a time: a small table for each player with all four projections."""
-    st.header("Teams")
+    st.header("Player projections")
     try:
         stamp = model_stamp()
         games, info = slate(df, modified)
@@ -2895,10 +3836,15 @@ def teams_page(df, modified):
     st.markdown("".join(grid) + "</table>", unsafe_allow_html=True)
     st.caption("Big number = projection. Box colour = the matchup for that stat against his position: red is tough, "
                "green is soft (rank 1 = toughest, 30 = softest). The pick shows where your bookmaker has a line.")
+    shot_type_boxes(df, modified, [(g[0], g[2], g[3]) for g in mine])
 
 
 def show_zone_matchup(modified, player, opp):
     """Where he gets his points and assists, and what this opponent allows there."""
+    types = shot_type_factor(modified, player, opp)
+    if types is not None:
+        st.caption(f"Points: shot types say {types - 1:+.1%}. That is averaged with the zone figure below, "
+                   f"so the change used is {zone_factor(modified, player, opp, 'points') - 1:+.1%}.")
     zm = zone_matchup(modified)
     if zm is None:
         st.caption("Shot zone boost not included: no game files found.")
@@ -3090,7 +4036,8 @@ path = zones_path()
 zones = load_zones(path, os.path.getmtime(path), stamp) if path else None
 apply_jump(data, stamp)
 # the three main pages, with the full team tables folded into a drop-down underneath
-page = st.sidebar.radio("Page", ["Today's picks", "Best edges", "Teams", "Player splits"], key="page", index=3,
+page = st.sidebar.radio("Page", ["Today's picks", "Best edges", "Teams", "Play types", "Player splits"], key="page", index=4,
+                        format_func=lambda x: {"Teams": "Player projections"}.get(x, x),
                         on_change=lambda: st.session_state.update(more_page=None))
 with st.sidebar.expander("More pages", expanded=st.session_state.get("more_page") is not None):
     more = st.radio("More pages", ["Hit rates", "Projection", "All projections", "Defense rankings", "Shot zones", "More stats"], index=None, key="more_page",
@@ -3109,6 +4056,8 @@ elif page == "Today's picks":
     picks_page(data, stamp)
 elif page == "Best edges":
     edges_page(data, stamp)
+elif page == "Play types":
+    play_types_page(data, stamp)
 elif page == "Teams":
     teams_page(data, stamp)
 elif page == "Player splits":
