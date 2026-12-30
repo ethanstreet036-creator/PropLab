@@ -15,6 +15,7 @@ import pandas as pd
 import requests
 
 import model
+import zonematch
 from nba_projections import probabilities
 
 warnings.filterwarnings("ignore")
@@ -109,6 +110,11 @@ def main():
     index = {(plain(r.player), r.date): i for i, r in zip(p.index, p[["player", "date"]].itertuples(index=False))}
 
     cache, rows = {}, []
+    matchups, shots, people = {}, None, None
+    folder = os.path.join(os.path.dirname(path), "games") if path else ""
+    if os.path.isdir(folder) and os.path.exists(os.path.join(HERE, "Players.csv")):
+        shots = zonematch.read_shots(folder)
+        people = pd.read_csv(os.path.join(HERE, "Players.csv"), usecols=["personId", "firstName", "lastName"])
     now = raw[raw.date.dt.year - (raw.date.dt.month < 8) == first.year - (first.month < 8)]
     for r in book.itertuples():
         i = index.get((plain(r.player_name), r.date))
@@ -125,6 +131,12 @@ def main():
         if rank is not None:
             factor = 1 + 0.08 * (min(max((rank - 20) / 10, 0), 1) - min(max((11 - rank) / 10, 0), 1))
         mean, var = mean * factor, var * factor
+        plain_over, plain_under, _ = probabilities(mean, var, float(r.line))
+        if shots is not None:  # shot zone boost, using only games before this one
+            if r.date not in matchups:
+                matchups[r.date] = zonematch.Matchup(shots, raw, people, before=r.date)
+            boost = matchups[r.date].factor(game.player, game.opponent, r.stat)
+            mean, var = mean * boost, var * boost
         over, under, _ = probabilities(mean, var, float(r.line))
         side = "Over" if over >= under else "Under"
         actual = game[r.stat]
@@ -135,6 +147,7 @@ def main():
         rows.append({"date": r.date.date(), "player": r.player_name, "stat": r.stat, "line": r.line,
                      "projected": round(mean, 2), "pick": side, "chance": round(100 * max(over, under), 1),
                      "actual": actual, "right": side == went, "went": went,
+                     "right_without_zones": ("Over" if plain_over >= plain_under else "Under") == went,
                      "profit": (price - 1 if side == went else -1) if price == price else np.nan})
 
     t = pd.DataFrame(rows)
@@ -143,6 +156,8 @@ def main():
     t.to_csv(os.path.join(HERE, "past_results.csv"), index=False)
     print(f"\n{len(t)} real lines from {t.date.nunique()} days")
     print(f"Picks right: {t.right.mean():.1%}   (about 53-54% is needed to break even)")
+    if shots is not None:
+        print(f"With shot zone boost: {t.right.mean():.1%}   without it: {t.right_without_zones.mean():.1%}")
     print(f"Profit with 1 unit on every pick: {t.profit.sum():+.1f} units")
     for side in ("Over", "Under"):
         part = t[t.pick == side]

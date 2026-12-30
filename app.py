@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 import requests
 import streamlit as st
+import zonematch
 
 from defense import COLUMNS, STATS, cut
 from nba_projections import probabilities
@@ -25,7 +26,7 @@ from nba_projections import probabilities
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSV = os.path.join(HERE, "logs.csv")
 
-st.set_page_config(page_title="Ethan's Prop Lab", page_icon="🏀", layout="wide")
+st.set_page_config(page_title="NBA Props", page_icon="🏀", layout="wide")
 
 st.markdown("""
 <style>
@@ -33,53 +34,62 @@ st.markdown("""
 .stApp {background: #0c0d10;}
 .stApp, .stApp p, .stApp label, .stApp input, .stApp button {font-family: 'Inter', 'Segoe UI', sans-serif;}
 .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
-    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase;
-    letter-spacing: 0.5px; border-left: 6px solid #f97316; padding: 2px 0 2px 12px; margin-bottom: 8px;
+    font-family: 'Inter', 'Segoe UI', sans-serif; font-weight: 700; letter-spacing: -0.2px;
+    padding: 2px 0; margin-bottom: 6px;
 }
-.block-container {padding: 3.6rem 1.4rem 1.5rem 1.4rem; max-width: 100%;}
-header[data-testid="stHeader"] {background: transparent;}
+.block-container {padding: 1.2rem 1.6rem 3rem 1.6rem; max-width: 100%;}
+header[data-testid="stHeader"] {background: transparent; height: 0;}
+[data-testid="stToolbarActions"], .stAppDeployButton, [data-testid="stMainMenu"] {display: none;}
+/* a wide scroll bar that is easy to see and grab */
+::-webkit-scrollbar {width: 16px; height: 14px;}
+::-webkit-scrollbar-track {background: #111318;}
+::-webkit-scrollbar-thumb {background: #555b68; border-radius: 8px; border: 3px solid #111318;}
+::-webkit-scrollbar-thumb:hover {background: #8b919e;}
 /* every boxed section */
 [class*="st-key-box_"], div[data-testid="stExpander"], div[data-testid="stDataFrame"] {border-radius: 16px;}
 [class*="st-key-box_"] {
-    background: #15171c; border: 1px solid #2a2e37 !important; padding: 12px 16px !important;
-    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    background: #121419; border: 1px solid #1f232b !important; padding: 14px 18px !important;
 }
 div[data-testid="stExpander"] {border: 1px solid #2a2e37; background: #111318;}
 div[data-testid="stMetric"] {
-    background: #111318; border: 2px solid #2a2e37; border-top: 4px solid #f97316;
-    border-radius: 14px; padding: 12px 16px;
+    background: #121419; border: 1px solid #1f232b; border-radius: 12px; padding: 12px 16px;
 }
-div[data-testid="stMetricValue"] {font-family: 'Barlow Condensed', sans-serif; font-size: 2.4rem; font-weight: 800;}
+div[data-testid="stMetricValue"] {font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 700;}
 .stApp [data-testid="stVerticalBlock"] {gap: 0.6rem;}
 button[data-baseweb="tab"] p, [role="tab"] p {font-size: 1rem; font-weight: 700;}
 /* show every player button, never scroll sideways */
 [data-testid="stButtonGroup"] div {flex-wrap: wrap !important; row-gap: 6px;}
 .st-key-side_pick [data-testid="stButtonGroup"] div {flex-direction: column; align-items: stretch; width: 100%;}
 .st-key-side_pick [data-testid="stButtonGroup"] button {width: 100%; justify-content: flex-start;}
-section[data-testid="stSidebar"] {background: #111318; border-right: 2px solid #2a2e37;}
-section[data-testid="stSidebar"] div[role="radiogroup"] p {font-size: 1.3rem; font-weight: 600;}
+section[data-testid="stSidebar"] {background: #111318; border-right: 1px solid #1f232b;}
+section[data-testid="stSidebar"] div[role="radiogroup"] p {font-size: 1.1rem; font-weight: 600;}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {
-    padding: 10px 14px; margin-bottom: 8px; width: 100%; background: #15171c;
-    border: 2px solid #2a2e37; border-radius: 12px;
+    padding: 9px 12px; margin-bottom: 2px; width: 100%; background: transparent;
+    border: 1px solid transparent; border-radius: 10px;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
-    background: #23262e; border-color: #f97316;
+    background: #20232b;
 }
-.app-title {
-    background: #15171c; border: 2px solid #2a2e37; border-left: 8px solid #f97316;
-    border-radius: 16px; padding: 10px 20px; margin-bottom: 18px; color: #f4f5f7;
-}
-.app-title .name {font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 2.2rem;
-    font-weight: 800; letter-spacing: 1.5px; line-height: 1.05;}
-.app-title .tag {font-size: 1rem; font-weight: 600; opacity: .92;}
 section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has([role="radiogroup"]),
 section[data-testid="stSidebar"] [data-testid="stRadio"], section[data-testid="stSidebar"] div[role="radiogroup"] {width: 100% !important;}
 section[data-testid="stSidebar"] div[role="radiogroup"] > * {width: 100%;}
+section[data-testid="stSidebar"] [data-testid="stRadioOption"] > div > div:not([data-testid="stMarkdownContainer"]) {display: none;}
+.st-key-side_pick button, .st-key-side_pick button * {justify-content: flex-start !important; text-align: left;}
+.st-key-side_pick button p {font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 215px;}
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {background: #1a1d24;}
+section[data-testid="stSidebar"] [data-testid="stExpander"] {border: none; background: transparent;}
+/* the player names: a simple list, not a stack of buttons */
+.st-key-side_pick [data-testid="stButtonGroup"] div {gap: 0; row-gap: 0;}
+.st-key-side_pick [data-testid="stButtonGroup"] button {
+    border: none !important; background: transparent; border-radius: 8px !important; margin: 0;
+    padding: 5px 10px; min-height: 0; color: #b6bcc8;}
+.st-key-side_pick [data-testid="stButtonGroup"] button:hover {background: #1a1d24; color: #fff;}
+.st-key-side_pick [data-testid="stButtonGroup"] button[aria-checked="true"],
+.st-key-side_pick [data-testid="stButtonGroup"] button[aria-pressed="true"],
+.st-key-side_pick [data-testid="stButtonGroup"] button[kind="pillsActive"] {
+    background: #20232b; color: #fff; box-shadow: inset 3px 0 0 #f97316;}
 </style>
 """, unsafe_allow_html=True)
-st.markdown('<div class="app-title"><div class="name">🏀 ETHAN\'S PROP LAB</div>'
-            '<div class="tag">NBA player props · matchups · shot zones · hit rates</div></div>',
-            unsafe_allow_html=True)
 
 
 @st.cache_data
@@ -170,7 +180,7 @@ def zone_names(present):
     return COURT_ZONES if "LeftCorner3" in present else ZONES
 
 
-MEASURES = {"Shots allowed": "shots", "Makes allowed": "made", "Assisted makes allowed": "assisted"}
+MEASURES = {"Shots allowed": "shots", "Makes allowed": "made", "Assisted makes allowed (assist zones)": "assisted"}
 NAMES = ["Hawks", "Celtics", "Cavaliers", "Pelicans", "Bulls", "Mavericks", "Nuggets", "Warriors",
          "Rockets", "Clippers", "Lakers", "Heat", "Bucks", "Timberwolves", "Nets", "Knicks", "Magic",
          "Pacers", "76ers", "Suns", "Trail Blazers", "Kings", "Spurs", "Thunder", "Raptors", "Jazz",
@@ -659,7 +669,9 @@ def team_logos():
 
 
 def bigger(chart):
-    return chart.configure(background="transparent").configure_axis(labelFontSize=15, titleFontSize=17)
+    return (chart.configure(background="transparent").configure_view(strokeWidth=0)
+            .configure_axis(labelFontSize=13, titleFontSize=13, titleFontWeight="normal", labelColor="#8b919e",
+                            titleColor="#8b919e", gridColor="#1f232b", domain=False, ticks=False))
 
 
 def line_chart(games, stat, line, compact=False, ranks=None):
@@ -683,19 +695,18 @@ def line_chart(games, stat, line, compact=False, ranks=None):
         axis = alt.Axis(labelExpr="split(datum.label, '|')[1]", labelAngle=-60, labelOverlap=False)
     x = alt.X("game:N", sort=None, title=None, axis=axis)
     step = max(1, int(top // 8))
-    y = alt.Y("value:Q", title=stat.title(), scale=alt.Scale(domain=[bottom, top], nice=False),
+    y = alt.Y("value:Q", title=None, scale=alt.Scale(domain=[bottom, top], nice=False),
               axis=alt.Axis(values=list(range(0, int(top) + 1, step))))
     base = alt.Chart(data).encode(x=x, y=y)
-    bars = base.mark_bar(stroke="#f4f5f7", strokeWidth=1.5, cornerRadiusTopLeft=5, cornerRadiusTopRight=5,
-                         fillOpacity=0.85).encode(
+    bars = base.mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
         color=alt.Color("result:N", legend=None,
-                        scale=alt.Scale(domain=["Over", "Under"], range=["#16a34a", "#dc2626"])),
+                        scale=alt.Scale(domain=["Over", "Under"], range=["#22a06b", "#c9474d"])),
         tooltip=["date", "opponent", "value"])
-    numbers = alt.Chart(data).mark_text(dy=-17, fontSize=18 if compact else 24, fontWeight=800, color="#ffffff",
+    numbers = alt.Chart(data).mark_text(dy=-13, fontSize=13 if compact else 16, fontWeight=600, color="#ffffff",
                                         stroke=None).encode(
         x=x, y=alt.datum(0), text="value:Q")  # inside the bar, near the bottom
     mark = alt.Chart(pd.DataFrame({"line": [line]})).mark_rule(
-        color="#facc15", strokeWidth=3.5).encode(y="line:Q")
+        color="#e5e7eb", strokeWidth=1.5, strokeDash=[6, 4]).encode(y="line:Q")
     chart = bars + mark + numbers
     if use_logos:
         chart += alt.Chart(data).mark_image(width=24 if compact else 32, height=24 if compact else 32).encode(
@@ -712,11 +723,11 @@ def line_chart(games, stat, line, compact=False, ranks=None):
         blue = alt.Chart(ranked).encode(
             x=x, y=alt.Y("rank:Q", scale=alt.Scale(domain=[low, low + span], nice=False),
                          axis=alt.Axis(orient="right", values=[1, 5, 10, 15, 20, 25, 30], grid=False,
-                                       title="Defense rank (30 = softest)", titleColor="#60a5fa",
-                                       labelColor="#60a5fa")),
+                                       title="Defense rank (30 = softest)", titleColor="#7c93b8",
+                                       labelColor="#7c93b8")),
             tooltip=["date", "opponent", alt.Tooltip("rank:Q", title="defense rank")])
-        dots = blue.mark_line(color="#38bdf8", strokeWidth=2.5, interpolate="monotone", strokeCap="round",
-                              point=alt.OverlayMarkDef(fill="#0c0d10", stroke="#38bdf8", strokeWidth=2.5, size=75))
+        dots = blue.mark_line(color="#7c93b8", strokeWidth=1.5, opacity=0.8,
+                              point=alt.OverlayMarkDef(fill="#7c93b8", size=28))
         chart = alt.layer(chart, dots).resolve_scale(y="independent")
     if compact:  # narrow bars packed close together
         return bigger(chart.properties(height=380, width=alt.Step(30)))
@@ -893,7 +904,7 @@ def similar_panel(df, player, position, opp, stat, label):
                           "His avg": average, "Result": vs[stat].astype(int), "Diff %": percent})
     colour = lambda v: f"background-color: {'#166534' if v > 0 else '#991b1b'}; color: white"
     st.dataframe(table.style.map(colour, subset=["Diff %"]).format({"His avg": "{:.1f}", "Diff %": "{:+.0f}%"}),
-                 hide_index=True, width="stretch", height=390)
+                 hide_index=True, width="stretch", height="content")
     st.caption(f"Players listed as {position}. Each result is compared with that player's season average, "
                "not a bookmaker line.")
 
@@ -1075,21 +1086,33 @@ def player_page(df, modified, z):
         chips("Filters applied", applied)
         ranks = None
         chart_area = st.container()
-        c = st.columns(2)
+        c = st.columns([1, 1, 2], vertical_alignment="bottom")
         compact = c[0].toggle("Compact graph", key="compact_graph")
         show_rank = c[1].toggle("Blue defense rank line", value=True, key="rank_line")
+        ranked_on = f"{label.lower()} allowed to {position}"
         if show_rank:
-            now = df[(df.season == df.season.max()) & (df.position == position)].dropna(subset=[stat])
-            allowed = now.groupby(["opponent", "date"])[stat].sum().groupby("opponent").mean()
-            ranks = allowed.rank(method="min").astype(int).to_dict()
+            choices = blue_line_choices(df, z, label)
+            choice = c[2].selectbox("Blue line ranks defenses on", list(choices), key="rank_on" + label)
+            kind, what = choices[choice]
+            if kind == "stat":
+                col = TABS[what]
+                now = df[(df.season == df.season.max()) & (df.position == position)].dropna(subset=[col])
+                allowed = now.groupby(["opponent", "date"])[col].sum().groupby("opponent").mean()
+                ranks = allowed.rank(method="min").astype(int).to_dict()
+                ranked_on = f"{stat_words(what)} allowed to {position}"
+            else:
+                this = z[z.date >= df[df.season == df.season.max()].date.min()]
+                table = zone_table(zone_games(this, *what))
+                ranks = table["rank"].astype(int).to_dict()
+                ranked_on = choice.lower() + " (all positions)"
         with chart_area:
             st.altair_chart(line_chart(games.tail(40 if focus else 30), stat, line, compact, ranks),
                             width="content" if compact else "stretch")
         words = (f"Last {len(games.tail(30))} matching games, oldest on the left. "
                  f"Green is over {line:g}, red is at or under.")
         if show_rank:
-            words += (f" Blue line: where each opponent ranks this season for {label.lower()} allowed to "
-                      f"{position} (1 = toughest, 30 = softest).")
+            words += (f" Blue line: where each opponent ranks this season for {ranked_on} "
+                      "(1 = toughest, 30 = softest).")
         st.caption(words)
 
     # --- everything about the matchup in one box, one tab each ---
@@ -1287,23 +1310,55 @@ def extra_page(df, modified):
                  column_config=config)
 
 
-def next_opponent(team):
-    """From fixtures.csv, made by fetch_nba.py. None if there is no fixture."""
+def games_ahead_of(team):
+    """This team's fixtures that have not tipped off yet, soonest first."""
     path = os.path.join(HERE, "fixtures.csv")
     if not os.path.exists(path):
         return None
     f = pd.read_csv(path, parse_dates=["date"])
-    f = f[(f.date >= pd.Timestamp.today().normalize()) & ((f.home == team) | (f.away == team))]
-    if f.empty:
+    f = f[(f.home == team) | (f.away == team)]
+    start = pd.to_datetime(f.date.dt.strftime("%Y-%m-%d") + " " + f.uk_time.astype(str), errors="coerce")
+    now = pd.Timestamp.now(tz="Europe/London").tz_localize(None)
+    f = f[start.fillna(f.date + pd.Timedelta(days=1)) > now]
+    return None if f.empty else f.sort_values(["date", "uk_time"])
+
+
+def upcoming_games():
+    """Fixtures that have not tipped off, with their UK start time."""
+    path = os.path.join(HERE, "fixtures.csv")
+    if not os.path.exists(path):
+        return pd.DataFrame(columns=["home", "away", "start"])
+    f = pd.read_csv(path, parse_dates=["date"])
+    f["start"] = pd.to_datetime(f.date.dt.strftime("%Y-%m-%d") + " " + f.uk_time.astype(str), errors="coerce")
+    return f[f.start > pd.Timestamp.now(tz="Europe/London").tz_localize(None)]
+
+
+def tonight_cutoff():
+    """Where the next night of games ends. Games run into the small hours UK time, so it ends at midday."""
+    games = upcoming_games()
+    first = games.start.min() if len(games) else pd.Timestamp.now(tz="Europe/London").tz_localize(None)
+    midday = first.normalize() + pd.Timedelta(hours=12)
+    return midday if first < midday else midday + pd.Timedelta(days=1)
+
+
+def tonight_teams():
+    """Teams playing in the next night of games."""
+    games = upcoming_games()
+    games = games[games.start < tonight_cutoff()]
+    return set(games.home) | set(games.away)
+
+
+def next_opponent(team):
+    """From fixtures.csv, made by fetch_nba.py. None if there is no fixture."""
+    f = games_ahead_of(team)
+    if f is None:
         return None
-    game = f.sort_values(["date", "uk_time"]).iloc[0]
+    game = f.iloc[0]
     return (game.away if game.home == team else game.home), game.date, game.uk_time
 
 
 def next_is_home(team):
-    f = pd.read_csv(os.path.join(HERE, "fixtures.csv"), parse_dates=["date"])
-    f = f[(f.date >= pd.Timestamp.today().normalize()) & ((f.home == team) | (f.away == team))]
-    return f.sort_values(["date", "uk_time"]).iloc[0].home == team
+    return games_ahead_of(team).iloc[0].home == team
 
 
 # ---------- injury report ----------
@@ -1356,6 +1411,18 @@ def status_warning(player):
     entry = injury_report().get(plain(player))
     if entry:
         st.warning(f"{player} is on the injury report: {entry[0]}" + (f" ({entry[1]})" if entry[1] else ""))
+
+
+def blue_line_choices(df, z, label):
+    """What the blue line can rank defenses on: the graph's own stat first, then anything else they allow."""
+    have = [x for x in FILTER_STATS if x != label and df[TABS[x]].notna().any()]
+    out = {f"{x} allowed": ("stat", x) for x in [label] + have}
+    if z is not None:
+        for zone in ZONES:
+            out[f"{zone}: makes allowed"] = ("zone", (zone, "Makes allowed"))
+        for zone in ZONES:
+            out[f"{zone}: assists allowed"] = ("zone", (zone, "Assisted makes allowed (assist zones)"))
+    return out
 
 
 def softness(modified, position, stat):
@@ -1415,8 +1482,14 @@ def apply_jump(df, modified):
 
 
 # ---------- hit rates ----------
+def minute_floors(now, gap):
+    """Each player's own minimum minutes: his last 10 average, less the gap (33 minutes gives 28+)."""
+    recent = now[now.minutes > 0].sort_values("date").groupby("player").tail(10)
+    return (np.floor(recent.groupby("player").minutes.mean()) - gap).clip(lower=0)
+
+
 @st.cache_data
-def hit_rates(modified, low_rank, high_rank, minutes, last, shift, extras=(), venue="", number=0):
+def hit_rates(modified, low_rank, high_rank, gap, last, shift, extras=(), venue="", number=0):
     """Every player and stat: how often he cleared his line in the matching games this season."""
     df = load(modified)
     now = df[df.season == df.season.max()].sort_values("date")
@@ -1429,6 +1502,7 @@ def hit_rates(modified, low_rank, high_rank, minutes, last, shift, extras=(), ve
         order = allowed.groupby("position").rank(method="min")  # 1 = toughest
         also &= pd.Series(order.reindex(keys).values, index=now.index).between(elo, ehi)
     rows = []
+    floors = minute_floors(now, gap)
     for label in HIT_STATS:
         stat = TABS[label]
         have = now.dropna(subset=[stat])
@@ -1442,7 +1516,7 @@ def hit_rates(modified, low_rank, high_rank, minutes, last, shift, extras=(), ve
             if usual.empty:
                 continue
             line = number - 0.5 if number else max(int(usual[stat].median()) + 0.5 + shift, 0.5)
-            part = usual[usual.minutes >= minutes]
+            part = usual[usual.minutes >= floors.get(player, 0)]
             part = part[rank.loc[part.index].between(low_rank, high_rank) & also.loc[part.index]]
             if venue:
                 part = part[part.home == (1 if venue == "Home" else 0)]
@@ -1480,7 +1554,21 @@ def angle_games(modified, player, stat, out):
     for name in out:  # teammates he says are out tonight: only count games without them
         mine = mine[~mine.game_id.isin(played.get(name, set()))]
     there = {n: mine.game_id.isin(played[n]).to_numpy() for n in names if n not in out}
+    zm = zone_matchup(modified)
+    if zm is not None:  # opponents' rank in the zones he uses most (1 = softest)
+        for words, table in zone_filters(zm, player, stat):
+            mine["zone|" + words] = mine.opponent.map(table)
     return mine, there
+
+
+def zone_filters(zm, player, stat):
+    """[(words, {opponent: rank})] for the zones that give him a quarter or more of this stat."""
+    share, total = zm.shares(player, stat)
+    if share is None or total < 20:
+        return []
+    kind = "assisted" if stat == "assists" else "made"
+    what = "assist" if stat == "assists" else "scoring"
+    return [(f"{zonematch.ZONES[x]} {what}", zm.ranks[kind][x].to_dict()) for x in share.index[share >= 0.25]]
 
 
 def expected_minutes(df, player, out):
@@ -1515,15 +1603,20 @@ def angle_masks(mine, there, expected, extras, label, ahead=None):
     others = {name: [(f"facing a top {n} {stat_words(name)} matchup", (mine["soft_" + TABS[name]] <= n).to_numpy())
                      for n in (8, 10, 12, 15)] for name in extras}
     matchup = [((), everything)] + [((w,), m) for w, m in main]
+    for column in [c for c in mine.columns if c.startswith("zone|")]:
+        others[column] = [(f"facing a top {n} {column[5:]} matchup", (mine[column] <= n).to_numpy())
+                          for n in (8, 10, 12, 15)]
     matchup += [((w,), m) for group in others.values() for w, m in group]
     # two defense filters together, e.g. rebounds allowed and offensive rebounds allowed
     pairs = [[main[n - 4] for n in (8, 10, 12, 15)]] + list(others.values())
     for first, second in itertools.combinations(pairs, 2):
         matchup += [((a, c), b & d) for (a, b), (c, d) in itertools.product(first, second)]
     if ahead:  # only filters that will also be true in his next game
-        ranks, at_home = ahead
+        ranks, at_home = ahead[:2]
         fits = {f"facing a top {n} {stat_words(x)} matchup" for x, r in ranks.items()
                 for n in range(4, 31) if r <= n}
+        fits |= {f"facing a top {n} {words} matchup" for words, r in ahead[2].items()
+                 for n in (8, 10, 12, 15) if r <= n}
         matchup = [(w, m) for w, m in matchup if all(x in fits for x in w)]
     minutes = [("", everything)] + [(f"playing {m}+ minutes", (mine.minutes >= m).to_numpy())
                                     for m in (15, 20, 25, 30, 35)
@@ -1631,7 +1724,9 @@ def player_angles(df, modified):
                         f"{time_} UK time.")
             if matching:
                 ranks = {x: softness(modified, position, TABS[x]).get(opp, 99) for x in [label] + extras}
-                ahead = (ranks, at_home)
+                zm = zone_matchup(modified)
+                zones_next = {w: t.get(opp, 99) for w, t in zone_filters(zm, player, stat)} if zm else {}
+                ahead = (ranks, at_home, zones_next)
         chips("Filters applied", [f"Without {n}" for n in used_out] + [f"{expected:g} expected minutes"]
               + (["Matches next game"] if ahead else [])
               + [f"{stat_words(n).capitalize()} allowed rank {a_} to {b_}" for n, (a_, b_) in ranges.items()])
@@ -1693,7 +1788,7 @@ def player_angles(df, modified):
 
 
 @st.cache_data(show_spinner="Looking for streaks...")
-def streaks(modified, low_rank, high_rank, minutes, last, extras, venues, number, fewest):
+def streaks(modified, low_rank, high_rank, gap, last, extras, venues, number, fewest):
     """Hit 90% or more: tries his usual line and two easier ones, home, away and all games."""
     df = load(modified)
     now = df[df.season == df.season.max()].sort_values("date")
@@ -1707,6 +1802,7 @@ def streaks(modified, low_rank, high_rank, minutes, last, extras, venues, number
     also = pd.Series(True, index=now.index)
     for name, elo, ehi in extras:
         also &= ranks_for(TABS[name]).between(elo, ehi)
+    floors = minute_floors(now, gap)
     tables = []
     for label in HIT_STATS:
         stat = TABS[label]
@@ -1715,7 +1811,7 @@ def streaks(modified, low_rank, high_rank, minutes, last, extras, venues, number
         by_player = usual.groupby("player")
         base = np.floor(by_player[stat].median()) + 0.5
         team, pos = have.groupby("player").team.last(), have.groupby("player").position.last()
-        ok = (usual.minutes >= minutes) & ranks_for(stat).loc[usual.index].between(low_rank, high_rank) & also.loc[usual.index]
+        ok = (usual.minutes >= usual.player.map(floors)) & ranks_for(stat).loc[usual.index].between(low_rank, high_rank) & also.loc[usual.index]
         matching = usual[ok]
         for venue in venues:
             part = matching[matching.home == (1 if venue == "Home" else 0)] if venue else matching
@@ -1742,6 +1838,144 @@ def streaks(modified, low_rank, high_rank, minutes, last, extras, venues, number
     table = pd.concat(tables, ignore_index=True)
     # one row for each player, stat and venue: the hardest number he still clears
     return table.sort_values("Line", ascending=False, kind="stable").drop_duplicates(["Player", "Stat", "Venue"])
+
+
+# the other things a defense allows that go with each stat
+RELATED = {"Points": ["Pull-up pts", "Paint pts", "FTA"], "Rebounds": ["Off reb", "Def reb"],
+           "Assists": ["Points", "Threes"], "Threes": ["3PA", "Points"]}
+
+
+@st.cache_data(show_spinner="Trying the filters for every player...")
+def best_angles(modified, low_rank, high_rank, last, shift, extras, venue, number, fewest, side, ahead_only, stamps):
+    """For every player and stat, the set of filters that gives the best hit rate at his usual line.
+
+    The minutes filter comes from his own predicted minutes, so it differs from player to player.
+    "stamps" only makes it search again when the fixtures or injuries change.
+    """
+    df = load(modified)
+    now = df[df.season == df.season.max()].sort_values("date")
+
+    softness_of = {}  # column -> {(position, opponent): 1 = softest}
+    for label in set(HIT_STATS) | {x for names in RELATED.values() for x in names} | {e[0] for e in extras}:
+        col = TABS[label]
+        have = now.dropna(subset=[col])
+        if have.empty:
+            continue
+        allowed = have.groupby(["position", "opponent", "date"])[col].sum().groupby(["position", "opponent"]).mean()
+        softness_of[label] = allowed.groupby("position").rank(ascending=False, method="min").to_dict()
+
+    latest = latest_teams(modified)
+    zm = zone_matchup(modified)
+    ahead, outs, rows = {}, {}, []
+    for player, mine in now[now.minutes > 0].groupby("player"):
+        if len(mine) < fewest:
+            continue
+        team, position = latest[player], mine.position.iloc[-1]
+        if team not in ahead:
+            fixture = next_opponent(team)
+            ahead[team] = (fixture[0], next_is_home(team)) if fixture else None
+        if team not in outs:
+            outs[team] = [(n, set(now[(now.player == n) & (now.team == team) & (now.minutes > 0)].game_id))
+                          for n in key_outs(df, team)]
+        nxt = ahead[team] if ahead_only else None
+        opponents = mine.opponent.to_numpy()
+        ranks = {label: np.array([table.get((position, o), np.nan) for o in opponents])
+                 for label, table in softness_of.items()}
+        everything = np.ones(len(mine), dtype=bool)
+        base = everything.copy()
+        for name, elo, ehi in extras:  # your own ranking filters, 1 = toughest
+            order = 31 - ranks.get(name, np.full(len(mine), np.nan))
+            base &= (order >= elo) & (order <= ehi)
+        if venue:
+            base &= (mine.home == (1 if venue == "Home" else 0)).to_numpy()
+
+        # minutes he should reach: a little, or a bit more, under what he is predicted to play
+        away_now = tuple(n for n, _ in outs[team] if n != player)
+        predicted = expected_minutes(df, player, away_now)
+        steps = sorted({max(int(predicted) - gap, 10) for gap in (3, 5, 8)})
+        play = [(f"playing {m}+ minutes", (mine.minutes >= m).to_numpy()) for m in steps]
+        place = [("", everything)]
+        if not venue:
+            options = [("at home", 1), ("away", 0)]
+            if nxt:
+                options = [options[0 if nxt[1] else 1]]
+            place += [(words, (mine.home == flag).to_numpy()) for words, flag in options]
+        mates = [("", everything)]
+        for name, played in outs[team]:
+            if name != player:
+                mates.append((f"without {name}", ~mine.game_id.isin(played).to_numpy()
+                              & (mine.team == team).to_numpy()))
+        context = [(tuple(w for w, _ in g if w), np.logical_and.reduce([base] + [m for _, m in g]))
+                   for g in itertools.product(play, place, mates)]
+        context_masks = np.array([m for _, m in context])
+
+        for label in HIT_STATS:
+            stat = TABS[label]
+            have = mine[stat].notna().to_numpy()
+            if not have.any() or label not in ranks:
+                continue
+            line = number - 0.5 if number else max(int(mine[stat].median()) + 0.5 + shift, 0.5)
+            if not number and line < 1.5:
+                continue  # "1 or more" is not worth showing
+            order = 31 - ranks[label]  # 1 = toughest, for your slider
+            start = have & (order >= low_rank) & (order <= high_rank)
+            defense = [("", everything)]
+            for name in [label] + RELATED.get(label, []):
+                if name not in ranks:
+                    continue
+                theirs = softness_of[name].get((position, nxt[0])) if nxt else None
+                for n in (8, 10, 12, 15):
+                    for words, mask, fits in [
+                            ("top", ranks[name] <= n, theirs is None or theirs <= n),
+                            ("bottom", ranks[name] >= 31 - n, theirs is None or theirs >= 31 - n)]:
+                        if fits:
+                            defense.append((f"facing a {words} {n} {stat_words(name)} matchup", mask))
+            if zm is not None:  # the zones he gets this stat from
+                for words, table in zone_filters(zm, player, stat):
+                    theirs = table.get(nxt[0]) if nxt else None
+                    rank = np.array([table.get(o, np.nan) for o in opponents])
+                    for n in (8, 10, 12, 15):
+                        for side_, mask, fits in [("top", rank <= n, theirs is None or theirs <= n),
+                                                  ("bottom", rank >= 31 - n, theirs is None or theirs >= 31 - n)]:
+                            if fits:
+                                defense.append((f"facing a {side_} {n} {words} matchup", mask))
+            defense_masks = np.array([m for _, m in defense])
+            # every context with every defense filter at once
+            masks = (context_masks[:, None, :] & defense_masks[None, :, :]).reshape(-1, len(mine)) & start
+            over = (mine[stat] > line).to_numpy()
+            from_end = masks[:, ::-1].cumsum(axis=1)[:, ::-1]  # 1 = his latest matching game
+            extra_count = np.array([len(c[0]) + bool(d[0]) for c in context for d in defense])
+            found = None
+            for recent in ([last] if last else [0, 5, 10, 15]):
+                part = masks & (from_end <= recent) if recent else masks
+                games = part.sum(axis=1)
+                hit = part[:, over].sum(axis=1)
+                good = {"Over": hit, "Under": games - hit, "Either": np.maximum(hit, games - hit)}[side]
+                usable = games >= fewest
+                if recent and not last:
+                    usable &= masks.sum(axis=1) > recent
+                keep = np.flatnonzero(usable)
+                if not len(keep):
+                    continue
+                rate = good[keep] / games[keep]
+                i = keep[np.lexsort((extra_count[keep], -games[keep], -rate))[0]]
+                score = (good[i] / games[i], games[i], -(extra_count[i] + bool(recent)))
+                if found is None or score > found[0]:
+                    found = (score, i, part[i], int(hit[i]), recent)
+            if found is None:
+                continue
+            _, i, chosen_mask, hit, recent = found
+            chosen = mine[chosen_mask]
+            (words_context, _), (words_defense, _) = context[i // len(defense)], defense[i % len(defense)]
+            when = ([words_defense] if words_defense else []) + list(words_context)
+            when += [venue.lower() + " games"] if venue else []
+            when += [f"last {recent} of those games"] if recent else []
+            when += [f"{stat_words(x)} allowed ranked {a} to {b}" for x, a, b in extras]
+            rows.append((player, team, position, label, line, len(chosen), hit, chosen[stat].mean(),
+                         100 * over[have].mean(), tuple(int(g) for g in chosen.game_id), venue, ", ".join(when),
+                         round(predicted, 1)))
+    return pd.DataFrame(rows, columns=["Player", "Team", "Pos", "Stat", "Line", "Games", "over", "Average",
+                                       "All games over %", "ids", "Venue", "When", "Predicted mins"])
 
 
 def hits_page(df, modified):
@@ -1771,7 +2005,8 @@ def hits_page(df, modified):
                 number = c[1].number_input("Check this number, this many or more (0 = his usual)", 0, 60, 0,
                                            key="hit_number")
                 c = st.columns(4)
-                minutes = c[0].number_input("Played at least (minutes)", 0, 48, 20, key="hit_minutes")
+                gap = c[0].number_input("Minutes: how far under his usual still counts", 0, 30, 5, key="hit_gap",
+                                        help="5 means a player who usually plays 33 minutes needs 28 or more.")
                 fewest = c[1].number_input("At least this many games", 1, 40, 8, key="hit_fewest")
                 last = c[2].number_input("Only his last N games (0 = all)", 0, 82, 0, key="hit_last")
                 shift = c[3].number_input("Move every line up or down", -10, 10, 0, key="hit_shift",
@@ -1779,7 +2014,7 @@ def hits_page(df, modified):
                 hide_out = bool(injury_report()) and st.checkbox("Hide players who are out", value=True,
                                                                  key="hit_hide_out")
         venue = {"Home only": "Home", "Away only": "Away"}.get(venue_pick, "")
-        words = [f"{minutes}+ minutes", f"{fewest}+ games"]
+        words = [f"Each player's usual minutes less {gap}", f"{fewest}+ games"]
         if venue:
             words.append(venue + " games only")
         if number:
@@ -1797,15 +2032,24 @@ def hits_page(df, modified):
 
     if show == "90%+ streaks":
         side = "Over"  # a streak is always the over
-        table = streaks(modified, low, high, minutes, last, extras, (venue,) if venue else ("", "Home", "Away"),
+        table = streaks(modified, low, high, gap, last, extras, (venue,) if venue else ("", "Home", "Away"),
                         number, fewest)
+    elif show == "Each player's best":
+        ahead_only = st.checkbox("Only use filters that match their next game", value=True, key="hit_next")
+        stamps = tuple(os.path.getmtime(p) if os.path.exists(p) else 0
+                       for p in (os.path.join(HERE, x) for x in ("fixtures.csv", "injuries.csv")))
+        stamps += (str(pd.Timestamp.now().floor("30min")),)  # search again once games have tipped off
+        st.caption("Minutes come from each player's own predicted minutes.")
+        table = best_angles(modified, low, high, last, shift, extras, venue, number, fewest, side, ahead_only, stamps)
     else:
-        table = hit_rates(modified, low, high, minutes, last, shift, extras, venue, number).assign(Venue=venue)
+        table = hit_rates(modified, low, high, gap, last, shift, extras, venue, number).assign(Venue=venue)
         table = table[table.Games >= fewest]
     if label != "All":
         table = table[table.Stat == label]
     if team != "All teams":
         table = table[table.Team == team]
+    if tonight_teams():
+        table = table[table.Team.isin(tonight_teams())]
     if table.empty:
         st.info("No players match. Try a wider rank range or fewer games.")
         return
@@ -1832,8 +2076,12 @@ def hits_page(df, modified):
     chosen = table[["Player", "Stat", "Line", "Pick", "ids", "Venue"]]  # same order as the rows shown
     table["Line"] = np.where(table.Pick == "Over", (table.Line + 0.5).astype(int).astype(str) + "+",
                              "under " + table.Line.astype(str))
-    def when(name, place):  # spell out what each row's record is counting
-        words = [f"played {minutes}+ minutes" if minutes else "any minutes"]
+    season = df[df.season == df.season.max()]
+    floors = minute_floors(season, gap)
+
+    def when(name, place, player):  # spell out what each row's record is counting
+        floor = int(floors.get(player, 0))
+        words = [f"played {floor}+ minutes" if floor else "any minutes"]
         if (low, high) != (1, 30):
             words.append(f"{stat_words(name)} defense ranked {low} to {high}")
         else:
@@ -1845,27 +2093,33 @@ def hits_page(df, modified):
             words.append(f"last {last} of those games")
         return ", ".join(words)
 
-    table["When"] = [when(n, v) for n, v in zip(table.Stat, table.Venue)]
+    if show != "Each player's best":  # the search already says which filters it used
+        table["When"] = [when(n, v, p) for n, v, p in zip(table.Stat, table.Venue, table.Player)]
     table = table[["Player", "Status", "Team", "Next game", "Pos", "Stat", "Pick", "Line", "Hit rate", "Hits",
-                   "When", "Average", "All games"]]
+                   "When", "Average", "All games"] + (["Predicted mins"] if "Predicted mins" in table else [])]
     about = ("90% or better, trying his usual game and one or two below it. " if show == "90%+ streaks"
-             else "The line is each player's usual (median) game. ")
+             else "The filters are picked automatically to give the best hit rate, so some perfect records "
+             "are luck. " if show == "Each player's best" else "The line is each player's usual (median) game. ")
     st.caption(f"{len(table)} rows, this season, highest first. {about}These are not bookmaker lines. "
                "'All games' is the same pick with no defense or minutes filter. "
                "Click the box at the left of a row to see those games on the graph.")
     picked = st.dataframe(table, hide_index=True, width="stretch", height=900,
                           on_select="rerun", selection_mode="single-row",
-                          key=f"pick_all_{venue}_{number}_{label}_{show}_{side}_{team}_{low}_{high}_{minutes}_{fewest}_{last}_{shift}_{extras}",
+                          key=f"pick_all_{venue}_{number}_{label}_{show}_{side}_{team}_{low}_{high}_{gap}_{fewest}_{last}_{shift}_{extras}",
                           column_config={
         "When": st.column_config.TextColumn(width="large"),
         "Hit rate": st.column_config.NumberColumn(format="%.0f%%"),
         "Average": st.column_config.NumberColumn(format="%.1f"),
         "All games": st.column_config.NumberColumn(format="%.0f%%")})
-    if picked.selection.rows:
+    if picked.selection.rows and show == "Each player's best":
+        r = chosen.iloc[picked.selection.rows[0]]
+        open_graph(r.Player, TABS[r.Stat], float(r.Line), r.ids,
+                   f"{r.Pick.lower()} {r.Line:g} {r.Stat.lower()}, {table.When.iloc[picked.selection.rows[0]]}")
+    elif picked.selection.rows:
         r = chosen.iloc[picked.selection.rows[0]]
         open_graph(r.Player, TABS[r.Stat], float(r.Line), r.ids,
                    f"{r.Pick.lower()} {r.Line:g} {r.Stat.lower()}, defense rank {low} to {high}, "
-                   f"{minutes}+ minutes" + (f", {r.Venue.lower()} games" if r.Venue else "")
+                   f"{int(floors.get(r.Player, 0))}+ minutes" + (f", {r.Venue.lower()} games" if r.Venue else "")
                    + (f", last {last}" if last else "")
                    + "".join(f", {x.lower()} allowed rank {a_} to {b_}" for x, a_, b_ in extras))
 
@@ -1881,6 +2135,32 @@ def matchup_factor(modified, position, opp, stat):
     up = min(max((rank - 20) / 10, 0), 1)
     down = min(max((11 - rank) / 10, 0), 1)
     return 1 + BOOST * (up - down)
+
+
+def games_folder():
+    path = zones_path()
+    folder = os.path.join(os.path.dirname(path), "games") if path else ""
+    return folder if os.path.isdir(folder) else None
+
+
+@st.cache_resource(show_spinner="Working out shot zone matchups...")
+def _zone_matchup(modified, folder, folder_modified):
+    players = pd.read_csv(os.path.join(HERE, "Players.csv"), usecols=["personId", "firstName", "lastName"])
+    return zonematch.Matchup(zonematch.read_shots(folder), load(modified), players)
+
+
+def zone_matchup(modified):
+    """None if there are no game files or no Players.csv."""
+    folder = games_folder()
+    if folder is None or not os.path.exists(os.path.join(HERE, "Players.csv")):
+        return None
+    return _zone_matchup(modified, folder, os.path.getmtime(folder))
+
+
+def zone_factor(modified, player, opp, stat):
+    """Raise or lower a projection for where he gets his points or assists against what they allow there."""
+    zm = zone_matchup(modified)
+    return 1.0 if zm is None else zm.factor(player, opp, stat)
 
 
 LEARN_FROM = 100  # finished picks needed for a stat before its projections are corrected
@@ -1950,7 +2230,12 @@ def picks(df, modified):
     files = tuple(os.path.getmtime(p) if os.path.exists(p) else 0
                   for p in (os.path.join(HERE, x) for x in ("lines.csv", "injuries.csv")))
     table = build_picks(modified, model_stamp(), files, str(pd.Timestamp.today().date()), chosen_book())
-    save_picks(df, table)
+    if not table.empty:  # checked every time, so a game drops off as soon as it tips off
+        start = pd.to_datetime(table.Date + " " + table.Time).dt.tz_localize("Europe/London")
+        table = table[start > pd.Timestamp.now(tz="Europe/London")].reset_index(drop=True)
+    save_picks(df, table)  # every upcoming pick is saved, whatever is shown
+    if not table.empty:  # only the next night of games
+        table = table[pd.to_datetime(table.Date + " " + table.Time) < tonight_cutoff()].reset_index(drop=True)
     return table
 
 
@@ -1967,7 +2252,7 @@ def save_picks(df, table):
     if not keep.any():
         return  # never save a pick after the game has started
     new = table[keep][["Date", "Time", "Player", "Team", "Game", "Stat", "Line", "Projected", "Pick", "Chance",
-                       "Odds", "Base"]].assign(US_date=us_date[keep])
+                       "Odds", "Edge", "Base"]].assign(US_date=us_date[keep])
     old = pd.read_csv(HISTORY) if os.path.exists(HISTORY) else new.head(0)
     both = pd.concat([old, new], ignore_index=True) if len(old) else new
     both = both.drop_duplicates(["US_date", "Player", "Stat"], keep="last")
@@ -2005,7 +2290,32 @@ def graded(df):
             result.append("Push")
         else:
             result.append("Right" if (got > r.Line) == (r.Pick == "Over") else "Wrong")
-    return table.assign(Actual=actual, Result=result)
+    return with_edge(table).assign(Actual=actual, Result=result)
+
+
+def with_edge(table):
+    """Fill in the edge for picks saved before it was kept (chance minus what the odds imply)."""
+    if "Odds" not in table or "Chance" not in table:
+        return table
+    saved = pd.to_numeric(table["Edge"], errors="coerce") if "Edge" in table else pd.Series(np.nan, table.index)
+    return table.assign(Edge=saved.fillna(table.Chance - 100 / table.Odds))
+
+
+EDGE_GROUPS = [("20 or more", 20, np.inf), ("10 to 20", 10, 20), ("5 to 10", 5, 10),
+               ("0 to 5", 0, 5), ("Below 0", -np.inf, 0)]
+
+
+def by_edge(done):
+    """How the finished picks did, grouped by the size of the edge before tip-off."""
+    rows = []
+    for name, low, high in EDGE_GROUPS:
+        part = done[(done.Edge >= low) & (done.Edge < high)]
+        if len(part):
+            won = (part.Result == "Right").sum()
+            money = np.where(part.Result == "Right", part.Odds - 1, -1)
+            rows.append({"Edge": name, "Picks": len(part), "Won": won, "Lost": len(part) - won,
+                         "Hit rate": 100 * won / len(part), "Profit": np.nansum(money)})
+    return pd.DataFrame(rows)
 
 
 def day_picks(box, day):
@@ -2015,7 +2325,7 @@ def day_picks(box, day):
                                (os.path.join(HERE, "past_results.csv"), "date", "Picks from the past-lines test")]:
         if not os.path.exists(path):
             continue
-        table = pd.read_csv(path, parse_dates=[column])
+        table = with_edge(pd.read_csv(path, parse_dates=[column]))
         table = table[table[column] == day]
         if len(table):
             found, words = table, note
@@ -2043,14 +2353,20 @@ def day_picks(box, day):
             result = "Push"
         else:
             result = "Won" if (value > line) == (pick == "Over") else "Lost"
-        rows.append((player, stat, pick, line, value, result))
+        odds, edge = getattr(r, "Odds", np.nan), getattr(r, "Edge", np.nan)
+        rows.append((player, stat, pick, line, odds, edge, value, result))
     if not rows:
         st.caption("No picks saved for this day.")
         return
-    out = pd.DataFrame(rows, columns=["Player", "Stat", "Pick", "Line", "Got", "Result"])
+    out = pd.DataFrame(rows, columns=["Player", "Stat", "Pick", "Line", "Odds", "Edge", "Got", "Result"])
+    out = out.sort_values("Edge", ascending=False)
+    if out.Odds.isna().all():
+        out = out.drop(columns=["Odds", "Edge"])
     won, lost = (out.Result == "Won").sum(), (out.Result == "Lost").sum()
     st.markdown(f"##### {words}: {won} won, {lost} lost")
-    st.dataframe(out, hide_index=True, width="stretch", height=300)
+    st.dataframe(out, hide_index=True, width="stretch", height="content",
+                 column_config={"Odds": st.column_config.NumberColumn(format="%.2f"),
+                                "Edge": st.column_config.NumberColumn(format="%+.0f")})
 
 
 def just_played():
@@ -2090,7 +2406,7 @@ def just_played():
         st.markdown("##### Every player")
         st.dataframe(box[["player", "team", "points", "rebounds", "assists", "threes", "Status"]].rename(
             columns={"player": "Player", "team": "Team", "points": "Pts", "rebounds": "Reb",
-                     "assists": "Ast", "threes": "3PM"}), hide_index=True, width="stretch", height=400)
+                     "assists": "Ast", "threes": "3PM"}), hide_index=True, width="stretch", height="content")
 
 
 def results_view(df):
@@ -2125,6 +2441,11 @@ def results_view(df):
             st.markdown(" · ".join(words))
         else:
             st.info("No finished games yet. Results appear after the next data update.")
+        if len(done):
+            st.markdown("##### Which edges won")
+            st.dataframe(by_edge(done), hide_index=True, width="stretch",
+                         column_config={"Hit rate": st.column_config.NumberColumn(format="%.0f%%"),
+                                        "Profit": st.column_config.NumberColumn(format="%+.1f")})
         notes = []
         every = graded(df)
         for name in HIT_STATS:
@@ -2134,9 +2455,11 @@ def results_view(df):
             else:
                 notes.append(f"{name.lower()} {learned(df, TABS[name]) - 1:+.1%}")
         st.caption("Self-correction from these results (starts once a stat has enough): " + ", ".join(notes) + ".")
-    st.dataframe(table[["US_date", "Player", "Stat", "Line", "Projected", "Pick", "Chance", "Actual", "Result"]]
-                 .sort_values(["US_date", "Chance"], ascending=False), hide_index=True, width="stretch", height=600,
+    st.dataframe(table[["US_date", "Player", "Stat", "Line", "Projected", "Pick", "Odds", "Edge", "Chance",
+                        "Actual", "Result"]].sort_values(["US_date", "Edge"], ascending=False), hide_index=True, width="stretch", height="content",
                  column_config={"US_date": st.column_config.DateColumn("Game date", format="DD MMM"),
+                                "Odds": st.column_config.NumberColumn(format="%.2f"),
+                                "Edge": st.column_config.NumberColumn(format="%+.0f"),
                                 "Chance": st.column_config.NumberColumn(format="%.0f%%")})
 
 
@@ -2146,6 +2469,15 @@ def build_picks(modified, stamp, files, day, bookmaker):
     book = upcoming_lines(bookmaker)
     if book is None:
         return pd.DataFrame()
+    # one game per team: the next one that has not tipped off (two for a team would break the model)
+    book = book.assign(start=book.date.dt.strftime("%Y-%m-%d") + " " + book.time)
+    book = book[pd.to_datetime(book.start).dt.tz_localize("Europe/London") > pd.Timestamp.now(tz="Europe/London")]
+    taken, first = set(), set()
+    for g in book[["start", "home", "away"]].drop_duplicates().sort_values("start").itertuples(index=False):
+        if g.home not in taken and g.away not in taken:
+            first.add((g.start, g.home, g.away))
+        taken.update([g.home, g.away])
+    book = book[[g in first for g in zip(book.start, book.home, book.away)]].drop(columns="start")
     now = df[(df.season == df.season.max()) & (df.minutes > 0)]
     latest = latest_teams(modified)
     known = {plain(n): n for n in now.player.unique()}
@@ -2195,6 +2527,7 @@ def build_picks(modified, stamp, files, day, bookmaker):
         mine = now[now.player == name].sort_values("date").dropna(subset=[stat])
         hit = mine[stat] > line if side == "Over" else mine[stat] < line
         rank = toughness(modified, position, stat).get(opp)
+        zoned = zone_factor(modified, name, opp, stat)
         why = [f"Projected {mean:.1f} against a line of {line:g}",
                f"{side.lower()} in {int(hit.tail(10).sum())} of his last {len(hit.tail(10))}"]
         if rank:
@@ -2202,6 +2535,8 @@ def build_picks(modified, stamp, files, day, bookmaker):
             near = mine.opponent.map(toughness(modified, position, stat)).between(rank - 5, rank + 5)
             if near.sum() >= 3:
                 why.append(f"{int(hit[near].sum())} of {int(near.sum())} against similar defenses")
+        if round(zoned, 3) != 1:
+            why.append(f"shot zones {'raised' if zoned > 1 else 'lowered'} it {abs(zoned - 1):.0%}")
         if round(factor, 3) != 1:
             why.append(f"projection {'raised' if factor > 1 else 'lowered'} {abs(factor - 1):.0%} for the matchup")
         if out:
@@ -2220,57 +2555,6 @@ def build_picks(modified, stamp, files, day, bookmaker):
     return pd.DataFrame(rows)
 
 
-def started_picks(df):
-    """Today's picks for games that have tipped off, as they were saved beforehand."""
-    if not os.path.exists(HISTORY):
-        return
-    table = pd.read_csv(HISTORY, parse_dates=["US_date"])
-    start = pd.to_datetime(table.Date + " " + table.Time).dt.tz_localize("Europe/London")
-    now = pd.Timestamp.now(tz="Europe/London")
-    table = table[(start <= now) & (start > now - pd.Timedelta(hours=30))]
-    if table.empty:
-        return
-    try:
-        import scores
-    except ImportError:
-        scores = None
-    with st.container(border=True, key="box_started"):
-        st.markdown("#### Games already started")
-        got = {}
-        if scores:
-            if st.button("Get the latest scores", key="live_scores"):
-                try:
-                    with st.spinner("Getting the latest scores..."):
-                        scores.refresh()
-                except Exception as e:
-                    st.error(f"Could not get the scores: {e}")
-            for r in scores.recent().itertuples():
-                got[(r.date, r.player)] = (r.points, r.rebounds, r.assists, r.threes, r.final)
-        for r in df[df.date >= table.US_date.min()].itertuples():
-            got[(r.date, r.player)] = (r.points, r.rebounds, r.assists, r.threes, True)
-        column = {"Points": 0, "Rebounds": 1, "Assists": 2, "Threes": 3}
-        so_far, status = [], []
-        for r in table.itertuples():
-            line = got.get((r.US_date, r.Player))
-            if line is None:
-                so_far.append(np.nan)
-                status.append("No numbers yet")
-                continue
-            value = float(line[column[r.Stat]])
-            so_far.append(value)
-            if not line[4]:
-                status.append("In play")
-            elif value == r.Line:
-                status.append("Push")
-            else:
-                status.append("Right" if (value > r.Line) == (r.Pick == "Over") else "Wrong")
-        table = table.assign(**{"So far": so_far, "Status": status}).sort_values("Chance", ascending=False)
-        st.dataframe(table[["Player", "Team", "Game", "Stat", "Line", "Projected", "Pick", "Chance", "So far",
-                            "Status"]], hide_index=True, width="stretch",
-                     column_config={"Chance": st.column_config.NumberColumn(format="%.0f%%"),
-                                    "So far": st.column_config.NumberColumn(format="%.0f")})
-
-
 def picks_page(df, modified):
     st.header("Today's picks")
     view = st.segmented_control("View", ["Today", "Results"], default="Today", key="picks_view",
@@ -2280,7 +2564,6 @@ def picks_page(df, modified):
             picks(df, modified)  # makes sure the newest picks are saved
         results_view(df)
         return
-    started_picks(df)
     if upcoming_lines() is None:
         st.info("No lines saved yet. Put your SportsGameOdds key in sgo_key.txt, then press "
                 "Update fixtures, injuries and lines on the left.")
@@ -2295,8 +2578,10 @@ def picks_page(df, modified):
         st.error(f"Could not work out the picks: {e}")
         return
     if table.empty:
-        st.info("The saved lines could not be matched to players in your logs.")
+        st.info("No lines for upcoming games. Press the update button on the left to fetch them.")
         return
+    top_ten(table)
+    st.markdown("#### Every pick")
     with st.container(border=True, key="box_picks_filters"):
         label = st.segmented_control("Stat", ["All"] + HIT_STATS, default="All", key="picks_stat") or "All"
         side = st.segmented_control("Over or under", ["Both", "Over", "Under"], default="Both",
@@ -2323,7 +2608,7 @@ def picks_page(df, modified):
                f"Your logs go up to {df.date.max():%d %b}. Click a row's box to see his graph.")
     percent = {x: st.column_config.NumberColumn(format="%.0f%%") for x in ["Chance", "Last 10", "Season"]}
     picked = st.dataframe(
-        table.drop(columns=["ids", "Why", "Date", "Time", "Base"]), hide_index=True, width="stretch", height=560,
+        table.drop(columns=["ids", "Why", "Date", "Time", "Base"]), hide_index=True, width="stretch", height="content",
         on_select="rerun", selection_mode="single-row", key=f"pick_lines_{label}_{team}_{side}_{order}_{agree}",
         column_config={**percent, "Edge": st.column_config.NumberColumn(format="%+.0f"),
                        "Odds": st.column_config.NumberColumn(format="%.2f")})
@@ -2333,6 +2618,40 @@ def picks_page(df, modified):
     st.markdown("#### Why: the top 10")
     for r in table.head(10).itertuples():
         st.markdown(f"**{r.Player}: {r.Pick.lower()} {r.Line:g} {r.Stat.lower()}** ({r.Chance:.0f}%). {r.Why}.")
+
+
+def top_ten(table):
+    """The ten biggest edges for each stat, one tab each."""
+    start = pd.to_datetime(table.Date + " " + table.Time).dt.tz_localize("Europe/London")
+    table = table[(start > pd.Timestamp.now(tz="Europe/London")) & (table.Edge > 0)]
+    if table.empty:
+        return
+    st.markdown("#### Top 10 by stat")
+    way = st.segmented_control("Show", ["Both", "Overs", "Unders"], default="Both", key="top_side") or "Both"
+    if way != "Both":
+        table = table[table.Pick == way[:-1]]
+    for tab, label in zip(st.tabs(HIT_STATS), HIT_STATS):
+        with tab:
+            best = table[table.Stat == label].sort_values("Edge", ascending=False).head(10)
+            if best.empty:
+                st.caption("No picks with an edge.")
+                continue
+            columns = st.columns(2)
+            for i, r in enumerate(best.itertuples()):
+                colour = "#16a34a" if r.Pick == "Over" else "#dc2626"
+                price = f" at {r.Odds:.2f}" if pd.notna(r.Odds) else ""
+                columns[i // 5].markdown(
+                    f'<div style="display:flex;align-items:center;gap:12px;background:#1a1d27;border-radius:12px;'
+                    f'border-left:6px solid {colour};padding:8px 14px;margin-bottom:8px">'
+                    f'<div style="font-size:1.5rem;font-weight:800;color:#f97316;min-width:34px">{i + 1}</div>'
+                    f'<div style="flex:1"><b>{html.escape(r.Player)}</b><br>'
+                    f'<span style="color:{colour};font-weight:700">{r.Pick.upper()} {r.Line:g}</span> '
+                    f'<span style="font-size:0.8rem;color:#9aa0ad">{html.escape(r.Team)} {html.escape(r.Game)}'
+                    f' &middot; projected {r.Projected:g}</span></div>'
+                    f'<div style="text-align:right"><span style="font-size:1.3rem;font-weight:800">{r.Edge:+.0f}</span>'
+                    f'<br><span style="font-size:0.75rem;color:#9aa0ad">{r.Chance:.0f}%{price}</span></div></div>',
+                    unsafe_allow_html=True)
+    st.caption("Ranked by edge: the model's chance minus the bookmaker's. Green bar = over, red = under.")
 
 
 def edges_page(df, modified):
@@ -2350,6 +2669,8 @@ def edges_page(df, modified):
     if not table.empty:  # only games that have not tipped off
         start = pd.to_datetime(table.Date + " " + table.Time).dt.tz_localize("Europe/London")
         table = table[(start > pd.Timestamp.now(tz="Europe/London")) & table.Edge.notna()]
+        top_ten(table)
+        st.markdown("#### The detail behind them")
     c = st.columns(3)
     side = c[0].segmented_control("Over or under", ["Both", "Over", "Under"], default="Both", key="edge_side") or "Both"
     label = c[1].selectbox("Stat", ["All"] + HIT_STATS, key="edge_stat")
@@ -2486,7 +2807,7 @@ def sheet_page(df, modified):
     about = {g[0]: (g[2], g[3]) for g in games}
     for col in ["points", "rebounds", "assists", "threes"]:
         fix = learned(df, col)
-        table[col] = [v * matchup_factor(modified, *about[n], col) * fix for n, v in zip(table.player, table[col])]
+        table[col] = [v * matchup_factor(modified, *about[n], col) * zone_factor(modified, n, about[n][1], col) * fix for n, v in zip(table.player, table[col])]
     extra = pd.DataFrame([info[n] for n in table.player])
     table = pd.concat([extra, table.rename(columns={"player": "Player", "minutes": "Mins", "points": "Pts",
                                                      "rebounds": "Reb", "assists": "Ast", "threes": "3PM"})], axis=1)
@@ -2511,6 +2832,89 @@ def sheet_page(df, modified):
                  column_config={x: st.column_config.NumberColumn(format="%.1f") for x in numbers})
     st.download_button("Download this sheet (opens in Excel)", table.to_csv(index=False).encode("utf-8-sig"),
                        file_name=f"projections {day} {team}.csv", mime="text/csv")
+
+
+def teams_page(df, modified):
+    """One team at a time: a small table for each player with all four projections."""
+    st.header("Teams")
+    try:
+        stamp = model_stamp()
+        games, info = slate(df, modified)
+    except FileNotFoundError:
+        st.warning("Put model.py in the same folder as app.py.")
+        return
+    if not games:
+        st.info("No upcoming fixtures. Press Update fixtures, injuries and lines on the left.")
+        return
+    playing = sorted({g[1] for g in games})
+    playing = [t for t in playing if t in tonight_teams()] or playing
+    team = st.pills("Team", playing, default=playing[0], key="teams_pick") or playing[0]
+    mine = [g for g in games if g[1] == team]
+    try:
+        table = all_projections(modified, stamp, tuple(games)).set_index("player")
+        book = picks(df, modified) if upcoming_lines() is not None else pd.DataFrame()
+    except Exception as e:
+        st.error(f"Could not make the projections: {e}")
+        return
+    first = info[mine[0][0]]
+    st.markdown(f"**{team} {first['Opponent']}**, {first['Date']} {first['Time']} UK time")
+    out = [f"{n} ({status})" for n, status, _ in listed(df, team) if is_out(status)]
+    if out:
+        st.caption("Out: " + ", ".join(out))
+    stats = {"Points": "points", "Rebounds": "rebounds", "Assists": "assists", "Threes": "threes"}
+    fixes = {col: learned(df, col) for col in stats.values()}
+    lines = {} if book.empty else {(r.Player, r.Stat): r for r in book.itertuples()}
+    mine = [g for g in mine if g[0] in table.index]
+    mine.sort(key=lambda g: -table.at[g[0], "minutes"])
+    grid = ['<table style="width:100%;border-collapse:separate;border-spacing:6px;border:none">',
+            '<tr><th style="text-align:left;border:none;padding:4px 10px">Player</th>']
+    grid += [f'<th style="text-align:center;border:none;padding:4px">{label}</th>' for label in stats]
+    grid.append("</tr>")
+    for name, _, position, opp, *_ in mine:
+        status = info[name]["Status"]
+        grid.append('<tr><td style="border:none;border-radius:10px;background:#1a1d27;padding:8px 12px">'
+                    f'<b>{html.escape(name)}</b><br><span style="font-size:0.75rem;color:#9aa0ad">'
+                    f'{table.at[name, "minutes"]:.0f} mins{" &middot; " + html.escape(status) if status else ""}</span></td>')
+        for label, col in stats.items():
+            line = lines.get((name, label))
+            value = line.Projected if line else (table.at[name, col]
+                                                 * matchup_factor(modified, position, opp, col)
+                                                 * zone_factor(modified, name, opp, col) * fixes[col])
+            rank = toughness(modified, position, col).get(opp)
+            if rank is None or rank != rank:
+                shade, words = "#2a2e3a", ""
+            else:  # 1 = toughest (red) through to 30 = softest (green)
+                shade, words = f"hsl({(rank - 1) / 29 * 130:.0f}, 62%, 30%)", f"rank {int(rank)}"
+            small = [words] if words else []
+            if line:
+                small.append(f"{line.Pick.lower()} {line.Line:g} ({line.Chance:.0f}%)")
+            grid.append(f'<td style="border:none;border-radius:10px;background:{shade};color:#fff;'
+                        f'text-align:center;padding:8px 4px"><span style="font-size:1.35rem;font-weight:800">'
+                        f'{value:.1f}</span><br><span style="font-size:0.75rem">{" &middot; ".join(small)}</span></td>')
+        grid.append("</tr>")
+    st.markdown("".join(grid) + "</table>", unsafe_allow_html=True)
+    st.caption("Big number = projection. Box colour = the matchup for that stat against his position: red is tough, "
+               "green is soft (rank 1 = toughest, 30 = softest). The pick shows where your bookmaker has a line.")
+
+
+def show_zone_matchup(modified, player, opp):
+    """Where he gets his points and assists, and what this opponent allows there."""
+    zm = zone_matchup(modified)
+    if zm is None:
+        st.caption("Shot zone boost not included: no game files found.")
+        return
+    for stat in zonematch.STATS:
+        t, _ = zm.breakdown(player, opp, stat)
+        if t is None:
+            continue
+        st.markdown(f"**{stat.title()} by zone: {zm.factor(player, opp, stat) - 1:+.1%}**")
+        t = t[t.share > 0].sort_values("share", ascending=False)
+        st.dataframe(pd.DataFrame({
+            "Zone": [zonematch.ZONES[x].capitalize() for x in t.index],
+            f"His {stat}": 100 * t.share, f"{opp} rank (1 = softest)": t["rank"].astype(int),
+            "Against league": 100 * (t.ratio - 1)}), hide_index=True, width="stretch", height="content",
+            column_config={f"His {stat}": st.column_config.NumberColumn(format="%.0f%%"),
+                           "Against league": st.column_config.NumberColumn(format="%+.0f%%")})
 
 
 def projection_page(df, modified, z):
@@ -2612,6 +3016,8 @@ def projection_page(df, modified, z):
         position = df[df.player == player].sort_values("date").position.iloc[-1]
         factors = {s_: matchup_factor(modified, position, opp, s_) for s_ in STATS}
         numbers = {**numbers, **{s_: (numbers[s_][0] * f, numbers[s_][1] * f) for s_, f in factors.items()}}
+        zoned = {s_: zone_factor(modified, player, opp, s_) for s_ in STATS}
+        numbers = {**numbers, **{s_: (numbers[s_][0] * f, numbers[s_][1] * f) for s_, f in zoned.items()}}
         fixes = {s_: learned(df, s_) for s_ in STATS}
         numbers = {**numbers, **{s_: (numbers[s_][0] * f, numbers[s_][1] * f) for s_, f in fixes.items()}}
         new = used_minutes, numbers
@@ -2622,6 +3028,7 @@ def projection_page(df, modified, z):
                 box.metric(s_.title(), f"{numbers[s_][0]:.1f}")
             st.caption("Matchup adjustment included: " + ", ".join(
                 f"{name} {f - 1:+.0%}" for name, f in factors.items()) + ".")
+            show_zone_matchup(modified, player, opp)
             st.caption("Tested by replaying past games. It allows for minutes, form, the opponent, pace and "
                        "teammates who are out. The usage box only changes the old method below.")
             if numbers.get("zones"):
@@ -2683,7 +3090,7 @@ path = zones_path()
 zones = load_zones(path, os.path.getmtime(path), stamp) if path else None
 apply_jump(data, stamp)
 # the three main pages, with the full team tables folded into a drop-down underneath
-page = st.sidebar.radio("Page", ["Today's picks", "Best edges", "Player splits"], key="page", index=2,
+page = st.sidebar.radio("Page", ["Today's picks", "Best edges", "Teams", "Player splits"], key="page", index=3,
                         on_change=lambda: st.session_state.update(more_page=None))
 with st.sidebar.expander("More pages", expanded=st.session_state.get("more_page") is not None):
     more = st.radio("More pages", ["Hit rates", "Projection", "All projections", "Defense rankings", "Shot zones", "More stats"], index=None, key="more_page",
@@ -2702,6 +3109,8 @@ elif page == "Today's picks":
     picks_page(data, stamp)
 elif page == "Best edges":
     edges_page(data, stamp)
+elif page == "Teams":
+    teams_page(data, stamp)
 elif page == "Player splits":
     player_page(data, stamp, zones)
 elif page == "Hit rates":
