@@ -1,4 +1,132 @@
 date,game,player,team,points,rebounds,assists,threes,minutes,final
+2026-12-21,411,Josh Hart,Knicks,9,8,4,2,1,True
+2026-12-21,411,Evan Mobley,Cavaliers,22,12,3,4,1,True
+2026-12-21,411,James Harden,Cavaliers,17,2,7,3,1,True
+2026-12-21,411,Mikal Bridges,Knicks,14,6,5,2,1,True
+2026-12-21,411,Donovan Mitchell,Cavaliers,18,4,7,2,1,True
+2026-12-21,411,OG Anunoby,Knicks,15,5,3,3,1,True
+2026-12-21,411,Jarrett Allen,Cavaliers,11,11,5,0,1,True
+2026-12-21,411,Karl-Anthony Towns,Knicks,22,19,6,2,1,True
+2026-12-21,411,Sam Merrill,Cavaliers,26,2,2,8,1,True
+2026-12-21,411,Tyler Kolek,Knicks,13,1,2,3,1,True
+2026-12-21,411,Dalton Knecht,Knicks,3,3,0,1,1,True
+2026-12-21,411,Craig Porter Jr.,Cavaliers,0,8,3,0,1,True
+2026-12-21,411,Meleek Thomas,Cavaliers,5,4,3,1,1,True
+2026-12-21,411,Pacome Dadiet,Knicks,12,0,1,3,1,True
+2026-12-21,411,Jose Alvarado,Knicks,10,3,5,2,1,True
+2026-12-21,411,James Wiseman,Knicks,2,2,0,0,1,True
+2026-12-21,411,Thomas Bryant,Cavaliers,8,2,0,2,1,True
+2026-12-21,411,Norchad Omier,Cavaliers,0,2,0,0,1,True
+2026-12-21,411,Jaden Akins,Knicks,0,0,0,0,1,True
+2026-12-21,412,Desmond Bane,Magic,30,2,2,7,1,True
+2026-12-21,412,Jalen Suggs,Magic,22,2,11,2,1,True
+2026-12-21,412,Darius Acuff Jr.,Kings,17,1,6,2,1,True
+2026-12-21,412,De'Andre Hunter,Kings,18,5,1,2,1,True
+2026-12-21,412,Tristan da Silva,Magic,13,4,2,3,1,True
+2026-12-21,412,Precious Achiuwa,Kings,7,2,3,1,1,True
+2026-12-21,412,Wendell Carter Jr.,Magic,15,7,2,0,1,True
+2026-12-21,412,Domantas Sabonis,Kings,9,9,2,0,1,True
+2026-12-21,412,Nikola Vucevic,Magic,18,7,3,2,1,True
+2026-12-21,412,Zach LaVine,Kings,7,1,2,1,1,True
+2026-12-21,412,Emanuel Sharp,Kings,3,2,1,0,1,True
+2026-12-21,412,Anthony Black,Magic,11,5,4,1,1,True
+2026-12-21,412,Maxime Raynaud,Kings,9,7,4,0,1,True
+2026-12-21,412,Colin Castleton,Magic,2,3,1,0,1,True
+2026-12-21,412,Kevin Porter Jr.,Magic,12,3,2,1,1,True
+2026-12-21,412,Gabe Vincent,Kings,8,1,1,1,1,True
+2026-12-21,412,Malik Monk,Kings,12,1,4,1,1,True
+2026-12-21,412,Jevon Carter,Magic,0,4,1,0,1,True
+2026-12-21,412,Leaky Black,Kings,2,1,0,0,1,True
+2026-12-21,412,Daeqwon Plowden,Kings,1,2,1,0,1,True
+2026-12-21,412,Dylan Cardwell,Kings,10,9,0,0,1,True
+2026-12-21,412,Jase Richardson,Magic,3,0,3,1,1,True
+2026-12-21,412,Jamal Cain,Magic,5,5,0,1,1,True
+2026-12-21,412,Alex Morales,Magic,5,0,1,0,1,True
+2026-12-21,413,Toumani Camara,Trail Blazers,13,5,1,3,1,True
+2026-12-21,413,Julius Randle,Nets,10,5,1,1,1,True
+2026-12-21,413,Donovan Clingan,Trail Blazers,13,8,0,0,1,True
+2026-12-21,413,Ja Morant,Trail Blazers,11,1,5,1,1,True
+2026-12-21,413,Jayson Kent,Trail Blazers,4,3,0,0,1,True
+2026-12-21,413,Deni Avdija,Trail Blazers,12,6,6,0,1,True
+2026-12-21,413,Keon Ellis,Nets,13,2,0,1,1,True
+2026-12-21,413,Grant Nelson,Nets,4,2,7,0,1,True
+2026-12-21,413,Danny Wolf,Nets,8,10,3,2,1,True
+2026-12-21,413,Egor Demin,Nets,19,2,2,3,1,True
+2026-12-21,413,Scoot Henderson,Trail Blazers,11,3,0,3,1,True
+2026-12-21,413,Jrue Holiday,Trail Blazers,14,3,6,3,1,True
+2026-12-21,413,Moritz Wagner,Nets,9,5,3,2,1,True
+2026-12-21,413,Noah Clowney,Nets,7,4,4,1,1,True
+2026-12-21,413,Robert Williams III,Trail Blazers,4,3,0,0,1,True
+2026-12-21,413,Joshua Jefferson,Nets,6,9,1,1,1,True
+2026-12-21,413,Tyler Bilodeau,Nets,19,6,4,4,1,True
+2026-12-21,413,Jordan Poole,Nets,17,3,2,2,1,True
+2026-12-21,413,Sidy Cissoko,Trail Blazers,1,1,2,0,1,True
+2026-12-21,413,Branden Carlson,Trail Blazers,4,2,1,0,1,True
+2026-12-21,413,Micah Potter,Trail Blazers,4,2,0,0,1,True
+2026-12-21,413,Hansen Yang,Trail Blazers,4,2,2,0,1,True
+2026-12-21,414,Isaac Okoro,Bulls,3,3,1,1,1,True
+2026-12-21,414,Bam Adebayo,Heat,24,8,0,0,1,True
+2026-12-21,414,Klay Thompson,Heat,18,1,2,4,1,True
+2026-12-21,414,Davion Mitchell,Heat,14,3,9,1,1,True
+2026-12-21,414,Matas Buzelis,Bulls,14,8,4,2,1,True
+2026-12-21,414,Giannis Antetokounmpo,Heat,24,9,4,1,1,True
+2026-12-21,414,Josh Giddey,Bulls,14,10,14,2,1,True
+2026-12-21,414,Pelle Larsson,Heat,20,10,2,2,1,True
+2026-12-21,414,Nic Claxton,Bulls,17,9,3,0,1,True
+2026-12-21,414,Norman Powell,Bulls,40,2,3,3,1,True
+2026-12-21,414,Bobby Portis,Heat,8,4,1,2,1,True
+2026-12-21,414,Noa Essengue,Bulls,9,5,0,1,1,True
+2026-12-21,414,Ryan Conwell,Heat,3,1,4,1,1,True
+2026-12-21,414,Tre Jones,Bulls,12,5,4,1,1,True
+2026-12-21,414,Nikola Jovic,Heat,10,2,4,2,1,True
+2026-12-21,414,Leonard Miller,Bulls,2,2,1,0,1,True
+2026-12-21,414,Patrick Williams,Bulls,9,4,0,3,1,True
+2026-12-21,414,Buddy Hield,Bulls,0,2,2,0,1,True
+2026-12-21,414,Andrew Wiggins,Heat,5,1,3,1,1,True
+2026-12-21,414,Myron Gardner,Heat,2,2,0,0,1,True
+2026-12-21,414,Zach Collins,Bulls,2,2,0,0,1,True
+2026-12-21,415,Ryan Dunn,Suns,4,1,0,0,1,True
+2026-12-21,415,Jonathan Kuminga,Timberwolves,7,6,3,0,1,True
+2026-12-21,415,Khaman Maluach,Suns,2,7,1,0,1,True
+2026-12-21,415,Devin Booker,Suns,40,4,7,3,1,True
+2026-12-21,415,Rudy Gobert,Timberwolves,13,14,6,0,1,True
+2026-12-21,415,Dejounte Murray,Suns,18,5,5,0,1,True
+2026-12-21,415,LaMelo Ball,Timberwolves,39,4,7,6,1,True
+2026-12-21,415,Miles Bridges,Suns,23,4,1,3,1,True
+2026-12-21,415,Ayo Dosunmu,Timberwolves,7,2,1,1,1,True
+2026-12-21,415,Jaden McDaniels,Timberwolves,13,4,0,1,1,True
+2026-12-21,415,Jordan Goodwin,Suns,9,6,2,2,1,True
+2026-12-21,415,Oso Ighodaro,Suns,4,9,3,0,1,True
+2026-12-21,415,Johni Broome,Timberwolves,0,1,0,0,1,True
+2026-12-21,415,Zyon Pullin,Timberwolves,7,1,4,0,1,True
+2026-12-21,415,Terrence Shannon Jr.,Timberwolves,16,1,2,1,1,True
+2026-12-21,415,Trey Lyles,Timberwolves,7,5,1,1,1,True
+2026-12-21,415,Rasheer Fleming,Suns,1,5,0,0,1,True
+2026-12-21,415,Jamaree Bouyea,Suns,6,1,4,0,1,True
+2026-12-21,415,Luke Kennard,Suns,12,2,2,2,1,True
+2026-12-21,415,Jaylen Clark,Timberwolves,4,0,1,0,1,True
+2026-12-21,416,Zach Edey,Grizzlies,11,8,1,0,1,True
+2026-12-21,416,Cam Spencer,Grizzlies,14,3,7,3,1,True
+2026-12-21,416,Jalen Green,Pelicans,16,4,5,2,1,True
+2026-12-21,416,Michael Porter Jr.,Pelicans,11,10,4,2,1,True
+2026-12-21,416,Jeremiah Fears,Pelicans,16,3,5,0,1,True
+2026-12-21,416,Jaylen Wells,Grizzlies,7,2,0,1,1,True
+2026-12-21,416,Kris Murray,Grizzlies,7,7,6,1,1,True
+2026-12-21,416,Zion Williamson,Pelicans,8,3,0,0,1,True
+2026-12-21,416,Yves Missi,Pelicans,7,6,0,0,1,True
+2026-12-21,416,Isaiah Stewart,Grizzlies,12,5,0,0,1,True
+2026-12-21,416,Cameron Boozer,Grizzlies,11,6,2,0,1,True
+2026-12-21,416,Trendon Watford,Pelicans,12,3,0,2,1,True
+2026-12-21,416,Derik Queen,Pelicans,2,4,3,0,1,True
+2026-12-21,416,Javon Small,Grizzlies,10,4,1,2,1,True
+2026-12-21,416,Taylor Hendricks,Grizzlies,3,2,1,0,1,True
+2026-12-21,416,Saddiq Bey,Pelicans,13,4,1,3,1,True
+2026-12-21,416,Olivier-Maxence Prosper,Grizzlies,0,1,1,0,1,True
+2026-12-21,416,Herbert Jones,Pelicans,3,1,2,1,1,True
+2026-12-21,416,Scotty Pippen Jr.,Grizzlies,0,3,2,0,1,True
+2026-12-21,416,Bryce McGowens,Pelicans,2,3,1,0,1,True
+2026-12-21,416,Cedric Coward,Grizzlies,18,9,6,4,1,True
+2026-12-21,416,Jerami Grant,Grizzlies,9,4,2,3,1,True
 2026-10-20,1,John Collins,Pistons,6,5,1,0,1,True
 2026-10-20,1,Jordan Walsh,Celtics,0,6,1,0,1,True
 2026-10-20,1,Duncan Robinson,Pistons,21,2,2,5,1,True
@@ -651,134 +779,6 @@ date,game,player,team,points,rebounds,assists,threes,minutes,final
 2026-11-06,29,Karim Lopez,Grizzlies,2,0,0,0,1,True
 2026-11-06,29,Taylor Hendricks,Grizzlies,4,2,0,1,1,True
 2026-11-06,29,Jahmai Mashack,Grizzlies,0,0,2,0,1,True
-2026-12-21,411,Josh Hart,Knicks,9,8,4,2,1,True
-2026-12-21,411,Evan Mobley,Cavaliers,22,12,3,4,1,True
-2026-12-21,411,James Harden,Cavaliers,17,2,7,3,1,True
-2026-12-21,411,Mikal Bridges,Knicks,14,6,5,2,1,True
-2026-12-21,411,Donovan Mitchell,Cavaliers,18,4,7,2,1,True
-2026-12-21,411,OG Anunoby,Knicks,15,5,3,3,1,True
-2026-12-21,411,Jarrett Allen,Cavaliers,11,11,5,0,1,True
-2026-12-21,411,Karl-Anthony Towns,Knicks,22,19,6,2,1,True
-2026-12-21,411,Sam Merrill,Cavaliers,26,2,2,8,1,True
-2026-12-21,411,Tyler Kolek,Knicks,13,1,2,3,1,True
-2026-12-21,411,Dalton Knecht,Knicks,3,3,0,1,1,True
-2026-12-21,411,Craig Porter Jr.,Cavaliers,0,8,3,0,1,True
-2026-12-21,411,Meleek Thomas,Cavaliers,5,4,3,1,1,True
-2026-12-21,411,Pacome Dadiet,Knicks,12,0,1,3,1,True
-2026-12-21,411,Jose Alvarado,Knicks,10,3,5,2,1,True
-2026-12-21,411,James Wiseman,Knicks,2,2,0,0,1,True
-2026-12-21,411,Thomas Bryant,Cavaliers,8,2,0,2,1,True
-2026-12-21,411,Norchad Omier,Cavaliers,0,2,0,0,1,True
-2026-12-21,411,Jaden Akins,Knicks,0,0,0,0,1,True
-2026-12-21,412,Desmond Bane,Magic,30,2,2,7,1,True
-2026-12-21,412,Jalen Suggs,Magic,22,2,11,2,1,True
-2026-12-21,412,Darius Acuff Jr.,Kings,17,1,6,2,1,True
-2026-12-21,412,De'Andre Hunter,Kings,18,5,1,2,1,True
-2026-12-21,412,Tristan da Silva,Magic,13,4,2,3,1,True
-2026-12-21,412,Precious Achiuwa,Kings,7,2,3,1,1,True
-2026-12-21,412,Wendell Carter Jr.,Magic,15,7,2,0,1,True
-2026-12-21,412,Domantas Sabonis,Kings,9,9,2,0,1,True
-2026-12-21,412,Nikola Vucevic,Magic,18,7,3,2,1,True
-2026-12-21,412,Zach LaVine,Kings,7,1,2,1,1,True
-2026-12-21,412,Emanuel Sharp,Kings,3,2,1,0,1,True
-2026-12-21,412,Anthony Black,Magic,11,5,4,1,1,True
-2026-12-21,412,Maxime Raynaud,Kings,9,7,4,0,1,True
-2026-12-21,412,Colin Castleton,Magic,2,3,1,0,1,True
-2026-12-21,412,Kevin Porter Jr.,Magic,12,3,2,1,1,True
-2026-12-21,412,Gabe Vincent,Kings,8,1,1,1,1,True
-2026-12-21,412,Malik Monk,Kings,12,1,4,1,1,True
-2026-12-21,412,Jevon Carter,Magic,0,4,1,0,1,True
-2026-12-21,412,Leaky Black,Kings,2,1,0,0,1,True
-2026-12-21,412,Daeqwon Plowden,Kings,1,2,1,0,1,True
-2026-12-21,412,Dylan Cardwell,Kings,10,9,0,0,1,True
-2026-12-21,412,Jase Richardson,Magic,3,0,3,1,1,True
-2026-12-21,412,Jamal Cain,Magic,5,5,0,1,1,True
-2026-12-21,412,Alex Morales,Magic,5,0,1,0,1,True
-2026-12-21,413,Toumani Camara,Trail Blazers,13,5,1,3,1,True
-2026-12-21,413,Julius Randle,Nets,10,5,1,1,1,True
-2026-12-21,413,Donovan Clingan,Trail Blazers,13,8,0,0,1,True
-2026-12-21,413,Ja Morant,Trail Blazers,11,1,5,1,1,True
-2026-12-21,413,Jayson Kent,Trail Blazers,4,3,0,0,1,True
-2026-12-21,413,Deni Avdija,Trail Blazers,12,6,6,0,1,True
-2026-12-21,413,Keon Ellis,Nets,13,2,0,1,1,True
-2026-12-21,413,Grant Nelson,Nets,4,2,7,0,1,True
-2026-12-21,413,Danny Wolf,Nets,8,10,3,2,1,True
-2026-12-21,413,Egor Demin,Nets,19,2,2,3,1,True
-2026-12-21,413,Scoot Henderson,Trail Blazers,11,3,0,3,1,True
-2026-12-21,413,Jrue Holiday,Trail Blazers,14,3,6,3,1,True
-2026-12-21,413,Moritz Wagner,Nets,9,5,3,2,1,True
-2026-12-21,413,Noah Clowney,Nets,7,4,4,1,1,True
-2026-12-21,413,Robert Williams III,Trail Blazers,4,3,0,0,1,True
-2026-12-21,413,Joshua Jefferson,Nets,6,9,1,1,1,True
-2026-12-21,413,Tyler Bilodeau,Nets,19,6,4,4,1,True
-2026-12-21,413,Jordan Poole,Nets,17,3,2,2,1,True
-2026-12-21,413,Sidy Cissoko,Trail Blazers,1,1,2,0,1,True
-2026-12-21,413,Branden Carlson,Trail Blazers,4,2,1,0,1,True
-2026-12-21,413,Micah Potter,Trail Blazers,4,2,0,0,1,True
-2026-12-21,413,Hansen Yang,Trail Blazers,4,2,2,0,1,True
-2026-12-21,414,Isaac Okoro,Bulls,3,3,1,1,1,True
-2026-12-21,414,Bam Adebayo,Heat,24,8,0,0,1,True
-2026-12-21,414,Klay Thompson,Heat,18,1,2,4,1,True
-2026-12-21,414,Davion Mitchell,Heat,14,3,9,1,1,True
-2026-12-21,414,Matas Buzelis,Bulls,14,8,4,2,1,True
-2026-12-21,414,Giannis Antetokounmpo,Heat,24,9,4,1,1,True
-2026-12-21,414,Josh Giddey,Bulls,14,10,14,2,1,True
-2026-12-21,414,Pelle Larsson,Heat,20,10,2,2,1,True
-2026-12-21,414,Nic Claxton,Bulls,17,9,3,0,1,True
-2026-12-21,414,Norman Powell,Bulls,40,2,3,3,1,True
-2026-12-21,414,Bobby Portis,Heat,8,4,1,2,1,True
-2026-12-21,414,Noa Essengue,Bulls,9,5,0,1,1,True
-2026-12-21,414,Ryan Conwell,Heat,3,1,4,1,1,True
-2026-12-21,414,Tre Jones,Bulls,12,5,4,1,1,True
-2026-12-21,414,Nikola Jovic,Heat,10,2,4,2,1,True
-2026-12-21,414,Leonard Miller,Bulls,2,2,1,0,1,True
-2026-12-21,414,Patrick Williams,Bulls,9,4,0,3,1,True
-2026-12-21,414,Buddy Hield,Bulls,0,2,2,0,1,True
-2026-12-21,414,Andrew Wiggins,Heat,5,1,3,1,1,True
-2026-12-21,414,Myron Gardner,Heat,2,2,0,0,1,True
-2026-12-21,414,Zach Collins,Bulls,2,2,0,0,1,True
-2026-12-21,415,Ryan Dunn,Suns,4,1,0,0,1,True
-2026-12-21,415,Jonathan Kuminga,Timberwolves,7,6,3,0,1,True
-2026-12-21,415,Khaman Maluach,Suns,2,7,1,0,1,True
-2026-12-21,415,Devin Booker,Suns,40,4,7,3,1,True
-2026-12-21,415,Rudy Gobert,Timberwolves,13,14,6,0,1,True
-2026-12-21,415,Dejounte Murray,Suns,18,5,5,0,1,True
-2026-12-21,415,LaMelo Ball,Timberwolves,39,4,7,6,1,True
-2026-12-21,415,Miles Bridges,Suns,23,4,1,3,1,True
-2026-12-21,415,Ayo Dosunmu,Timberwolves,7,2,1,1,1,True
-2026-12-21,415,Jaden McDaniels,Timberwolves,13,4,0,1,1,True
-2026-12-21,415,Jordan Goodwin,Suns,9,6,2,2,1,True
-2026-12-21,415,Oso Ighodaro,Suns,4,9,3,0,1,True
-2026-12-21,415,Johni Broome,Timberwolves,0,1,0,0,1,True
-2026-12-21,415,Zyon Pullin,Timberwolves,7,1,4,0,1,True
-2026-12-21,415,Terrence Shannon Jr.,Timberwolves,16,1,2,1,1,True
-2026-12-21,415,Trey Lyles,Timberwolves,7,5,1,1,1,True
-2026-12-21,415,Rasheer Fleming,Suns,1,5,0,0,1,True
-2026-12-21,415,Jamaree Bouyea,Suns,6,1,4,0,1,True
-2026-12-21,415,Luke Kennard,Suns,12,2,2,2,1,True
-2026-12-21,415,Jaylen Clark,Timberwolves,4,0,1,0,1,True
-2026-12-21,416,Zach Edey,Grizzlies,11,8,1,0,1,True
-2026-12-21,416,Cam Spencer,Grizzlies,14,3,7,3,1,True
-2026-12-21,416,Jalen Green,Pelicans,16,4,5,2,1,True
-2026-12-21,416,Michael Porter Jr.,Pelicans,11,10,4,2,1,True
-2026-12-21,416,Jeremiah Fears,Pelicans,16,3,5,0,1,True
-2026-12-21,416,Jaylen Wells,Grizzlies,7,2,0,1,1,True
-2026-12-21,416,Kris Murray,Grizzlies,7,7,6,1,1,True
-2026-12-21,416,Zion Williamson,Pelicans,8,3,0,0,1,True
-2026-12-21,416,Yves Missi,Pelicans,7,6,0,0,1,True
-2026-12-21,416,Isaiah Stewart,Grizzlies,12,5,0,0,1,True
-2026-12-21,416,Cameron Boozer,Grizzlies,11,6,2,0,1,True
-2026-12-21,416,Trendon Watford,Pelicans,12,3,0,2,1,True
-2026-12-21,416,Derik Queen,Pelicans,2,4,3,0,1,True
-2026-12-21,416,Javon Small,Grizzlies,10,4,1,2,1,True
-2026-12-21,416,Taylor Hendricks,Grizzlies,3,2,1,0,1,True
-2026-12-21,416,Saddiq Bey,Pelicans,13,4,1,3,1,True
-2026-12-21,416,Olivier-Maxence Prosper,Grizzlies,0,1,1,0,1,True
-2026-12-21,416,Herbert Jones,Pelicans,3,1,2,1,1,True
-2026-12-21,416,Scotty Pippen Jr.,Grizzlies,0,3,2,0,1,True
-2026-12-21,416,Bryce McGowens,Pelicans,2,3,1,0,1,True
-2026-12-21,416,Cedric Coward,Grizzlies,18,9,6,4,1,True
-2026-12-21,416,Jerami Grant,Grizzlies,9,4,2,3,1,True
 2026-12-21,417,Stephon Castle,Spurs,25,3,6,4,1,True
 2026-12-21,417,Brayden Burries,Bucks,18,5,1,3,1,True
 2026-12-21,417,Ryan Rollins,Bucks,20,3,6,2,1,True
@@ -1953,3 +1953,131 @@ date,game,player,team,points,rebounds,assists,threes,minutes,final
 2026-12-29,470,Isaiah Crawford,Rockets,0,0,0,0,1,True
 2026-12-29,470,Clint Capela,Rockets,0,2,0,0,1,True
 2026-12-29,470,Bronny James,Lakers,0,0,0,0,1,True
+2026-12-30,471,Jalen Green,Pelicans,19,2,1,2,1,True
+2026-12-30,471,Jalen Duren,Pistons,12,11,1,0,1,True
+2026-12-30,471,Ausar Thompson,Pistons,10,6,5,0,1,True
+2026-12-30,471,Duncan Robinson,Pistons,11,1,0,3,1,True
+2026-12-30,471,Bryce McGowens,Pelicans,2,3,1,0,1,True
+2026-12-30,471,DeAndre Jordan,Pelicans,7,5,3,0,1,True
+2026-12-30,471,Zion Williamson,Pelicans,17,5,0,0,1,True
+2026-12-30,471,Jeremiah Fears,Pelicans,8,3,3,0,1,True
+2026-12-30,471,Isaiah Joe,Pistons,20,4,4,1,1,True
+2026-12-30,471,Daniss Jenkins,Pistons,15,4,7,3,1,True
+2026-12-30,471,Derik Queen,Pelicans,15,10,6,0,1,True
+2026-12-30,471,Paul Reed,Pistons,2,5,2,0,1,True
+2026-12-30,471,Herbert Jones,Pelicans,1,1,2,0,1,True
+2026-12-30,471,Ronald Holland II,Pistons,11,6,0,1,1,True
+2026-12-30,471,Trendon Watford,Pelicans,2,5,1,0,1,True
+2026-12-30,471,Ebuka Okorie,Pistons,12,0,5,2,1,True
+2026-12-30,471,Chaz Lanier,Pistons,3,1,0,1,1,True
+2026-12-30,471,Javonte Green,Pistons,6,0,0,2,1,True
+2026-12-30,471,Kevin Huerter,Pistons,12,0,2,2,1,True
+2026-12-30,471,Bennedict Mathurin,Pelicans,20,3,1,2,1,True
+2026-12-30,471,Tolu Smith,Pistons,1,1,2,0,1,True
+2026-12-30,471,Yves Missi,Pelicans,2,3,1,0,1,True
+2026-12-30,471,Karlo Matkovic,Pelicans,2,1,1,0,1,True
+2026-12-30,471,Terance Mann,Pelicans,2,0,0,0,1,True
+2026-12-30,472,Collin Murray-Boyles,Raptors,16,7,5,1,1,True
+2026-12-30,472,Tre Johnson,Wizards,12,3,5,2,1,True
+2026-12-30,472,AJ Dybantsa,Wizards,19,7,2,0,1,True
+2026-12-30,472,RJ Barrett,Raptors,35,5,6,2,1,True
+2026-12-30,472,Jamal Shead,Raptors,17,5,10,1,1,True
+2026-12-30,472,Alex Sarr,Wizards,24,4,1,2,1,True
+2026-12-30,472,Trae Young,Wizards,17,1,9,2,1,True
+2026-12-30,472,Bilal Coulibaly,Wizards,9,2,1,1,1,True
+2026-12-30,472,Jakob Poeltl,Raptors,19,9,2,0,1,True
+2026-12-30,472,Tre Mann,Wizards,6,5,2,1,1,True
+2026-12-30,472,Jamison Battle,Raptors,8,5,1,2,1,True
+2026-12-30,472,Jaden Bradley,Raptors,4,3,2,0,1,True
+2026-12-30,472,Deandre Ayton,Wizards,0,4,0,0,1,True
+2026-12-30,472,Bub Carrington,Wizards,4,1,3,0,1,True
+2026-12-30,472,Ja'Kobe Walter,Raptors,9,4,1,1,1,True
+2026-12-30,472,Allen Graves,Raptors,5,2,1,1,1,True
+2026-12-30,472,John Ukomadu,Wizards,6,2,2,1,1,True
+2026-12-30,472,Nate Bittle,Raptors,0,3,0,0,1,True
+2026-12-30,472,Alijah Martin,Raptors,0,1,0,0,1,True
+2026-12-30,472,Anthony Gill,Wizards,3,0,0,1,1,True
+2026-12-30,473,Paul George,Celtics,25,5,3,4,1,True
+2026-12-30,473,Isaac Okoro,Bulls,8,4,1,2,1,True
+2026-12-30,473,Jordan Walsh,Celtics,2,4,0,0,1,True
+2026-12-30,473,Josh Giddey,Bulls,8,5,6,1,1,True
+2026-12-30,473,Matas Buzelis,Bulls,16,7,1,3,1,True
+2026-12-30,473,Nic Claxton,Bulls,7,12,3,0,1,True
+2026-12-30,473,Norman Powell,Bulls,17,0,0,3,1,True
+2026-12-30,473,Derrick White,Celtics,5,3,3,1,1,True
+2026-12-30,473,Jayson Tatum,Celtics,24,6,10,2,1,True
+2026-12-30,473,Neemias Queta,Celtics,11,5,0,1,1,True
+2026-12-30,473,Baylor Scheierman,Celtics,5,8,0,1,1,True
+2026-12-30,473,Buddy Hield,Bulls,10,6,0,2,1,True
+2026-12-30,473,Zach Collins,Bulls,2,1,1,0,1,True
+2026-12-30,473,Payton Pritchard,Celtics,27,5,2,5,1,True
+2026-12-30,473,Caleb Wilson,Bulls,3,5,1,0,1,True
+2026-12-30,473,Tre Jones,Bulls,13,3,6,0,1,True
+2026-12-30,473,Sam Hauser,Celtics,6,3,0,2,1,True
+2026-12-30,473,Chris Cenac Jr.,Celtics,0,1,0,0,1,True
+2026-12-30,473,Noa Essengue,Bulls,11,1,0,2,1,True
+2026-12-30,473,Mitchell Robinson,Celtics,2,6,1,0,1,True
+2026-12-30,473,Hugo Gonzalez,Celtics,5,2,0,1,1,True
+2026-12-30,473,Patrick Williams,Bulls,5,2,1,1,1,True
+2026-12-30,473,Luka Garza,Celtics,3,0,0,1,1,True
+2026-12-30,473,Ron Harper Jr.,Celtics,0,1,0,0,1,True
+2026-12-30,474,Devin Booker,Suns,36,1,6,5,1,True
+2026-12-30,474,Miles Bridges,Suns,33,6,6,6,1,True
+2026-12-30,474,Jaylen Brown,76ers,36,6,3,3,1,True
+2026-12-30,474,Dejounte Murray,Suns,9,1,3,1,1,True
+2026-12-30,474,Adem Bona,76ers,2,6,0,0,1,True
+2026-12-30,474,Tyrese Maxey,76ers,34,5,8,1,1,True
+2026-12-30,474,Dominick Barlow,76ers,5,3,4,0,1,True
+2026-12-30,474,Khaman Maluach,Suns,2,8,0,0,1,True
+2026-12-30,474,VJ Edgecombe,76ers,8,4,2,0,1,True
+2026-12-30,474,Ryan Dunn,Suns,3,5,2,1,1,True
+2026-12-30,474,Jordan Goodwin,Suns,3,7,1,1,1,True
+2026-12-30,474,Oso Ighodaro,Suns,4,6,0,0,1,True
+2026-12-30,474,Anfernee Simons,76ers,15,3,0,3,1,True
+2026-12-30,474,Collin Gillespie,Suns,19,2,4,3,1,True
+2026-12-30,474,Dean Wade,76ers,3,6,2,1,1,True
+2026-12-30,474,Kentavious Caldwell-Pope,76ers,11,1,1,3,1,True
+2026-12-30,474,Jabari Walker,76ers,3,3,0,1,1,True
+2026-12-30,474,Luke Kennard,Suns,9,1,1,3,1,True
+2026-12-30,474,Rasheer Fleming,Suns,0,2,0,0,1,True
+2026-12-30,474,Labaron Philon,76ers,0,0,0,0,1,True
+2026-12-30,474,Drew Timme,Suns,5,2,1,1,1,True
+2026-12-30,475,Josh Hart,Knicks,15,7,6,3,1,True
+2026-12-30,475,Karl-Anthony Towns,Knicks,20,13,8,1,1,True
+2026-12-30,475,Jaren Jackson Jr.,Jazz,8,4,2,0,1,True
+2026-12-30,475,Jalen Brunson,Knicks,23,4,6,1,1,True
+2026-12-30,475,Mikal Bridges,Knicks,14,1,0,2,1,True
+2026-12-30,475,OG Anunoby,Knicks,25,8,2,3,1,True
+2026-12-30,475,Lauri Markkanen,Jazz,24,8,1,5,1,True
+2026-12-30,475,Ace Bailey,Jazz,12,4,5,0,1,True
+2026-12-30,475,Keyonte George,Jazz,19,4,11,2,1,True
+2026-12-30,475,Svi Mykhailiuk,Jazz,23,6,3,7,1,True
+2026-12-30,475,Brice Sensabaugh,Jazz,14,4,1,3,1,True
+2026-12-30,475,Mo Bamba,Jazz,6,12,1,0,1,True
+2026-12-30,475,Jose Alvarado,Knicks,2,2,5,0,1,True
+2026-12-30,475,Isaiah Collier,Jazz,0,1,3,0,1,True
+2026-12-30,475,Landry Shamet,Knicks,5,2,0,0,1,True
+2026-12-30,475,Cam Thomas,Jazz,5,0,0,0,1,True
+2026-12-30,475,Jordan Clarkson,Knicks,5,2,0,1,1,True
+2026-12-30,475,Josh Okogie,Jazz,0,0,0,0,1,True
+2026-12-30,475,James Wiseman,Knicks,6,2,0,0,1,True
+2026-12-30,475,Pacome Dadiet,Knicks,0,0,0,0,1,True
+2026-12-30,476,Brandin Podziemski,Warriors,26,4,2,6,1,True
+2026-12-30,476,Malevy Leons,Warriors,4,8,2,0,1,True
+2026-12-30,476,Charles Bassey,Warriors,8,11,2,0,1,True
+2026-12-30,476,Gui Santos,Warriors,16,5,3,2,1,True
+2026-12-30,476,Yaxel Lendeborg,Warriors,19,7,2,1,1,True
+2026-12-30,476,Reed Sheppard,Rockets,15,2,5,3,1,True
+2026-12-30,476,Alperen Sengun,Rockets,17,10,9,0,1,True
+2026-12-30,476,Jabari Smith Jr.,Rockets,28,2,3,4,1,True
+2026-12-30,476,Marcus Smart,Rockets,10,3,2,2,1,True
+2026-12-30,476,Amen Thompson,Rockets,15,7,5,0,1,True
+2026-12-30,476,Brandon Williams,Warriors,18,2,3,1,1,True
+2026-12-30,476,Jae'Sean Tate,Rockets,2,6,1,0,1,True
+2026-12-30,476,Georges Niang,Warriors,10,5,1,2,1,True
+2026-12-30,476,Al Horford,Warriors,2,6,3,0,1,True
+2026-12-30,476,Bogdan Bogdanovic,Rockets,11,2,2,1,1,True
+2026-12-30,476,Will Richard,Warriors,0,1,0,0,1,True
+2026-12-30,476,Clint Capela,Rockets,4,11,0,0,1,True
+2026-12-30,476,Isaiah Crawford,Rockets,3,3,1,1,1,True
+2026-12-30,476,LJ Cryer,Warriors,3,2,4,0,1,True
