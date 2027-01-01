@@ -63,6 +63,11 @@ def shots():
     import scores
     print("downloaded", scores.refresh(), "games")
     scores.shot_table()
+    try:  # who was on the court, read while the new game files are still complete
+        import lineups
+        lineups.update(games)
+    except Exception as e:
+        print("Lineups not updated:", e)
     if os.path.exists("export.py"):
         run(["export.py"])
 

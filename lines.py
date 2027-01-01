@@ -34,10 +34,13 @@ def decimal(american):
     return round(1 + (a / 100 if a > 0 else 100 / -a), 2)
 
 
-def download():
+def download(hours=None):
+    """Upcoming games. With hours, only those tipping off that soon (cheaper on the free allowance)."""
     now = pd.Timestamp.now(tz="UTC")
     wanted = {"apiKey": key(), "leagueID": "NBA", "oddsAvailable": "true", "finalized": "false", "limit": 30,
-              "startsBefore": (now + pd.Timedelta(hours=36)).strftime("%Y-%m-%dT%H:%M:%SZ")}
+              "startsBefore": (now + pd.Timedelta(hours=hours or 36)).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    if hours:
+        wanted["startsAfter"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     events = []
     for _ in range(3):  # a few pages at most, to stay inside the free allowance
         r = requests.get(URL, params=wanted, timeout=60)
@@ -100,13 +103,28 @@ def keep(table, name, same):
     table.drop_duplicates(same, keep="last").to_csv(path, index=False)
 
 
-def get():
-    lines, games, books = read(download())
+def merged(new, name):
+    """The new lines, plus what was already saved for every other game."""
+    path = os.path.join(HERE, name)
+    if not os.path.exists(path) or os.path.getsize(path) < 5:
+        return new
+    old = pd.read_csv(path)
+    old = old[old.date >= (pd.Timestamp.now() - pd.Timedelta(days=1)).strftime("%Y-%m-%d")]
+    game = ["date", "home", "away"]
+    fresh = set(map(tuple, new[game].values))
+    old = old[[tuple(g) not in fresh for g in old[game].values]]
+    return pd.concat([old, new], ignore_index=True)
+
+
+def get(hours=None):
+    lines, games, books = read(download(hours))
     if len(games):
         keep(games, "game_lines.csv", ["date", "home", "away"])
     if len(lines):
-        lines.to_csv(os.path.join(HERE, "lines.csv"), index=False)
+        (merged(lines, "lines.csv") if hours else lines).to_csv(os.path.join(HERE, "lines.csv"), index=False)
         keep(lines, "lines_history.csv", ["date", "player", "stat"])
+        if hours and len(books):
+            books = merged(books, "lines_books.csv")
         books.to_csv(os.path.join(HERE, "lines_books.csv"), index=False)
     return lines
 

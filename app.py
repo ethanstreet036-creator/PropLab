@@ -19,6 +19,8 @@ import pandas as pd
 import requests
 import streamlit as st
 import gamepack
+import lineups
+import scores
 import synergy
 import zonematch
 
@@ -44,7 +46,7 @@ st.set_page_config(page_title="NBA Props", page_icon="🏀", layout="wide")
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;800&display=swap');
-.stApp {background: #0c0d10;}
+.stApp {background: #0a0a0a;}
 .stApp, .stApp p, .stApp label, .stApp input, .stApp button {font-family: 'Inter', 'Segoe UI', sans-serif;}
 .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
     font-family: 'Inter', 'Segoe UI', sans-serif; font-weight: 700; letter-spacing: -0.2px;
@@ -55,17 +57,31 @@ header[data-testid="stHeader"] {background: transparent; height: 0;}
 [data-testid="stToolbarActions"], .stAppDeployButton, [data-testid="stMainMenu"] {display: none;}
 /* a wide scroll bar that is easy to see and grab */
 ::-webkit-scrollbar {width: 16px; height: 14px;}
-::-webkit-scrollbar-track {background: #111318;}
-::-webkit-scrollbar-thumb {background: #555b68; border-radius: 8px; border: 3px solid #111318;}
+::-webkit-scrollbar-track {background: #121314;}
+::-webkit-scrollbar-thumb {background: #555b68; border-radius: 8px; border: 3px solid #121314;}
 ::-webkit-scrollbar-thumb:hover {background: #8b919e;}
+/* the filter groups: flat rows with + and - */
+.st-key-side_filters div[data-testid="stExpander"] details {border: none; border-bottom: 1px solid #2a2c30; border-radius: 0; background: transparent;}
+.st-key-side_filters summary [data-testid="stIconMaterial"] {display: none;}
+.st-key-side_filters summary > span {width: 100%;}
+.st-key-side_filters summary::after {content: "+"; margin-left: auto; font-size: 1.3rem; color: #9aa0ad;}
+.st-key-side_filters details[open] > summary::after {content: "−";}
+.st-key-side_filters summary p {font-weight: 700;}
+/* lineups: a player and his On / Off buttons stay on one line, even on a phone */
+.st-key-lineup_rows [data-testid="stHorizontalBlock"] {flex-wrap: nowrap !important; gap: 0.4rem;}
+.st-key-lineup_rows [data-testid="stColumn"] {min-width: 0 !important;}
+.st-key-lineup_rows [data-testid="stColumn"]:last-child [data-testid="stButtonGroup"] div {flex-wrap: nowrap !important;}
+.st-key-lineup_rows [data-testid="stColumn"]:last-child button {padding: 2px 8px; min-height: 2.1rem;}
+.st-key-lineup_rows button[aria-checked="true"]:first-child {background: #15803d !important; color: #fff !important;}
+.st-key-lineup_rows button[aria-checked="true"]:last-child {background: #dc2626 !important; color: #fff !important;}
 /* every boxed section */
 [class*="st-key-box_"], div[data-testid="stExpander"], div[data-testid="stDataFrame"] {border-radius: 16px;}
 [class*="st-key-box_"] {
-    background: #121419; border: 1px solid #1f232b !important; padding: 14px 18px !important;
+    background: #161719; border: 1px solid #222427 !important; padding: 14px 18px !important;
 }
-div[data-testid="stExpander"] {border: 1px solid #2a2e37; background: #111318;}
+div[data-testid="stExpander"] {border: 1px solid #2a2c30; background: #121314;}
 div[data-testid="stMetric"] {
-    background: #121419; border: 1px solid #1f232b; border-radius: 12px; padding: 12px 16px;
+    background: #161719; border: 1px solid #222427; border-radius: 12px; padding: 12px 16px;
 }
 div[data-testid="stMetricValue"] {font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 700;}
 .stApp [data-testid="stVerticalBlock"] {gap: 0.6rem;}
@@ -74,14 +90,14 @@ button[data-baseweb="tab"] p, [role="tab"] p {font-size: 1rem; font-weight: 700;
 [data-testid="stButtonGroup"] div {flex-wrap: wrap !important; row-gap: 6px;}
 .st-key-side_pick [data-testid="stButtonGroup"] div {flex-direction: column; align-items: stretch; width: 100%;}
 .st-key-side_pick [data-testid="stButtonGroup"] button {width: 100%; justify-content: flex-start;}
-section[data-testid="stSidebar"] {background: #111318; border-right: 1px solid #1f232b;}
+section[data-testid="stSidebar"] {background: #121314; border-right: 1px solid #222427;}
 section[data-testid="stSidebar"] div[role="radiogroup"] p {font-size: 1.1rem; font-weight: 600;}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {
     padding: 9px 12px; margin-bottom: 2px; width: 100%; background: transparent;
     border: 1px solid transparent; border-radius: 10px;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
-    background: #20232b;
+    background: #232427;
 }
 section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has([role="radiogroup"]),
 section[data-testid="stSidebar"] [data-testid="stRadio"], section[data-testid="stSidebar"] div[role="radiogroup"] {width: 100% !important;}
@@ -89,18 +105,18 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > * {width: 100%;}
 section[data-testid="stSidebar"] [data-testid="stRadioOption"] > div > div:not([data-testid="stMarkdownContainer"]) {display: none;}
 .st-key-side_pick button, .st-key-side_pick button * {justify-content: flex-start !important; text-align: left;}
 .st-key-side_pick button p {font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 215px;}
-section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {background: #1a1d24;}
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {background: #1c1d20;}
 section[data-testid="stSidebar"] [data-testid="stExpander"] {border: none; background: transparent;}
 /* the player names: a simple list, not a stack of buttons */
 .st-key-side_pick [data-testid="stButtonGroup"] div {gap: 0; row-gap: 0;}
 .st-key-side_pick [data-testid="stButtonGroup"] button {
     border: none !important; background: transparent; border-radius: 8px !important; margin: 0;
     padding: 5px 10px; min-height: 0; color: #b6bcc8;}
-.st-key-side_pick [data-testid="stButtonGroup"] button:hover {background: #1a1d24; color: #fff;}
+.st-key-side_pick [data-testid="stButtonGroup"] button:hover {background: #1c1d20; color: #fff;}
 .st-key-side_pick [data-testid="stButtonGroup"] button[aria-checked="true"],
 .st-key-side_pick [data-testid="stButtonGroup"] button[aria-pressed="true"],
 .st-key-side_pick [data-testid="stButtonGroup"] button[kind="pillsActive"] {
-    background: #20232b; color: #fff; box-shadow: inset 3px 0 0 #f97316;}
+    background: #232427; color: #fff; box-shadow: inset 3px 0 0 #4f86f7;}
 /* the filters column beside the graph: wide tables swipe inside it */
 .st-key-side_filters [data-testid="stMarkdownContainer"]:has(> table) {overflow-x: auto;}
 .st-key-side_filters table {font-size: 0.8rem;}
@@ -117,12 +133,34 @@ section[data-testid="stSidebar"] [data-testid="stExpander"] {border: none; backg
     .st-key-graph > div {direction: ltr; flex-shrink: 0;}
     [data-testid="stMarkdownContainer"]:has(> table) {overflow-x: auto;}
 }
+/* the look: black page, dark rounded cards, squared-off lettering for names and numbers */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap');
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, div[data-testid="stMetricValue"], .stApp .pm-num {
+    font-family: 'Chakra Petch', 'Segoe UI', sans-serif !important;}
+.stApp [data-testid="stButtonGroup"] button {border-radius: 10px !important; background: #1d1e21; border: 1px solid #1d1e21;}
+.stApp [data-testid="stButtonGroup"] button[aria-checked="true"], .stApp [data-testid="stButtonGroup"] button[aria-pressed="true"],
+.stApp [data-testid="stButtonGroup"] button[kind$="Active"] {background: #2c2f34; border-color: #4a5560; color: #fff;}
+/* the stat tabs: words with a bar under the chosen one */
+.stApp .st-key-split_stat button, .stApp .st-key-split_stat button[kind$="Active"] {
+    background: transparent !important; border: none !important; border-bottom: 3px solid transparent !important;
+    border-radius: 0 !important;}
+.stApp .st-key-split_stat button p {font-weight: 700; color: #9aa0ad;}
+.stApp .st-key-split_stat button[kind$="Active"], .stApp .st-key-split_stat button[aria-checked="true"] {
+    border-bottom-color: #4a6272 !important;}
+.stApp .st-key-split_stat button[kind$="Active"] p, .stApp .st-key-split_stat button[aria-checked="true"] p {color: #fff;}
+@media (max-width: 640px) {  /* on a phone the tabs swipe sideways in one row */
+    .st-key-split_stat [data-testid="stButtonGroup"] {overflow-x: auto;}
+    .st-key-split_stat [data-testid="stButtonGroup"] div {flex-wrap: nowrap !important;}
+    .st-key-split_stat button {flex: 0 0 auto;}
+}
 </style>
 """, unsafe_allow_html=True)
 
 # phones only: a switch to lay the page out like it is on a computer. It is kept in the web address.
 with st.container(key="view_switch"):
-    computer = st.toggle("Computer view", value=st.query_params.get("view") == "computer", key="computer_view")
+    computer = not st.toggle("Phone view", value=st.query_params.get("view") != "computer", key="phone_view",
+                             help="Turn off to lay the page out like on a computer.")
+    st.session_state["computer_view"] = computer
 if computer:
     st.query_params["view"] = "computer"
     st.html("""<style>@media (max-width: 640px) {
@@ -139,6 +177,19 @@ elif "view" in st.query_params:
     del st.query_params["view"]
 
 
+POSITIONS = ["PG", "SG", "SF", "PF", "C"]
+
+
+def exact_positions(df):
+    """Each player's position from positions.csv (taken from depth charts). New players get the closest one."""
+    rough = df.position.map({"G": "SG", "F": "SF", "C": "C", "G-F": "SG", "F-C": "PF"}).fillna("SF")
+    path = os.path.join(HERE, "positions.csv")
+    if not os.path.exists(path):
+        return df.position
+    known = pd.read_csv(path).drop_duplicates("player").set_index("player").position
+    return df.player.map(known).fillna(rough)
+
+
 @st.cache_data
 def load(modified):  # "modified" makes it reload when logs.csv changes
     df = pd.read_csv(CSV, parse_dates=["date"])
@@ -149,6 +200,7 @@ def load(modified):  # "modified" makes it reload when logs.csv changes
     df["reb+ast"] = df.rebounds + df.assists
     df["pts+reb+ast"] = df.points + df.rebounds + df.assists
     add_game_file_stats(df)
+    df["position"] = exact_positions(df)
     return df
 
 
@@ -433,7 +485,7 @@ def court_svg(colours, labels, pill=False):
         f'<path d="M110 420 V360 A140 140 0 0 1 390 360 V420 Z" fill="{colours["ShortMidRange"]}" {line}/>'
         f'<path d="M188 420 V360 A62 62 0 0 1 312 360 V420 Z" fill="{colours["AtRim"]}" {line}/>'
         f'<line x1="222" y1="412" x2="278" y2="412" stroke="#e8eaf0" stroke-width="4"/>'
-        f'<circle cx="250" cy="399" r="10" fill="none" stroke="#f97316" stroke-width="3"/>'
+        f'<circle cx="250" cy="399" r="10" fill="none" stroke="#4f86f7" stroke-width="3"/>'
         + '</g>'
         + text(250, 45, "Arc3") + text(250, 165, "LongMidRange") + text(250, 244, "ShortMidRange")
         + text(250, 328, "AtRim") + text(35, 300, left, True) + text(465, 300, right, True)
@@ -719,14 +771,17 @@ def similar_players(df, team, key, position=None, minutes=(20, 48)):
     st.subheader(f"How similar players did against the {team}")
     now = df[df.season == df.season.max()]
     c = st.columns(2)
-    positions = [p for p in ["G", "F", "C", "G-F", "F-C"] if p in set(now.position)]
+    positions = [p for p in POSITIONS if p in set(now.position)]
     start = positions.index(position) if position in positions else 0
     pos = c[0].selectbox("Position", positions, index=start, key=key + "pos")
     low, high = c[1].slider("Minutes played in the game", 0, 48, minutes, key=key + "minutes")
     usual = now.groupby("player")[["points", "rebounds", "assists"]].mean()
     games_vs = now[(now.opponent == team) & (now.position == pos) & now.minutes.between(low, high)]
+    if len(games_vs):  # only games that had a line saved
+        lined = [saved_lines(games_vs, s).notna() for s in ("points", "rebounds", "assists", "threes")]
+        games_vs = games_vs[np.logical_or.reduce(lined)]
     if games_vs.empty:
-        st.info("No games match.")
+        st.info("No games with a saved line match yet.")
         return
     shown = games_vs.sort_values(["date", "minutes"], ascending=False)
     table = pd.DataFrame({"Date": shown.date.dt.date, "Player": shown.player, "Team": shown.team,
@@ -777,7 +832,7 @@ def play_type_defense(df):
     types.update({"Free throws": "ftm", "All points": "points"})
     with st.container(border=True, key="box_def_plays"):
         c = st.columns(4)
-        positions = [p for p in ["G", "F", "C", "G-F", "F-C"] if p in set(df.position)]
+        positions = [p for p in POSITIONS if p in set(df.position)]
         pos = c[0].selectbox("Position", positions, key="play_def_pos")
         season = c[1].selectbox("Season", sorted(have.season.unique(), reverse=True), key="play_def_season")
         span = c[2].selectbox("Games", COLUMNS, key="play_def_span")
@@ -815,7 +870,7 @@ def defense_page(df):
         c = st.columns(4)
         stat = c[0].selectbox("Stat", STATS + ["three_attempts", "fta", "pace"],
                               format_func=lambda x: {"three_attempts": "3PA", "fta": "FTA"}.get(x, x))
-        positions = [p for p in ["G", "F", "C", "G-F", "F-C"] if p in set(df.position)]
+        positions = [p for p in POSITIONS if p in set(df.position)]
         pos = c[1].selectbox("Position", positions, disabled=stat == "pace")
         season = c[2].selectbox("Season", sorted(df.season.unique(), reverse=True))
         sort = c[3].selectbox("Sort by", COLUMNS)
@@ -877,10 +932,10 @@ def team_logos():
 def bigger(chart):
     return (chart.configure(background="transparent").configure_view(strokeWidth=0)
             .configure_axis(labelFontSize=13, titleFontSize=13, titleFontWeight="normal", labelColor="#8b919e",
-                            titleColor="#8b919e", gridColor="#1f232b", domain=False, ticks=False))
+                            titleColor="#8b919e", gridColor="#222427", domain=False, ticks=False))
 
 
-def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, stat_name="", blue_name="", coming=None, small=False):
+def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, stat_name="", blue_name="", coming=None, small=False, mins=None, tall=None):
     """One bar per game: opponent underneath, the number inside the bar, and the line across."""
     data = pd.DataFrame({
         "game": games.date.dt.strftime("%d %b %y") + "|" + games.opponent.astype(str),
@@ -894,7 +949,7 @@ def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, st
     # everything shown in the little box when the mouse is over a bar
     tips = [alt.Tooltip("date:N", title="Date"), alt.Tooltip("opponent:N", title="Against")]
     wanted = [("minutes", "Minutes"), ("points", "Points"), ("fga", "Field goal attempts"),
-              ("three_attempts", "3-point attempts"), ("ftm", "Free throws made"), ("fta", "Free throws tried")]
+              ("three_attempts", "3-point attempts"), ("ftm", "Free throws made"), ("fta", "Free throws att")]
     if stat != "points":
         wanted.insert(1, (stat, stat_name or "This stat"))
     for i, (column, title) in enumerate(wanted):
@@ -907,7 +962,7 @@ def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, st
     if ranks is not None and blue_name:
         data["blue_rank"] = [str(ranks.get(o, "-")) for o in data.opponent]
         tips.append(alt.Tooltip("blue_rank:N", title=f"Blue line: {blue_name}"))
-    if coming:  # his next game: a faded bar at the line, with a ? until he has played it
+    if coming and pd.Timestamp(coming[1]) > games.date.max():  # his next game: just a ? until he has played it
         opp, day = coming[0], pd.Timestamp(coming[1])
         row = {column: "-" for column in data.columns}
         row.update(game=day.strftime("%d %b %y") + "|" + opp, date=day.strftime("%d %b %Y"), opponent=opp,
@@ -925,28 +980,46 @@ def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, st
     if use_logos:
         axis = alt.Axis(labels=False, ticks=False, domain=False)
     else:
-        axis = alt.Axis(labelExpr="split(datum.label, '|')[1]", labelAngle=-60, labelOverlap=False)
-    x = alt.X("game:N", sort=None, title=None, axis=axis)
+        axis = alt.Axis(labelExpr="[slice(datum.label, 3, 6), slice(datum.label, 0, 2)]", labelAngle=0,
+                        labelOverlap=False, labelFontSize=11, ticks=False, domain=False)
+    # the order is spelt out, so filtered graphs keep the next game at the end
+    x = alt.X("game:N", sort=None, title=None, axis=axis, scale=alt.Scale(domain=list(data.game)))
     step = max(1, int(top // 8))
     y = alt.Y("value:Q", title=None, scale=alt.Scale(domain=[bottom, top], nice=False),
               axis=alt.Axis(values=list(range(0, int(top) + 1, step))))
     base = alt.Chart(data).encode(x=x, y=y)
-    bars = base.mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
+    bars = base.transform_filter(alt.datum.result != "Next").mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
         color=alt.Color("result:N", legend=None,
-                        scale=alt.Scale(domain=["Over", "Under", "Next"], range=["#22a06b", "#c9474d", "#4b5160"])),
+                        scale=alt.Scale(domain=["Over", "Under"], range=["#16a34a", "#dc2626"])),
         tooltip=tips)
     numbers = alt.Chart(data).mark_text(dy=-13, fontSize=10 if small else 13 if compact else 16, fontWeight=600, color="#ffffff",
                                         stroke=None).encode(
         x=x, y=alt.datum(0), text="shown:N", tooltip=tips)  # inside the bar, near the bottom
-    mark = alt.Chart(pd.DataFrame({"line": [line]})).mark_rule(
-        color="#e5e7eb", strokeWidth=1.5, strokeDash=[6, 4]).encode(y="line:Q")
-    chart = bars + mark + numbers
+    across = alt.Chart(pd.DataFrame({"line": [line], "text": [f"{line:g}"]}))
+    mark = across.mark_rule(color="#facc15", strokeWidth=2, strokeDash=[7, 5]).encode(y="line:Q")
+    box = across.mark_point(shape="M-1,-0.45H1V0.45H-1Z", size=1100, filled=True, color="#3a3211", opacity=1).encode(
+        x=alt.value(18), y="line:Q")
+    tag = across.mark_text(fontSize=12, fontWeight=700, color="#facc15").encode(x=alt.value(18), y="line:Q", text="text:N")
+    chart = bars + mark + numbers + box + tag
     if use_logos:
         chart += alt.Chart(data).mark_image(width=16 if small else 24 if compact else 32, height=16 if small else 24 if compact else 32).encode(
             x=x, y=alt.datum(bottom * 0.36), url="logo:N", tooltip=tips)
         chart += alt.Chart(data).mark_text(fontSize=8 if small else 11 if compact else 13, color="#9aa0ad", lineBreak="\n").encode(
             x=x, y=alt.datum(bottom * 0.78), text="label:N")
-    if ranks is not None:  # blue line: every opponent's defense rank, on its own 1-30 scale
+    if mins is not None and "minutes" in games:  # blue line: minutes played, on their own scale
+        played = data[data.result != "Next"].assign(mins=games.minutes.round(0).values)
+        most = max(float(played.mins.max()), mins[1] if mins else 0, 1.0)
+        scale = alt.Scale(domain=[-most * 0.9, most * 1.08], nice=False)
+        side = alt.Axis(orient="right", values=[0, 12, 24, 36, 48], grid=False, title=None if small else "Minutes",
+                        titleColor="#60a5fa", labelColor="#60a5fa")
+        over_top = alt.Chart(played).encode(x=x, y=alt.Y("mins:Q", scale=scale, axis=side), tooltip=tips).mark_line(
+            color="#2563eb", strokeWidth=2.5, interpolate="monotone", point=alt.OverlayMarkDef(fill="#2563eb", size=45))
+        if mins and (data.result == "Next").any():  # the range he is expected to play next game
+            span = data[data.result == "Next"].assign(low=mins[0], high=mins[1])
+            over_top += alt.Chart(span).mark_rule(color="#2563eb", strokeWidth=3, strokeDash=[6, 4]).encode(
+                x=x, y=alt.Y("low:Q", scale=scale, axis=side), y2="high:Q")
+        chart = alt.layer(chart, over_top).resolve_scale(y="independent")
+    elif ranks is not None:  # blue line: every opponent's defense rank, on its own 1-30 scale
         data["rank"] = data.opponent.map(ranks)
         zero = -bottom / (top - bottom)
         low_at = zero + 0.18 * (1 - zero)  # rank 1 sits just above the numbers in the bars
@@ -963,10 +1036,18 @@ def line_chart(games, stat, line, compact=False, ranks=None, stat_ranks=None, st
                               point=alt.OverlayMarkDef(fill="#7c93b8", size=28))
         chart = alt.layer(chart, dots).resolve_scale(y="independent")
     if small:  # a phone showing the computer layout: little room beside the filters
-        return bigger(chart.properties(height=360))
+        return bigger(chart.properties(height=tall or 330))
     if compact:  # narrow bars packed close together
         return bigger(chart.properties(height=380, width=alt.Step(30)))
-    return bigger(chart.properties(height=540))
+    return bigger(chart.properties(height=tall or 540))
+
+
+def on_phone():
+    """True when the site is opened on a phone."""
+    try:
+        return "Mobi" in (st.context.headers.get("User-Agent") or "")
+    except Exception:
+        return False
 
 
 def pick_player(df, modified, key):
@@ -1062,7 +1143,7 @@ def full_name(stat):
     """Spell out the two that people read as something else."""
     if str(stat).startswith("real:"):
         return "Real " + stat[5:]
-    return {"FTM": "Free throws made", "FTA": "Free throws tried"}.get(stat, stat)
+    return {"FTM": "Free throws made", "FTA": "Free throws att", "3PA": "3PT att"}.get(stat, stat)
 
 
 def rankings_for(df, label):
@@ -1134,34 +1215,36 @@ def next_projection(df, modified, player, label):
         return None
 
 
-def player_header(player, position, team, photo, games, stat, label, line, projection=None):
+def player_header(player, position, team, photo, games, stat, label, line, projection=None, season=None, odds=None):
     over = int((games[stat] > line).sum())
     rate = over / len(games)
     colour = "#22c55e" if rate >= 0.5 else "#ef4444"
+    against = lambda v: "#22c55e" if v > line else "#ef4444"
 
-    def block(title, value, extra="", tint="#e8eaf0"):
-        return (f'<div style="text-align:center;min-width:64px"><div style="font-size:.8rem;color:#9aa0ad">{title}</div>'
-                f'<div style="font-size:1.35rem;font-weight:800;color:{tint}">{value}</div>'
-                f'<div style="font-size:.75rem;color:#9aa0ad">{extra}</div></div>')
+    def block(title, value, tint):
+        return (f'<div style="text-align:center;flex:1"><div style="font-size:.78rem;color:#9aa0ad">{title}</div>'
+                f'<div class="pm-num" style="font-size:1.15rem;font-weight:700;color:{tint};white-space:nowrap">{value}</div></div>')
 
-    stats = "".join(block(t, f"{games[c].mean():.1f}") for t, c in
-                    [("PTS", "points"), ("AST", "assists"), ("REB", "rebounds"), ("3PM", "threes"),
-                     ("MINS", "minutes"), ("FGA", "fga")] if c in games)
+    price = ""
+    if odds:
+        price = "".join(f' <span style="color:#666">|</span> {word} <span style="color:{tint}">'
+                        f'{"N/A" if value is None or pd.isna(value) else format(value, ".2f")}</span>'
+                        for word, value, tint in [("O", odds[0], "#22c55e"), ("U", odds[1], "#ef4444")])
+    numbers = ("" if season is None else block("SEASON AVG", f"{season:.1f}", against(season))) \
+        + block("GRAPH AVG", f"{games[stat].mean():.1f}", against(games[stat].mean())) \
+        + block("HIT RATE", f"{rate:.1%} ({over}/{len(games)})", colour)
+    if projection is not None:
+        numbers += block("PROJECTION", f"{projection[0]:.1f}", "#4f86f7")
     st.markdown(
-        '<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:#15171c;'
-        'border:1px solid #2a2e37;border-radius:12px;padding:12px 20px;margin-bottom:10px">'
-        f'<div style="width:74px;height:74px;border-radius:50%;border:3px solid #f97316;'
-        f'background:#0c0d10 {photo} center/cover"></div>'
-        f'<div><div style="font-size:1.6rem;font-weight:800">{player} <span style="color:#9aa0ad;font-size:1rem">'
-        f'{position} · {team}</span></div><div style="color:#9aa0ad">{line:g} {label}</div></div>'
-        + ("" if projection is None else
-           '<div style="text-align:center;border:1px solid #f97316;border-radius:10px;padding:4px 16px">'
-           '<div style="font-size:.8rem;color:#9aa0ad">PROJECTION</div>'
-           f'<div style="font-size:1.8rem;font-weight:800;color:#f97316">{projection[0]:.1f}</div>'
-           f'<div style="font-size:.75rem;color:#9aa0ad">next game v {projection[1]}</div></div>')
-        + block("HIT RATE", f"{rate:.0%} ({over}/{len(games)})", f"average {games[stat].mean():.1f}, "
-                f"median {games[stat].median():.1f}", colour)
-        + f'<div style="display:flex;gap:14px;flex-wrap:wrap;margin-left:auto">{stats}</div></div>',
+        '<div style="background:#161719;border:1px solid #2a2c30;border-radius:14px;padding:12px 14px;margin-bottom:8px">'
+        '<div style="display:flex;gap:14px;align-items:center">'
+        f'<div style="width:62px;height:62px;flex:none;border-radius:50%;border:2px solid #4f86f7;'
+        f'background:#0a0a0a {photo} center/cover"></div>'
+        f'<div><div style="font-size:1.25rem;font-weight:700">{player} <span style="color:#9aa0ad;font-size:.9rem">'
+        f'{position} · {team}</span></div>'
+        f'<div class="pm-num" style="display:inline-block;background:#232427;border-radius:8px;padding:4px 10px;'
+        f'margin-top:4px;font-weight:700">{line:g} {label}{price}</div></div></div>'
+        f'<div style="display:flex;gap:6px;margin-top:10px;max-width:640px">{numbers}</div></div>',
         unsafe_allow_html=True)
 
 
@@ -1221,43 +1304,244 @@ def zones_panel(df, shots, z, player, opp, group, window, stat):
         st.dataframe(pd.DataFrame({"Zone": list(COURT_ZONES), **columns}), hide_index=True, width="stretch")
 
 
-def similar_panel(df, player, position, opp, stat, label):
+def style_table(df, modified, by):
+    """How each player scores or passes, as shares: one row each, one table per source."""
+    now = df[(df.season == df.season.max()) & (df.minutes > 0)]
+    games = now.player.value_counts()
+    names = games[games >= 5].index
+    zm, data = zone_matchup(modified), real_data()
+    blocks = []
+    if zm and by in ("Shooting zones", "Passing style"):
+        rows = {n: zm.shares(n, "assists" if by == "Passing style" else "points")[0] for n in names}
+        blocks.append(pd.DataFrame({n: s for n, s in rows.items() if s is not None}).T)
+    if by == "Passing style":
+        cols = [c for _, c, _, _ in AST_TYPES if c in now]
+        if cols:
+            made = now.groupby("player")[cols].sum()
+            blocks.append(made.div(made.sum(axis=1).replace(0, np.nan), axis=0).dropna())
+    if by == "Play types" and data is not None:
+        rows = {n: data[0].loc[synergy.plain(n)] for n in names if synergy.plain(n) in data[0].index}
+        t = pd.DataFrame(rows).T
+        blocks.append(t.div(t.sum(axis=1).replace(0, np.nan), axis=0).dropna())
+    return [b.reindex([n for n in b.index if n in names]) for b in blocks if len(b)]
+
+
+def similar_style(df, modified, player, by, many=15):
+    """The players most like him: by his mix of play types, shooting zones or assists, or threes taken."""
+    if by == "3s taken":
+        now = df[(df.season == df.season.max()) & (df.minutes > 0)]
+        games = now.player.value_counts()
+        tried = now.groupby("player").three_attempts.mean().reindex(games[games >= 5].index).dropna()
+        if player not in tried:
+            return []
+        return list((tried - tried[player]).abs().drop(player).sort_values().head(many).index)
+    blocks = [b for b in style_table(df, modified, by) if player in b.index]
+    if not blocks:
+        return []
+    # 0 = the same mix, 1 = nothing in common, averaged over the sources both players have
+    apart = pd.concat([(b - b.loc[player]).abs().sum(axis=1) / 2 for b in blocks], axis=1, join="inner")
+    return list(apart.mean(axis=1).drop(player).sort_values().head(many).index)
+
+
+def shot_type_bar(df, player, position, opp):
+    """His points split three ways, each with the opponent's rank against his position."""
+    groups = {"Catch & shoot (est.)": ["spot"], "Near the basket": ["drive", "cut", "putback", "floater", "hook", "rimother"],
+              "Off the dribble": ["pullup_pts", "stepback", "otherjump", "fade"]}
+    every = [c for cols in groups.values() for c in cols]
+    if any(c not in df for c in every):
+        return
+    season = df[(df.season == df.season.max()) & (df.minutes > 0)].dropna(subset=every)
+    mine = season[season.player == player]
+    total = mine[every].sum().sum()
+    if not total:
+        return
+    cells = []
+    for name, cols in groups.items():
+        part = season[season.position == position]
+        allowed = part.assign(v=part[cols].sum(axis=1)).groupby(["opponent", "date"]).v.sum().groupby("opponent").mean()
+        rank = allowed.rank(method="min").get(opp)
+        share = 100 * mine[cols].sum().sum() / total
+        back = "#3a3d42" if rank is None else "#b4534b" if rank <= 10 else "#f4c521" if rank <= 20 else "#afbb5a"
+        tag = f"{share:.0f}%" + ("" if rank is None else f" | #{int(rank)}")
+        cells.append(f'<div style="flex:1;text-align:center;min-width:0">'
+                     f'<div style="color:#9aa0ad;font-size:.8rem;padding-bottom:4px">{name}</div>'
+                     f'<div style="background:{back};padding:14px 2px;border-radius:8px"><span class="pm-num" style="background:#fff;color:#111;'
+                     f'border-radius:5px;padding:2px 7px;font-weight:700;white-space:nowrap">{tag}</span></div></div>')
+    st.markdown("#### Shot type analysis")
+    st.markdown(f'<div style="display:flex;gap:2px;max-width:640px;margin-bottom:6px;align-items:flex-end">{"".join(cells)}</div>',
+                unsafe_allow_html=True)
+    st.caption(f"Share of his points, and the {opp} rank against {position} (1 = toughest, 30 = softest).")
+
+
+@st.cache_data(show_spinner="Working out who was on the court (the first time takes a minute)...")
+def lineup_table(folder, changed):
+    try:
+        lineups.update(folder)
+    except OSError:
+        pass  # cannot write here: show what is already saved
+    return lineups.load()
+
+
+def on_court():
+    folder = games_folder()
+    if folder is None:
+        return lineups.load()
+    return lineup_table(folder, os.path.getmtime(folder))
+
+
+def lineup_panel(df, player, team, opp):
+    """Every teammate's line, with the players you switch On or Off."""
+    season = df[(df.season == df.season.max()) & (df.minutes > 0)]
+    latest = latest_teams(os.path.getmtime(CSV))
+    clubs = [team] + ([opp] if opp != team else [])
+    club = st.segmented_control("Team", clubs, default=team, key="lineup_club" + team + opp,
+                                format_func=lambda t: f"{t} · Teammates" if t == team else f"{t} · Opponent",
+                                label_visibility="collapsed") or team
+    how = st.segmented_control("Count", ["Games with / without", "On / off court"], default="Games with / without",
+                               key="lineup_how", label_visibility="collapsed") or "Games with / without"
+    court = how == "On / off court"
+    mine = season[season.team == club]  # games played for this team
+    names = [n for n in mine.groupby("player").minutes.mean().sort_values(ascending=False).index
+             if latest.get(n) == club]
+    if not names:
+        st.info("No games for this team yet.")
+        return
+    stints = None
+    if court:
+        stints = on_court()
+        number = next((i for i, n in scores.TEAMS.items() if n == club), None)
+        stints = stints[(stints.team == number) & stints.game_id.isin(mine.game_id)]
+        if stints.empty:
+            st.info("On and off the court needs the full game files. On your PC run: py lineups.py. "
+                    "Games with / without works now.")
+            return
+    report = injury_report()
+    status = {n: report.get(plain(n), ("", ""))[0] for n in names}
+    keys = {n: f"onoff_{club}_{n}" for n in names}
+    on = [n for n in names if st.session_state.get(keys[n]) == "On"]
+    off = [n for n in names if st.session_state.get(keys[n]) == "Off"]
+    games_of = {n: set(mine[mine.player == n].game_id) for n in names}
+    ids = {n: set(player_ids(n)) for n in names} if court else {}
+
+    def figures(name, on, off):
+        """(points, rebounds, assists, threes), and what they are averaged over."""
+        if court:
+            rows = stints[stints.player.isin(ids[name])]
+            for other in on:
+                if other != name:
+                    rows = rows[[bool(ids[other] & set(map(int, m.split()))) for m in rows.mates]]
+            for other in off:
+                rows = rows[[not (ids[other] & set(map(int, m.split()))) for m in rows.mates]]
+            minutes = rows.seconds.sum() / 60
+            if minutes < 1:
+                return None, 0
+            return [rows[s].sum() * 36 / minutes for s in ["points", "rebounds", "assists", "threes"]], minutes
+        played = set(games_of[name])
+        for other in on:
+            played &= games_of[other]
+        for other in off:
+            played -= games_of[other]
+        rows = mine[(mine.player == name) & mine.game_id.isin(played)]
+        if rows.empty:
+            return None, 0
+        return [rows[s].mean() for s in ["points", "rebounds", "assists", "threes"]], len(rows)
+
+    words = ("Per 36 minutes on the court" if court else "Averages per game") + " · green and red are the change"
+    picked = ([f"With {', '.join(on)}"] if on else []) + ([f"Without {', '.join(off)}"] if off else [])
+    st.caption(f"This season · {words}")
+    if picked:
+        c = st.columns([4, 1], vertical_alignment="center")
+        c[0].markdown(f"**{' · '.join(picked)}**")
+        c[1].button("Clear", key="lineup_clear",
+                    on_click=lambda: st.session_state.update({k: None for k in keys.values()}))
+
+    ready = [n for n in names if not is_out(status[n])]
+    groups = [("STARTERS · PROJECTED", ready[:5]), ("BENCH", ready[5:]),
+              ("NOT EXPECTED TO PLAY", [n for n in names if is_out(status[n])])]
+    shots = get_shots()
+    with st.container(key="lineup_rows"):
+        for title, group in groups:
+            if not group:
+                continue
+            st.markdown(f'<div class="pm-num" style="color:#9aa0ad;font-weight:700;margin-top:6px">{title}</div>',
+                        unsafe_allow_html=True)
+            if title == "NOT EXPECTED TO PLAY":
+                st.button("All off", key="lineup_all_off" + club,
+                          on_click=lambda g=group: st.session_state.update({keys[n]: "Off" for n in g}))
+            for n in group:
+                left, right = st.columns([11, 4], vertical_alignment="center")
+                now, over = (None, 0) if n in off else figures(n, on, off)
+                before, _ = figures(n, [], [])
+                cells = ""
+                for i, head in enumerate(["PTS", "REB", "AST", "3PM"]):
+                    value, change = "–", ""
+                    if now:
+                        value = f"{now[i]:.1f}"
+                        gap = now[i] - before[i]
+                        if picked and abs(gap) >= 0.05:
+                            change = f'<span style="color:{"#22c55e" if gap > 0 else "#ef4444"}">{gap:+.1f}</span>'
+                    cells += (f'<div style="flex:1;text-align:center;min-width:0"><div style="font-size:.65rem;'
+                              f'color:#9aa0ad">{head}</div><div class="pm-num" style="font-weight:700;font-size:.9rem;white-space:nowrap">{value}</div>'
+                              f'<div style="font-size:.7rem;height:.9rem;line-height:.9rem">{change}</div></div>')
+                sample = "" if n in off else f" · {over:.0f} mins" if court else f" · {over} game{'' if over == 1 else 's'}"
+                who = f"{n[0]}. {n.split(' ', 1)[-1]}"
+                weight = "color:#4f86f7" if n == player else ""
+                left.markdown(
+                    f'<div style="display:flex;gap:6px;align-items:center;margin-bottom:1.1rem;line-height:1.25">'
+                    f'<div style="width:34px;height:34px;flex:none;border-radius:50%;border:1px solid #3a3d42;'
+                    f'background:#0a0a0a {headshot(n, shots)} center/cover"></div>'
+                    f'<div style="width:82px;flex:none;line-height:1.2;font-size:.85rem"><div style="font-weight:600;{weight}">'
+                    f'{html.escape(who)}</div><div style="font-size:.7rem;color:#9aa0ad">'
+                    f'{mine[mine.player == n].position.iloc[-1]}{sample}</div></div>{cells}</div>',
+                    unsafe_allow_html=True)
+                right.segmented_control(n, ["On", "Off"], key=keys[n], label_visibility="collapsed")
+
+
+def similar_panel(df, player, position, opp, stat, label, modified):
     st.markdown(f"#### Similar players: {label} vs {opp}")
     now = df[df.season == df.season.max()].dropna(subset=[stat])
+    ways = {"assists": ["Passing style"], "rebounds": [], "threes": ["3s taken"],
+            "reb+ast": ["Passing style"]}.get(stat, ["Play types", "Shooting zones"])
+    by = st.selectbox("Similar by", ["Position"] + ways, key="split_sim_by" + stat)
+    like = [] if by == "Position" else similar_style(df, modified, player, by)
+    if by != "Position":
+        if not like:
+            st.info("Not enough data on him to find players like him yet.")
+            return
+        st.caption("Most alike: " + ", ".join(like) + ".")
     low, high = st.slider("Minutes played in the game", 0, 48, (20, 48), key="split_sim_minutes")
     usual = now.groupby("player")[stat].mean()
-    vs = now[(now.opponent == opp) & (now.position == position) & (now.player != player)
-             & now.minutes.between(low, high)].sort_values(["date", "minutes"], ascending=False)
+    same = now.position == position if by == "Position" else now.player.isin(like)
+    vs = now[(now.opponent == opp) & same & (now.player != player) & now.minutes.between(low, high)].sort_values(["date", "minutes"], ascending=False)
     vs = vs[vs.player.map(usual) > 0]
+    if len(vs):
+        vs = vs[saved_lines(vs, stat).notna()]  # only games that had a line saved
     if vs.empty:
-        st.info("No games match.")
+        st.info("No games with a saved line match yet.")
         return
-    average = vs.player.map(usual)
-    diff = vs[stat] - average
-    percent = 100 * diff / average
     line = saved_lines(vs, stat)
-    have = line.notna() & (vs[stat] != line)
+    diff = vs[stat] - line
+    percent = 100 * diff / line.where(line > 0)
+    have = vs[stat] != line
     over = vs[stat] > line
-    c = st.columns(4)
-    if have.any():
-        c[3].metric("Over their line", f"{over[have].mean():.0%}", f"{over[have].sum()} of {have.sum()}",
-                    delta_color="off")
-    else:
-        c[3].metric("Over their line", "-", "no lines saved yet", delta_color="off")
-    c[0].metric("Avg diff", f"{diff.mean():+.2f}")
-    c[1].metric("Avg diff %", f"{percent.mean():+.0f}%")
-    c[2].metric("Beat average", f"{(diff > 0).mean():.0%}", f"{(diff > 0).sum()} of {len(vs)}", delta_color="off")
+    cells = [("AVG DIFF", f"{diff.mean():+.2f}", diff.mean() > 0), ("AVG DIFF %", f"{percent.mean():+.0f}%", percent.mean() > 0),
+             ("HIT RATE", f"{over[have].mean():.1%}<br>({over[have].sum()}/{have.sum()})" if have.any() else "-",
+              bool(have.any()) and over[have].mean() >= 0.5)]
+    st.markdown('<div style="display:flex;max-width:520px;margin:6px 0 10px">' + "".join(
+        f'<div style="flex:1;text-align:center"><div style="font-size:.78rem;color:#9aa0ad">{t}</div><div class="pm-num" '
+        f'style="font-size:1.15rem;font-weight:700;color:{"#22c55e" if good else "#ef4444"}">{v}</div></div>'
+        for t, v, good in cells) + '</div>', unsafe_allow_html=True)
     table = pd.DataFrame({"Date": vs.date.dt.strftime("%b %d"), "Team": vs.team, "Player": vs.player,
-                          "His avg": average, "Line": line, "Result": vs[stat].astype(int), "Diff %": percent})
+                          "Line": line, "Result": vs[stat].astype(int), "Diff %": percent})
     colour = lambda v: f"background-color: {'#166534' if v > 0 else '#991b1b'}; color: white"
     beaten = pd.DataFrame("", index=table.index, columns=table.columns)
     beaten.loc[have & over, "Line"] = beaten.loc[have & over, "Result"] = colour(1)
     beaten.loc[have & ~over, "Line"] = beaten.loc[have & ~over, "Result"] = colour(-1)
     st.dataframe(table.style.apply(lambda _: beaten, axis=None).map(colour, subset=["Diff %"])
-                 .format({"His avg": "{:.1f}", "Diff %": "{:+.0f}%", "Line": "{:g}"}, na_rep="-"),
+                 .format({"Diff %": "{:+.0f}%", "Line": "{:g}"}, na_rep="-"),
                  hide_index=True, width="stretch", height="content")
-    st.caption(f"Players listed as {position}. Line is the last one saved before that game, so it fills in "
-               "from now on. Diff % compares the result with that player's season average.")
+    st.caption((f"Players listed as {position}. " if by == "Position" else "") + f"Only games with a saved line are shown (from 26 Dec), "
+               "and Line is the last one saved before that game. Diff % is the result against that line.")
 
 
 def scoring_panel(games):
@@ -1284,18 +1568,20 @@ def scoring_panel(games):
 
 def chips(title, words):
     pills = "".join(
-        f'<span style="display:inline-block;border:1px solid #f97316;border-radius:999px;'
+        f'<span style="display:inline-block;border:1px solid #4f86f7;border-radius:999px;'
         f'padding:1px 10px;margin:0 6px 4px 0;font-size:0.82rem">{html.escape(str(a))}</span>'
         for a in words)
     st.markdown(f'<div style="padding-bottom:14px"><b>{title}:</b>&nbsp; {pills}</div>', unsafe_allow_html=True)
 
 
 def rank_box(rank):
-    """A table cell coloured red (1 = toughest) to green (30 = softest)."""
+    """A small pill in a table: red (1 = toughest), yellow, then green (30 = softest)."""
     if rank is None or pd.isna(rank):
         return '<td style="border:none;text-align:center;color:#8b919e">-</td>'
-    return (f'<td style="border:none;border-radius:8px;text-align:center;font-weight:700;padding:4px 10px;'
-            f'background:hsl({(rank - 1) / 29 * 120:.0f},55%,30%)">{int(rank)}</td>')
+    back, words = ("#dc2626", "#fff") if rank <= 10 else ("#facc15", "#111") if rank <= 20 else ("#16a34a", "#fff")
+    return (f'<td style="border:none;text-align:center;padding:4px 10px"><span class="pm-num" style="display:inline-block;'
+            f'min-width:52px;border-radius:7px;padding:1px 8px;font-weight:700;background:{back};color:{words}">'
+            f'#{int(rank)}</span></td>')
 
 
 def rank_grid(heads, rows):
@@ -1377,13 +1663,20 @@ def real_panel(df, player, opp):
     rows = real_table(df, player, opp)
     if rows is None:
         return False
-    cell = lambda text: f'<td style="border:none;text-align:center">{text}</td>'
-    st.markdown(f"**How {player} scores, and what the {opp} allow** (1 = toughest, 30 = softest)")
     total = sum(r[1] for r in rows)
-    rank_grid(["Play type", "His points a game", "Share", f"{opp} allow a game", f"{opp} rank"],
-              [(n, [cell(f"{v:.1f}"), cell(f"{100 * share:.0f}%"), cell("-" if a is None else f"{a:.1f}"),
-                    rank_box(r)]) for n, v, share, a, r in rows]
-              + [("Total", [cell(f"<b>{total:.1f}</b>"), cell("<b>100%</b>"), cell("-"), rank_box(None)])])
+    st.markdown(f"**Play type analysis: {player} v {opp}**")
+    line = 'border:none;border-bottom:1px solid #26282c;padding:9px 6px'
+    body = "".join(
+        f'<tr><td style="{line}">{html.escape(n)}</td>'
+        f'<td style="{line};text-align:right;white-space:nowrap">{v:.1f} <span style="color:#8b919e;display:inline-block;'
+        f'min-width:56px">({100 * share:.0f}%)</span></td>'
+        + rank_box(r).replace("border:none;", line + ";") + "</tr>"
+        for n, v, share, a, r in rows)
+    heads = "".join(f'<th style="{line};text-align:{side};color:#9aa0ad;font-size:.8rem">{h}</th>' for h, side in
+                    [("PLAY TYPE", "left"), ("PLAYER POINTS", "right"), ("OPP DEF RANK", "center")])
+    st.markdown(f'<table style="width:100%;max-width:640px;border-collapse:collapse;border:none;margin-bottom:8px">'
+                f'<tr>{heads}</tr>{body}</table>', unsafe_allow_html=True)
+    st.caption(f"{total:.1f} points a game in total.")
     st.caption("Real NBA (Synergy) numbers for the whole season, so the last-games buttons do not change them. "
                "The opponent figures are for all positions. Not listed is the part of his average the source "
                "does not break down.")
@@ -1482,6 +1775,8 @@ def filter_box(df, modified, z, player, label):
         if kind == "zone":
             options[name] = (name, None, what)
         elif kind == "stat" and what not in listed_ and not (real and what in estimates):
+            if what.startswith("Ast ") and "Assists" not in PARTS.get(label, [label]):
+                continue  # who a team lets assist only matters for assists
             options[name] = (full_name(what), what, None)
     this = None if z is None else z[z.date >= df[df.season == df.season.max()].date.min()]
 
@@ -1491,6 +1786,8 @@ def filter_box(df, modified, z, player, label):
         if key is None:
             return f"{label} (normal)"
         text, stat, zone = options[key]
+        if stat == "3PA":
+            text = "3PT att allowed"
         if opp:
             if stat and stat.startswith("real:"):
                 rank = real_ranks(stat[5:]).get(opp)
@@ -1499,8 +1796,8 @@ def filter_box(df, modified, z, player, label):
             else:
                 rank = zone_table(zone_games(this, *zone), window=games_back)["rank"].get(opp)
             if rank is not None and not pd.isna(rank):
-                colour = "red" if rank <= 10 else "orange" if rank <= 20 else "green"
-                text += f" :{colour}-background[{int(rank)}]"
+                colour = "red" if rank <= 10 else "gray" if rank <= 20 else "green"
+                text += f" :{colour}[#{int(rank)}]"
         return text
 
     key = "side_pick" + label + player
@@ -1519,9 +1816,22 @@ def filter_box(df, modified, z, player, label):
         st.session_state["side_range" + label] = (1, 30)
 
     st.markdown("**Filters**" + (f" v {opp}" if opp else ""))
-    with st.container(height=400, border=True):
-        st.radio("Filters", [None] + list(options), format_func=words, key=key, on_change=show,
-                 label_visibility="collapsed")
+    groups = {"Team defense": [], "Play types": [], "Shooting zones": []}
+    for name, (_, stat, zone) in options.items():
+        groups["Shooting zones" if zone else "Play types" if ":" in name and not name.startswith("Zone")
+               else "Team defense"].append(name)
+
+    def chosen(group):
+        value = st.session_state.get(f"{key}_{group}")
+        for other in groups:  # one chip at a time across all the groups
+            if other != group:
+                st.session_state[f"{key}_{other}"] = None
+        st.session_state[key] = value
+        show()
+
+    for group, names in groups.items():
+        if names:
+            st.pills(group.upper(), names, format_func=words, key=f"{key}_{group}", on_change=chosen, args=(group,))
     picked = st.session_state.get(key)
     if picked and options.get(picked, (None, None))[1]:
         st.slider("Only games against ranks", 1, 30, (1, 30), key="side_range" + label)
@@ -1532,10 +1842,15 @@ def filter_box(df, modified, z, player, label):
 def player_page(df, modified, z):
     with st.container(border=True, key="box_pick"):
         st.session_state.setdefault("split_stat", "Points")
+        player = pick_player(df, modified, "split_")
         label = st.segmented_control("Stat", SHOWN_TABS, key="split_stat",
                                      label_visibility="collapsed") or "Points"
-        player = pick_player(df, modified, "split_")  # just above his name and hit rate
         stat = TABS[label]
+        view = st.segmented_control("Look at", ["Graph", "Shooting", "Play types", "Lineups", "Similar", "Stats"],
+                                    default="Graph", key="split_view", label_visibility="collapsed") or "Graph"
+    for name in ("graph_height", "mins_line", "rank_line"):  # remembered while another view is open
+        if name in st.session_state:
+            st.session_state[name] = st.session_state[name]
 
     mine = df[df.player == player].sort_values("date")
     position = mine.position.iloc[-1]
@@ -1545,47 +1860,51 @@ def player_page(df, modified, z):
         st.info("No data for this stat. It comes from the games folder.")
         return
     top_line = st.container()  # the header sits here, above the filters
-    real = None
+    real = odds = None
     book = upcoming_lines()
     if book is not None:
         found = book[(book.player.map(plain) == plain(player)) & (book.stat == stat)]
         if len(found):
             real = float(found.line.iloc[0])
+            if "over_odds" in found:
+                odds = (found.over_odds.iloc[0], found.under_odds.iloc[0])
 
+    match_slot = st.container()  # Shooting, Play types, Similar and Stats show here, above the filters
     main_box = st.container(border=True, key="box_line")  # the graph on the left, every filter on the right
     with main_box:
         chart_area, side = st.columns([5, 2])
     with chart_area:
+        graph_box = st.container()
         c = st.columns([1, 3])
         st.session_state.setdefault(f"line_{player}_{stat}", real or float(int(recent.median())) + 0.5)
         line = c[0].number_input("Line", 0.0, 120.0, step=0.5, key=f"line_{player}_{stat}")
-        c = st.columns([3, 2], vertical_alignment="bottom")
-        c[0].segmented_control("Rankings over (each opponent's games)", list(SPANS), key="rank_span",
-                               default="Season")
         guess, guess_from = tonight_minutes(df, modified, player)
         near = None
-        if not pd.isna(guess):
-            near = (max(int(round(guess)) - 5, 0), int(round(guess)) + 5)
-            if not c[1].toggle(f"Expected minutes ({near[0]} to {near[1]})", key="exp_mins",
-                               help=f"Only games where he played about {guess:.0f} minutes, from {guess_from}."):
-                near = None
-        graph_box = st.container()
     with side.container(key="side_filters"):
-        filter_box(df, modified, z, player, label)
-        with st.expander("Games"):
-            opps = st.multiselect("Against teams", sorted(df.opponent.dropna().unique()))
+        with st.expander("Season & Games"):
             years = sorted(mine.season.unique(), reverse=True)
             seasons = st.multiselect("Seasons", years, default=years[:1], key="split_seasons" + player)
+            st.session_state.setdefault("split_last", "15" if on_phone() else "Max")
+            shown_last = st.segmented_control("Last games", ["10", "15", "20", "Max"], key="split_last") or "Max"
+            last = 0 if shown_last == "Max" else int(shown_last)
+        with st.expander("Splits"):
+            opps = st.multiselect("Against teams", sorted(df.opponent.dropna().unique()))
             venue = st.selectbox("Home or away", ["Both", "Home", "Away"])
-            last = st.number_input("Only his last N games (0 = all)", 0, 500, 0)
-            top = int(max(mine.minutes.max(), 1)) + 1
-            lo, hi = st.slider("Minutes", 0, top, (0, top))
             teammates = sorted(df[df.team.isin(mine.team.unique())].player.dropna().unique())
             teammates = [p for p in teammates if p != player]
             with_p = st.multiselect("With teammates", teammates)
             without_p = st.multiselect("Without teammates", teammates)
             rest = st.selectbox("Rest", ["Any", "Back-to-back", "1+ days off"])
-        with st.expander("Opponent rankings"):
+        with st.expander("Player Stats"):
+            top = int(max(mine.minutes.max(), 1)) + 1
+            lo, hi = st.slider("Minutes", 0, top, (0, top))
+            if not pd.isna(guess):
+                near = (max(int(round(guess)) - 5, 0), int(round(guess)) + 5)
+                if not st.toggle(f"Expected minutes ({near[0]} to {near[1]})", key="exp_mins",
+                                 help=f"Only games where he played about {guess:.0f} minutes, from {guess_from}."):
+                    near = None
+        with st.expander("Opponent Rankings"):
+            st.segmented_control("Timeframe (each opponent's games)", list(SPANS), key="rank_span", default="Season")
             clubs = sorted(df[df.season == df.season.max()].opponent.dropna().unique())
             coming = next_opponent(team)
             facing = st.selectbox("Show ranks for (his next opponent is picked)", clubs,
@@ -1595,6 +1914,7 @@ def player_page(df, modified, z):
                                          1, 30, (1, 30))
             window = span_games() or 100  # set by the "Rankings over" buttons above the graph
             st.caption(f"Ranks use {span_words()}.")
+            filter_box(df, modified, z, player, label)  # play types and every other ranking
             mine_ranks = rankings_for(df, label)
             every = st.session_state.get("all_ranks", False)
             stat_rank_grid(df, modified, facing, position, mine_ranks, window,
@@ -1692,11 +2012,12 @@ def player_page(df, modified, z):
         return
     with top_line:
         player_header(player, position, team, headshot(player, get_shots()), games, stat, label, line,
-                      next_projection(df, modified, player, label))
+                      next_projection(df, modified, player, label), season=recent.mean(), odds=odds)
         if real is not None:
             try:
                 mine_pick = picks(df, modified)
-                mine_pick = mine_pick[(mine_pick.Player == player) & (mine_pick.Stat == label)]
+                if not mine_pick.empty:
+                    mine_pick = mine_pick[(mine_pick.Player == player) & (mine_pick.Stat == label)]
                 if len(mine_pick):
                     r = mine_pick.iloc[0]
                     st.info(f"Bookmaker line {r.Line:g}. {r.Pick} {r.Chance:.0f}%. {r.Why}.")
@@ -1725,15 +2046,22 @@ def player_page(df, modified, z):
     if focus:
         applied.append("From Hit rates: " + focus["words"])
 
-    with graph_box:
+    with graph_box if view == "Graph" else st.empty():
+      if view == "Graph":
         if side_note:
             st.warning(side_note)
         chips("Filters applied", applied)
         ranks = None
         graph_here = st.container()
-        c = st.columns(2)
-        compact = c[0].toggle("Compact graph", key="compact_graph")
-        show_rank = c[1].toggle("Blue defense rank line", value=True, key="rank_line")
+        c = st.columns(3)
+        st.session_state.setdefault("graph_height", 330 if on_phone() else 540)
+        tall = c[0].slider("Graph height", 260, 660, step=10, key="graph_height")
+        show_mins = c[1].toggle("Minutes line", key="mins_line")
+        st.session_state.setdefault("rank_line", False)  # picking a ranking turns it on
+        show_rank = c[2].toggle("Blue defense rank line", key="rank_line", disabled=show_mins)
+        # filtering by minutes shows the minutes line by itself
+        show_mins = show_mins or bool(near) or (lo, hi) != (0, top)
+        show_rank = show_rank and not show_mins
         ranked_on = f"{label.lower()} allowed to {position}"
         if show_rank:
             choices = blue_line_choices(df, z, label)
@@ -1763,35 +2091,42 @@ def player_page(df, modified, z):
                 ranked_on = choice.lower() + " (all positions)"
         with graph_here:
             # computer view on a phone has less room for bars, so it draws the latest 10
-            small = bool(st.session_state.get("computer_view"))
-            drawn = games.tail(10 if small else 40 if focus else 30)
+            small = bool(st.session_state.get("computer_view")) or on_phone()
+            drawn = games.tail(15 if small else 40 if focus else 30)
             coming = next_opponent(team)  # one more slot at the end for the game still to be played
             # on a phone each game keeps a readable width and the graph swipes sideways
-            st.html(f"<style>@media (max-width: 640px) {{.st-key-graph [data-testid='stElementContainer'] "
+            if not on_phone() or len(drawn) > 15:
+                st.html(f"<style>@media (max-width: 640px) {{.st-key-graph [data-testid='stElementContainer'] "
                     f"{{min-width: {(len(drawn) + bool(coming)) * 34 + 90}px;}}}}</style>")
-            st.container(key="graph").altair_chart(line_chart(drawn, stat, line, compact, ranks,
+            st.container(key="graph").altair_chart(line_chart(drawn, stat, line, False, ranks,
                                        span_ranks(modified, position, stat, span_games()), label,
                                        choice if show_rank and choices[choice] != ("stat", label) else "",
-                                       coming, small),
-                            width="content" if compact and not small else "stretch")
-        words = (f"Last {len(drawn)} matching games, oldest on the left. "
-                 f"Green is over {line:g}, red is at or under.")
-        if coming:
-            words += " The grey bar with ? is his next game."
-        if show_rank:
-            words += (f" Blue line: where each opponent ranks ({span_words()}) for {ranked_on} "
-                      "(1 = toughest, 30 = softest).")
-        st.caption(words)
+                                       coming, small,
+                                       (near or (() if pd.isna(guess) else (guess - 5, guess + 5))) if show_mins else None, tall=tall),
+                            width="stretch")
+        this_season = mine[mine.season == mine.season.max()]
+        key = f'<span style="color:#facc15">&#9632;</span> LINE {line:g}'
+        if show_mins:
+            key += (f' &nbsp;&nbsp; <span style="color:#2563eb">&#9632;</span> MINUTES [AVG: {drawn.minutes.mean():.1f}'
+                    f' | SZN: {this_season.minutes[this_season.minutes > 0].mean():.1f}]')
+        elif show_rank and ranks:
+            named = choice if choices[choice] != ("stat", label) else f"{label} allowed"
+            named = "3PT att allowed" if named.startswith("3PA") else named
+            key += f' &nbsp;&nbsp; <span style="color:#7c93b8">&#9632;</span> {html.escape(named.upper())} RANK'
+        st.markdown(f'<div class="pm-num" style="text-align:center;font-weight:600">{key}</div>', unsafe_allow_html=True)
+        season_name = ", ".join(map(str, sorted(seasons))) if seasons else "all"
+        st.caption(f"Season {season_name} | Use filters below to refine")
 
     # --- everything about the matchup in one box, one tab each ---
     shots = get_shots()
     teams = sorted(df[df.season == df.season.max()].opponent.dropna().unique())
-    with st.container(border=True, key="box_match"):
+    if view == "Graph":
+        return
+    with match_slot, st.container(border=True, key="box_match"):
         first = next((i for i, t in enumerate(teams) if t != team), 0)
         fixture = next_opponent(team)
         if fixture and fixture[0] in teams:
             first = teams.index(fixture[0])
-        st.markdown("#### Matchup")
         if fixture:
             st.caption(f"Next game: {team} v {fixture[0]}, {fixture[1]:%a %d %b} {fixture[2]} UK time.")
         c = st.columns(3)
@@ -1802,20 +2137,21 @@ def player_page(df, modified, z):
         window = f"L{span_games()}" if span_games() else "Season"
         with c[2]:
             group = position_picker("split_group", shots)
-        tabs = st.tabs(["Shooting zones", "Play types", "Similar players", "More stats", "Game log"])
-        with tabs[1]:
+        if view == "Play types":
             if real_panel(df, player, opp):
                 with st.expander("Shot styles from your game files (these follow the last-games buttons)"):
                     play_type_panel(df, modified, player, position, opp)
             else:
                 play_type_panel(df, modified, player, position, opp)
-        with tabs[0]:
+        elif view == "Shooting":
             zones_panel(df, shots, z, player, opp, group, window, stat)
-        with tabs[2]:
-            similar_panel(df, player, position, opp, stat, label)
-        with tabs[3]:
+            shot_type_bar(df, player, position, opp)
+        elif view == "Lineups":
+            lineup_panel(df, player, team, opp)
+        elif view == "Similar":
+            similar_panel(df, player, position, opp, stat, label, modified)
+        else:
             extra_panel(df, player, opp, group, window)
-        with tabs[4]:
             cols = ["date", "opponent", "home", "minutes"] + [TABS[x] for x in SHOWN_TABS]
             if "def_rank" in games:
                 cols.insert(2, "def_rank")
@@ -3002,14 +3338,15 @@ def learned(df, stat):
 
 
 AVERAGE = "Average of all"
+MY_BOOK = "fanduel"
 
 
 def chosen_book():
     try:
         with open(os.path.join(HERE, "book.txt"), encoding="utf-8") as f:
-            return f.read().strip() or AVERAGE
+            return f.read().strip() or MY_BOOK
     except OSError:
-        return AVERAGE
+        return MY_BOOK  # also what the online updates save picks against
 
 
 def book_picker():
@@ -3074,7 +3411,7 @@ def save_picks(df, table):
     if not keep.any():
         return  # never save a pick after the game has started
     new = table[keep][["Date", "Time", "Player", "Team", "Game", "Stat", "Line", "Projected", "Pick", "Chance",
-                       "Odds", "Edge", "Base"]].assign(US_date=us_date[keep])
+                       "Odds", "Edge", "Base", "Best"]].assign(US_date=us_date[keep])
     old = pd.read_csv(HISTORY) if os.path.exists(HISTORY) else new.head(0)
     both = pd.concat([old, new], ignore_index=True) if len(old) else new
     both = both.drop_duplicates(["US_date", "Player", "Stat"], keep="last")
@@ -3116,15 +3453,14 @@ def graded(df):
 
 
 def with_edge(table):
-    """Fill in the edge for picks saved before it was kept (chance minus what the odds imply)."""
+    """Edge: the model's chance times the odds. Above 1 the price pays more than the risk."""
     if "Odds" not in table or "Chance" not in table:
         return table
-    saved = pd.to_numeric(table["Edge"], errors="coerce") if "Edge" in table else pd.Series(np.nan, table.index)
-    return table.assign(Edge=saved.fillna(table.Chance - 100 / table.Odds))
+    return table.assign(Edge=table.Chance / 100 * table.Odds)  # worked out again, so old picks match
 
 
-EDGE_GROUPS = [("20 or more", 20, np.inf), ("10 to 20", 10, 20), ("5 to 10", 5, 10),
-               ("0 to 5", 0, 5), ("Below 0", -np.inf, 0)]
+EDGE_GROUPS = [("1.20 or more", 1.2, np.inf), ("1.10 to 1.20", 1.1, 1.2), ("1.00 to 1.10", 1.0, 1.1),
+               ("0.90 to 1.00", 0.9, 1.0), ("under 0.90", -np.inf, 0.9)]
 
 
 def by_edge(done):
@@ -3185,10 +3521,10 @@ def day_picks(box, day):
     if out.Odds.isna().all():
         out = out.drop(columns=["Odds", "Edge"])
     won, lost = (out.Result == "Won").sum(), (out.Result == "Lost").sum()
-    st.markdown(f"##### {words}: {won} won, {lost} lost")
-    st.dataframe(out, hide_index=True, width="stretch", height="content",
-                 column_config={"Odds": st.column_config.NumberColumn(format="%.2f"),
-                                "Edge": st.column_config.NumberColumn(format="%+.0f")})
+    with st.expander(f"{words}: {won} won, {lost} lost"):
+        st.dataframe(out, hide_index=True, width="stretch", height="content",
+                     column_config={"Odds": st.column_config.NumberColumn(format="%.2f"),
+                                    "Edge": st.column_config.NumberColumn(format="%.2f")})
 
 
 def just_played():
@@ -3225,10 +3561,34 @@ def just_played():
             else:
                 st.write(f"**{first} won** {totals.iloc[0]} - {totals.iloc[1]} against {second}")
         day_picks(box, pd.Timestamp(day))
-        st.markdown("##### Every player")
-        st.dataframe(box[["player", "team", "points", "rebounds", "assists", "threes", "Status"]].rename(
-            columns={"player": "Player", "team": "Team", "points": "Pts", "rebounds": "Reb",
-                     "assists": "Ast", "threes": "3PM"}), hide_index=True, width="stretch", height="content")
+        with st.expander("Every player"):
+            st.dataframe(box[["player", "team", "points", "rebounds", "assists", "threes", "Status"]].rename(
+                columns={"player": "Player", "team": "Team", "points": "Pts", "rebounds": "Reb",
+                         "assists": "Ast", "threes": "3PM"}), hide_index=True, width="stretch", height="content")
+
+
+def edge_drop_downs(done):
+    """One drop-down per edge size: its record on the outside, every play inside."""
+    st.html("""<style>
+        .st-key-edge_groups summary > span {flex-direction: row-reverse; justify-content: space-between; width: 100%;}
+    </style>""")  # the arrow sits on the right
+    with st.container(key="edge_groups"):
+        for row in by_edge(done).to_dict("records"):
+            low, high = next((low, high) for name, low, high in EDGE_GROUPS if name == row["Edge"])
+            part = done[(done.Edge >= low) & (done.Edge < high)].sort_values(["US_date", "Edge"], ascending=False)
+            title = (f"Edge {row['Edge']}: {row['Won']} won, {row['Lost']} lost "
+                     f"({row['Hit rate']:.0f}%), {row['Profit']:+.1f} units, ROI {100 * row['Profit'] / row['Picks']:+.0f}%")
+            with st.expander(title):
+                plays = pd.DataFrame({
+                    "Result": part.Result.map({"Right": "✅ Won", "Wrong": "❌ Lost"}),
+                    "Player": part.Player, "Pick": part.Pick + " " + part.Line.map("{:g}".format) + " " + part.Stat.str.lower(),
+                    "Odds": part.Odds, "Edge": part.Edge, "Got": part.Actual, "Date": part.US_date,
+                    "Best price": part["Best"] if "Best" in part else None})
+                st.dataframe(plays, hide_index=True, width="stretch",
+                             column_config={"Odds": st.column_config.NumberColumn(format="%.2f"),
+                                            "Edge": st.column_config.NumberColumn(format="%.2f"),
+                                            "Got": st.column_config.NumberColumn(format="%g"),
+                                            "Date": st.column_config.DateColumn(format="DD MMM")})
 
 
 def results_view(df):
@@ -3246,28 +3606,32 @@ def results_view(df):
             table = table[table.Stat == label]
         if day != "All dates":
             table = table[table.US_date == pd.Timestamp(day)]
+        side = st.segmented_control("Show", ["All", "Overs", "Unders"], default="All", key="res_side") or "All"
+        if side != "All":
+            table = table[table.Pick == side[:-1]]
         done = table[table.Result.isin(["Right", "Wrong"])]
         if len(done):
-            c = st.columns(4)
+            c = st.columns(5)
             c[0].metric("Right", f"{(done.Result == 'Right').sum()} of {len(done)}")
             c[1].metric("Hit rate", f"{(done.Result == 'Right').mean():.0%}")
             money = np.where(done.Result == "Right", done.Odds - 1, -1)
             c[2].metric("Profit, 1 unit each", f"{np.nansum(money):+.1f}")
-            c[3].metric("Real minus projected", f"{(done.Actual - done.Projected).mean():+.2f}",
+            c[3].metric("ROI", f"{100 * np.nansum(money) / len(done):+.0f}%",
+                        help="Profit as a share of everything staked.")
+            c[4].metric("Real minus projected", f"{(done.Actual - done.Projected).mean():+.2f}",
                         help="Above zero means the projections are running low.")
             words = []
-            for side in ["Over", "Under"]:
-                part = done[done.Pick == side]
-                if len(part):
-                    words.append(f"{side}s {(part.Result == 'Right').sum()} of {len(part)}")
-            st.markdown(" · ".join(words))
+            for name in ["Over", "Under"]:
+                part = done[done.Pick == name]
+                if side == "All" and len(part):
+                    words.append(f"{name}s {(part.Result == 'Right').sum()} of {len(part)}")
+            if words:
+                st.markdown(" · ".join(words))
         else:
             st.info("No finished games yet. Results appear after the next data update.")
         if len(done):
-            st.markdown("##### Which edges won")
-            st.dataframe(by_edge(done), hide_index=True, width="stretch",
-                         column_config={"Hit rate": st.column_config.NumberColumn(format="%.0f%%"),
-                                        "Profit": st.column_config.NumberColumn(format="%+.1f")})
+            st.markdown("##### Which edges won (click one to see the plays)")
+            edge_drop_downs(done)
         notes = []
         every = graded(df)
         for name in HIT_STATS:
@@ -3277,12 +3641,39 @@ def results_view(df):
             else:
                 notes.append(f"{name.lower()} {learned(df, TABS[name]) - 1:+.1%}")
         st.caption("Self-correction from these results (starts once a stat has enough): " + ", ".join(notes) + ".")
-    st.dataframe(table[["US_date", "Player", "Stat", "Line", "Projected", "Pick", "Odds", "Edge", "Chance",
-                        "Actual", "Result"]].sort_values(["US_date", "Edge"], ascending=False), hide_index=True, width="stretch", height="content",
-                 column_config={"US_date": st.column_config.DateColumn("Game date", format="DD MMM"),
-                                "Odds": st.column_config.NumberColumn(format="%.2f"),
-                                "Edge": st.column_config.NumberColumn(format="%+.0f"),
-                                "Chance": st.column_config.NumberColumn(format="%.0f%%")})
+    with st.expander(f"All saved picks ({len(table)})"):
+        st.dataframe(table[["US_date", "Player", "Stat", "Line", "Projected", "Pick", "Odds", "Edge", "Chance",
+                            "Actual", "Result"]].sort_values(["US_date", "Edge"], ascending=False), hide_index=True, width="stretch", height="content",
+                     column_config={"US_date": st.column_config.DateColumn("Game date", format="DD MMM"),
+                                    "Odds": st.column_config.NumberColumn(format="%.2f"),
+                                    "Edge": st.column_config.NumberColumn(format="%.2f"),
+                                    "Chance": st.column_config.NumberColumn(format="%.0f%%")})
+
+
+BOOK_NAMES = {"draftkings": "DraftKings", "fanduel": "FanDuel", "caesars": "Caesars", "betmgm": "BetMGM",
+              "espnbet": "ESPN BET", "bovada": "Bovada"}
+
+
+def best_books():
+    """Every bookmaker's line, grouped by (UK date, player, stat)."""
+    path = os.path.join(HERE, "lines_books.csv")
+    if not os.path.exists(path) or os.path.getsize(path) < 5:
+        return {}
+    table = pd.read_csv(path)
+    return {key: part for key, part in table.groupby(["date", "player", "stat"])}
+
+
+def best_price(books, date, player, stat, side):
+    """Where this side is best: the easiest line first, then the biggest odds."""
+    part = books.get((date, player, stat))
+    if part is None:
+        return None
+    price = "over" if side == "Over" else "under"
+    part = part.dropna(subset=["line", price])
+    if part.empty:
+        return None
+    r = part.sort_values(["line", price], ascending=[side == "Over", False]).iloc[0]
+    return f"{BOOK_NAMES.get(r.book, r.book.title())} {r.line:g} at {r[price]:.2f}"
 
 
 @st.cache_data(show_spinner="Working out today's picks. About a minute, only the first time...")
@@ -3299,7 +3690,8 @@ def build_picks(modified, stamp, files, day, bookmaker):
         if g.home not in taken and g.away not in taken:
             first.add((g.start, g.home, g.away))
         taken.update([g.home, g.away])
-    book = book[[g in first for g in zip(book.start, book.home, book.away)]].drop(columns="start")
+    book = book[pd.Series([g in first for g in zip(book.start, book.home, book.away)], index=book.index,
+                        dtype=bool)].drop(columns="start")  # also works when every game has started
     now = df[(df.season == df.season.max()) & (df.minutes > 0)]
     latest = latest_teams(modified)
     known = {plain(n): n for n in now.player.unique()}
@@ -3326,7 +3718,7 @@ def build_picks(modified, stamp, files, day, bookmaker):
     fixes = {x: learned(df, x) for x in ("points", "rebounds", "assists", "threes")}
     weights = model_weights(modified, stamp)
     labels = {"points": "Points", "rebounds": "Rebounds", "assists": "Assists", "threes": "Threes"}
-    rows = []
+    rows, books = [], best_books()
     for row in book.itertuples():
         if row.player not in info or info[row.player][0] not in means.index:
             continue
@@ -3343,9 +3735,8 @@ def build_picks(modified, stamp, files, day, bookmaker):
         chance = max(over, under)
         price = row.over if side == "Over" else row.under
         edge = None
-        if pd.notna(row.over) and pd.notna(row.under):
-            fair = 1 / row.over + 1 / row.under
-            edge = 100 * (chance - (1 / price) / fair)
+        if pd.notna(price):
+            edge = chance * price
         mine = now[now.player == name].sort_values("date").dropna(subset=[stat])
         hit = mine[stat] > line if side == "Over" else mine[stat] < line
         rank = toughness(modified, position, stat).get(opp)
@@ -3372,6 +3763,7 @@ def build_picks(modified, stamp, files, day, bookmaker):
                      "Player": name, "Team": team, "Game": ("v " if at_home else "at ") + opp,
                      "Stat": labels[stat], "Line": line, "Projected": round(mean, 1), "Base": base, "Pick": side,
                      "Odds": price, "Chance": 100 * chance, "Edge": edge,
+                     "Best": best_price(books, row.date.strftime("%Y-%m-%d"), row.player, stat, side),
                      "Last 10": 100 * hit.tail(10).mean(), "Season": 100 * hit.mean(),
                      "Why": "; ".join(why), "ids": tuple(int(g) for g in mine.game_id)})
     return pd.DataFrame(rows)
@@ -3425,14 +3817,15 @@ def picks_page(df, modified):
         st.info("No picks match.")
         return
     st.caption(f"Lines from SportsGameOdds ({chosen_book()}), odds are decimal. "
-               "Check the price with your bookmaker before betting. Edge = the model's chance minus the bookmaker's. "
+               "Check the price with your bookmaker before betting. Edge = the model's chance times the odds: above 1.00 is worth a look, under 1.00 leave it. "
                "The model has not yet been tested against real lines, so treat big edges with suspicion. "
                f"Your logs go up to {df.date.max():%d %b}. Click a row's box to see his graph.")
     percent = {x: st.column_config.NumberColumn(format="%.0f%%") for x in ["Chance", "Last 10", "Season"]}
     picked = st.dataframe(
         table.drop(columns=["ids", "Why", "Date", "Time", "Base"]), hide_index=True, width="stretch", height="content",
         on_select="rerun", selection_mode="single-row", key=f"pick_lines_{label}_{team}_{side}_{order}_{agree}",
-        column_config={**percent, "Edge": st.column_config.NumberColumn(format="%+.0f"),
+        column_config={**percent, "Edge": st.column_config.NumberColumn(format="%.2f"),
+                       "Best": st.column_config.TextColumn("Best price"),
                        "Odds": st.column_config.NumberColumn(format="%.2f")})
     if picked.selection.rows:
         r = table.iloc[picked.selection.rows[0]]
@@ -3445,7 +3838,7 @@ def picks_page(df, modified):
 def top_ten(table):
     """The ten biggest edges for each stat, one tab each."""
     start = pd.to_datetime(table.Date + " " + table.Time).dt.tz_localize("Europe/London")
-    table = table[(start > pd.Timestamp.now(tz="Europe/London")) & (table.Edge > 0)]
+    table = table[(start > pd.Timestamp.now(tz="Europe/London")) & (table.Edge > 1)]
     if table.empty:
         return
     st.markdown("#### Top 10 by stat")
@@ -3463,22 +3856,35 @@ def top_ten(table):
                 colour = "#16a34a" if r.Pick == "Over" else "#dc2626"
                 price = f" at {r.Odds:.2f}" if pd.notna(r.Odds) else ""
                 columns[i // 5].markdown(
-                    f'<div style="display:flex;align-items:center;gap:12px;background:#1a1d27;border-radius:12px;'
+                    f'<div style="display:flex;align-items:center;gap:12px;background:#1c1d20;border-radius:12px;'
                     f'border-left:6px solid {colour};padding:8px 14px;margin-bottom:8px">'
-                    f'<div style="font-size:1.5rem;font-weight:800;color:#f97316;min-width:34px">{i + 1}</div>'
+                    f'<div style="font-size:1.5rem;font-weight:800;color:#4f86f7;min-width:34px">{i + 1}</div>'
                     f'<div style="flex:1"><b>{html.escape(r.Player)}</b><br>'
                     f'<span style="color:{colour};font-weight:700">{r.Pick.upper()} {r.Line:g}</span> '
                     f'<span style="font-size:0.8rem;color:#9aa0ad">{html.escape(r.Team)} {html.escape(r.Game)}'
                     f' &middot; projected {r.Projected:g}</span></div>'
-                    f'<div style="text-align:right"><span style="font-size:1.3rem;font-weight:800">{r.Edge:+.0f}</span>'
-                    f'<br><span style="font-size:0.75rem;color:#9aa0ad">{r.Chance:.0f}%{price}</span></div></div>',
+                    f'<div style="text-align:right"><span style="font-size:1.3rem;font-weight:800">{r.Edge:.2f}</span>'
+                    f'<br><span style="font-size:0.75rem;color:#9aa0ad">{r.Chance:.0f}%{price}</span>'
+                    f'<br><span style="font-size:0.75rem;color:#9aa0ad">{"Best: " + r.Best if r.Best else ""}</span></div></div>',
                     unsafe_allow_html=True)
-    st.caption("Ranked by edge: the model's chance minus the bookmaker's. Green bar = over, red = under.")
+    st.caption("Ranked by edge: the model's chance times the odds (above 1.00 is worth a look). Green bar = over, red = under.")
+
+
+EDGE_FLOORS = {"1.00": 1.0, "1.10": 1.1, "1.20": 1.2}
+ALLOWED = [("Points", "points"), ("Rebounds", "rebounds"), ("Assists", "assists"), ("Threes", "threes"),
+           ("3PT att", "three_attempts"), ("Shots", "fga"), ("Free throws att", "fta")]
+
+
+def match_name(r):
+    """Tip-off time (UK) and the two teams, for one row of the picks."""
+    other = r.Game.split(" ", 1)[1]
+    teams = f"{other} at {r.Team}" if r.Game.startswith("v ") else f"{r.Team} at {other}"
+    return f"{r.Time} {teams}"
 
 
 def edges_page(df, modified):
-    """The biggest edges, each with the reason and the hit rates behind it."""
-    st.header("Best edges")
+    """Only the plays with a big enough edge. Each opens up to show the matchup behind it."""
+    st.header("Edges")
     book_picker()
     if upcoming_lines() is None:
         st.info("No lines saved for upcoming games. Press Update on the left.")
@@ -3491,70 +3897,163 @@ def edges_page(df, modified):
     if not table.empty:  # only games that have not tipped off
         start = pd.to_datetime(table.Date + " " + table.Time).dt.tz_localize("Europe/London")
         table = table[(start > pd.Timestamp.now(tz="Europe/London")) & table.Edge.notna()]
-        top_ten(table)
-        st.markdown("#### The detail behind them")
-    c = st.columns(3)
-    side = c[0].segmented_control("Over or under", ["Both", "Over", "Under"], default="Both", key="edge_side") or "Both"
-    label = c[1].selectbox("Stat", ["All"] + HIT_STATS, key="edge_stat")
-    many = c[2].selectbox("How many", [5, 10, 20], index=1, key="edge_many")
-    if not table.empty:
-        if side != "Both":
-            table = table[table.Pick == side]
-        if label != "All":
-            table = table[table.Stat == label]
-        table = table[table.Edge > 0].sort_values("Edge", ascending=False).head(many)
     if table.empty:
-        st.info("No picks with an edge for upcoming games.")
+        st.info("No lines for upcoming games. Press Update on the left to fetch them.")
         return
-    st.caption("Edge = the model's chance minus the bookmaker's. A very big edge can mean the bookmaker knows "
-               "something, so check injuries and the price first.")
-    columns = st.columns(2)
-    for i, r in enumerate(table.itertuples()):
-        stat = TABS[r.Stat]
-        mine = df[(df.player == r.Player) & (df.season == df.season.max()) & (df.minutes > 0)]
-        mine = mine.dropna(subset=[stat]).sort_values("date")
-        side_word = r.Pick.lower()
-        # one set of games for each reason, so the hit rate shows whether the reason holds up
-        views = {"Last 10": mine.tail(10), "Season": mine}
-        position = df[df.player == r.Player].sort_values("date").position.iloc[-1]
-        ranks = toughness(modified, position, stat)
-        opp = r.Game.split(" ", 1)[1]
-        if opp in ranks:
-            views["Similar defenses"] = mine[mine.opponent.map(ranks).between(ranks[opp] - 5, ranks[opp] + 5)]
-        at_home = r.Game.startswith("v ")
-        views["Home" if at_home else "Away"] = mine[mine.home == int(at_home)]
-        out = [n for n, status, _ in listed(df, r.Team) if is_out(status) and n != r.Player]
-        key_out = [n for n in out if n in set(key_outs(df, r.Team, r.Player))]
-        if key_out:
-            there = df[df.player.isin(key_out) & (df.team == r.Team) & (df.minutes > 0)].game_id
-            views["Without " + ", ".join(n.split()[-1] for n in key_out)] = mine[~mine.game_id.isin(there)
-                                                                                  & (mine.team == r.Team)]
-        views["Against " + opp] = df[(df.player == r.Player) & (df.opponent == opp) & (df.minutes > 0)
-                                     ].dropna(subset=[stat]).sort_values("date")
-        with columns[i % 2].container(border=True, key=f"box_edge{i}"):
-            st.markdown(f"#### {i + 1}. {r.Player}: {side_word} {r.Line:g} {r.Stat.lower()}")
-            price = f" at {r.Odds:.2f}" if pd.notna(r.Odds) else ""
-            st.markdown(f"**Edge {r.Edge:+.0f}** &nbsp; model {r.Chance:.0f}%{price} &nbsp; "
-                        f"projected {r.Projected:g} &nbsp; {r.Team} {r.Game}")
-            status_warning(r.Player)
-            st.write(r.Why + ".")
-            rows = []
-            for name, games in views.items():
-                if len(games):
-                    hit = games[stat] > r.Line if r.Pick == "Over" else games[stat] < r.Line
-                    rows.append((name, f"{int(hit.sum())} of {len(games)}", 100 * hit.mean(),
-                                 round(float(games[stat].mean()), 1)))
-            st.dataframe(pd.DataFrame(rows, columns=["When", f"Games {side_word}", "Hit rate", "Average"]),
-                         hide_index=True, width="stretch",
-                         column_config={"Hit rate": st.column_config.ProgressColumn(
-                             format="%.0f%%", min_value=0, max_value=100),
-                             "Average": st.column_config.NumberColumn(format="%.1f")})
-            if rows:
-                view = st.segmented_control("Graph shows", [x[0] for x in rows], default="Last 10",
-                                            key=f"edge_view_{r.Player}_{r.Stat}") or "Last 10"
-                st.altair_chart(line_chart(views[view].tail(20), stat, r.Line, compact=True))
-            if st.button("Open his full graph", key=f"edge_open{i}"):
-                open_graph(r.Player, stat, float(r.Line), r.ids, r.Why)
+    table = table.assign(Match=[match_name(r) for r in table.itertuples()])
+    games = table.sort_values(["Date", "Time", "Match"]).Match.unique().tolist()
+    with st.container(border=True, key="box_edges"):
+        side = st.segmented_control("Over or under", ["Over", "Under", "Both"], default="Over", key="edge_side") or "Over"
+        floor = st.segmented_control("Edge at least", list(EDGE_FLOORS), default="1.10", key="edge_floor") or "1.10"
+        order = st.segmented_control("Sort by", ["Edge", "Game time"], default="Edge", key="edge_sort") or "Edge"
+        c = st.columns(2)
+        game = c[0].selectbox("Game (first tip-off at the top)", ["All games"] + games, key="edge_game")
+        label = c[1].selectbox("Stat", ["All"] + HIT_STATS, key="edge_stat")
+    table = table[table.Edge.round(2) >= EDGE_FLOORS[floor]]
+    if side != "Both":
+        table = table[table.Pick == side]
+    if game != "All games":
+        table = table[table.Match == game]
+    if label != "All":
+        table = table[table.Stat == label]
+    if table.empty:
+        st.info("No plays match right now. Lower the edge, or choose Both.")
+        return
+    if order == "Game time":  # earliest game first, biggest edge first inside each game
+        table = table.sort_values(["Date", "Time", "Match", "Edge"], ascending=[True, True, True, False])
+    else:
+        table = table.sort_values("Edge", ascending=False)
+    st.caption(f"{len(table)} play{'s' if len(table) != 1 else ''}. Tap one to see the matchup. "
+               "Times are UK. Edge = the model's chance times the odds.")
+    last_match = None
+    for r in table.itertuples():
+        if order == "Game time" and r.Match != last_match:
+            st.markdown(f"#### {r.Match}")
+            last_match = r.Match
+        colour = "green" if r.Pick == "Over" else "red"
+        price = f" at {r.Odds:.2f}" if pd.notna(r.Odds) else ""
+        when = "" if order == "Game time" else f" · {r.Team} {r.Game} {r.Time}"
+        title = (f"**{r.Player}** :{colour}[**{r.Pick.upper()} {r.Line:g} {r.Stat.lower()}**] · "
+                 f"Edge **{r.Edge:.2f}** · {r.Chance:.0f}%{price}{when}")
+        with st.expander(title):
+            edge_detail(df, modified, r)
+
+
+def best_filters(df, modified, r, position, opp, mine, many=5):
+    """His record against defenses like tonight's, for each kind of shot or pass that matters to him.
+    A defense counts as alike when it is in the same third of the ranking as tonight's opponent."""
+    stat = TABS[r.Stat]
+    checks = []  # (what the ranking is, ranking to use, share of his number that comes that way)
+    for _, _, choices in menu_choices(r.Stat):
+        for name, (col, ranking) in choices.items():
+            if col not in mine or mine[col].notna().sum() < 5:
+                continue
+            total = mine.loc[mine[col].notna(), stat].sum()
+            share = mine[col].sum() / total if total > 0 else 0
+            if share >= 0.15:  # only the ways he really gets it
+                label = ranking.replace(" pts", " points").replace("FTM", "free throws made")
+                label = label.replace("Ast ", "assists ").replace("Off reb", "offensive rebounds")
+                checks.append((label.replace("Def reb", "defensive rebounds"), ranking, share))
+    general = {"Points": [("points", "Points"), ("shot attempts", None), ("3-point attempts", "3PA"),
+                          ("free throws att", "FTA")],
+               "Rebounds": [("rebounds", "Rebounds")], "Assists": [("assists", "Assists")],
+               "Threes": [("threes", "Threes"), ("3-point attempts", "3PA")]}
+    checks += [(label, ranking, None) for label, ranking in general[r.Stat] if ranking]
+    found = []
+    for label, ranking, share in checks:
+        ranks = span_ranks(modified, position, TABS[ranking], 0)
+        now_rank = ranks.get(opp)
+        if now_rank is None:
+            continue
+        low, high, word = (1, 10, "Top 10 (tough)") if now_rank <= 10 else (
+            (21, 30, "Bottom 10 (soft)") if now_rank >= 21 else (11, 20, "Middle 10"))
+        games = mine[mine.opponent.map(ranks).between(low, high)]
+        if len(games) < 4:
+            continue
+        hit = games[stat] > r.Line if r.Pick == "Over" else games[stat] < r.Line
+        found.append((hit.mean(), len(games), int(hit.sum()), label, word, now_rank, share, tuple(games.index)))
+    found.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    out, seen = [], set()
+    for f in found:
+        if f[7] not in seen:  # two rankings that pick out the very same games say the same thing
+            seen.add(f[7])
+            out.append(f)
+    return out[:many]
+
+
+def show_best_filters(df, modified, r, position, opp, mine):
+    found = best_filters(df, modified, r, position, opp, mine)
+    if not found:
+        return
+    st.markdown("**Best filters for this play**")
+    for rate, games, hits, label, word, rank, share, _ in found:
+        colour = "#16a34a" if rate >= 0.6 else "#dc2626" if rate < 0.5 else "#d97706"
+        his = f" · {share:.0%} of his {r.Stat.lower()}" if share else ""
+        st.markdown(
+            f'<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">'
+            f'<div style="min-width:74px;text-align:center;border-radius:8px;padding:4px 0;font-weight:800;'
+            f'color:white;background:{colour}">{hits} of {games}</div>'
+            f'<div style="line-height:1.25">{r.Pick} against <b>{word}</b> {html.escape(label)} defenses'
+            f'<br><span style="font-size:0.75rem;color:#9aa0ad">{html.escape(opp)} rank {rank}{his}</span></div></div>',
+            unsafe_allow_html=True)
+    st.caption("This season, out of many filters, so the best ones can look better than they are. "
+               "A handful of games is not much to go on.")
+
+
+def edge_detail(df, modified, r):
+    """Inside one play's drop-down: the reason, the defensive rankings and the hit rates."""
+    stat = TABS[r.Stat]
+    opp = r.Game.split(" ", 1)[1]
+    position = df[df.player == r.Player].sort_values("date").position.iloc[-1]
+    mine = df[(df.player == r.Player) & (df.season == df.season.max()) & (df.minutes > 0)]
+    mine = mine.dropna(subset=[stat]).sort_values("date")
+    st.markdown(f"Projected **{r.Projected:g}** against a line of **{r.Line:g}** · {r.Team} {r.Game}, {r.Time}")
+    if r.Best:
+        st.markdown(f"Best price: **{r.Best}**")
+    status_warning(r.Player)
+    st.markdown(f"**What {opp} allow to {position}** (1 = toughest, 30 = softest)")
+    ranks = {name: toughness(modified, position, col).get(opp) for name, col in ALLOWED}
+    cells = "".join(
+        f'<div style="text-align:center;min-width:74px"><div style="font-size:0.75rem;color:#9aa0ad">{name}</div>'
+        f'<div style="margin-top:3px;padding:4px 0;border-radius:8px;font-weight:800;color:white;'
+        f'background:hsl({(rank - 1) / 29 * 120:.0f},55%,30%);'
+        f'{"outline:2px solid white" if name == r.Stat else ""}">{int(rank)}</div></div>'
+        for name, rank in ranks.items() if rank is not None and pd.notna(rank))
+    st.markdown(f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">{cells}</div>',
+                unsafe_allow_html=True)
+    st.write(r.Why + ".")
+    show_best_filters(df, modified, r, position, opp, mine)
+    # one set of games for each reason, so the hit rate shows whether the reason holds up
+    views = {"Last 5": mine.tail(5), "Last 10": mine.tail(10), "Last 20": mine.tail(20), "Season": mine}
+    allowed = toughness(modified, position, stat)
+    if opp in allowed:
+        views["Similar defenses"] = mine[mine.opponent.map(allowed).between(allowed[opp] - 5, allowed[opp] + 5)]
+    at_home = r.Game.startswith("v ")
+    views["Home" if at_home else "Away"] = mine[mine.home == int(at_home)]
+    out = [n for n, status, _ in listed(df, r.Team) if is_out(status) and n != r.Player]
+    key_out = [n for n in out if n in set(key_outs(df, r.Team, r.Player))]
+    if key_out:
+        there = df[df.player.isin(key_out) & (df.team == r.Team) & (df.minutes > 0)].game_id
+        views["Without " + ", ".join(n.split()[-1] for n in key_out)] = mine[~mine.game_id.isin(there)
+                                                                              & (mine.team == r.Team)]
+    views["Against " + opp] = df[(df.player == r.Player) & (df.opponent == opp) & (df.minutes > 0)
+                                 ].dropna(subset=[stat]).sort_values("date")
+    rows = []
+    for name, games in views.items():
+        if len(games):
+            hit = games[stat] > r.Line if r.Pick == "Over" else games[stat] < r.Line
+            rows.append((name, f"{int(hit.sum())} of {len(games)}", 100 * hit.mean(),
+                         round(float(games[stat].mean()), 1)))
+    st.dataframe(pd.DataFrame(rows, columns=["When", f"Games {r.Pick.lower()}", "Hit rate", "Average"]),
+                 hide_index=True, width="stretch",
+                 column_config={"Hit rate": st.column_config.ProgressColumn(format="%.0f%%", min_value=0,
+                                                                            max_value=100),
+                                "Average": st.column_config.NumberColumn(format="%.1f")})
+    key = f"{r.Player}_{r.Stat}"
+    if r.Stat == "Points" and "drive" in df and st.toggle("Show his play types against them", key=f"edge_types_{key}"):
+        play_type_panel(df, modified, r.Player, position, opp)
+    if st.button("Open his full graph", key=f"edge_open_{key}"):
+        open_graph(r.Player, stat, float(r.Line), r.ids, r.Why)
 
 
 def model_stamp():
@@ -3832,15 +4331,18 @@ def teams_page(df, modified):
     lines = {} if book.empty else {(r.Player, r.Stat): r for r in book.itertuples()}
     mine = [g for g in mine if g[0] in table.index]
     mine.sort(key=lambda g: -table.at[g[0], "minutes"])
-    grid = ['<table style="width:100%;border-collapse:separate;border-spacing:6px;border:none">',
-            '<tr><th style="text-align:left;border:none;padding:4px 10px">Player</th>']
-    grid += [f'<th style="text-align:center;border:none;padding:4px">{label}</th>' for label in stats]
+    grid = ['<table style="width:100%;border-collapse:separate;border-spacing:6px;border:none;table-layout:fixed">',
+            '<tr><th style="width:30%;text-align:left;border:none;padding:4px 10px">Player</th>'
+            '<th style="width:14%;text-align:center;border:none;padding:4px 0">Mins</th>']
+    grid += [f'<th style="width:{56 / len(stats)}%;text-align:center;border:none;padding:4px 0;font-size:.8rem">{label}</th>' for label in stats]
     grid.append("</tr>")
     for name, _, position, opp, *_ in mine:
         status = info[name]["Status"]
-        grid.append('<tr><td style="border:none;border-radius:10px;background:#1a1d27;padding:8px 12px">'
-                    f'<b>{html.escape(name)}</b><br><span style="font-size:0.75rem;color:#9aa0ad">'
-                    f'{table.at[name, "minutes"]:.0f} mins{" &middot; " + html.escape(status) if status else ""}</span></td>')
+        note = f'<br><span style="font-size:0.75rem;color:#9aa0ad">{html.escape(status)}</span>' if status else ""
+        grid.append('<tr><td style="border:none;border-radius:10px;background:#1c1d20;padding:8px 10px">'
+                    f'<b style="font-size:1.15rem">{html.escape(name)}</b>{note}</td>'
+                    '<td style="border:none;border-radius:10px;background:#1c1d20;text-align:center;padding:8px 2px">'
+                    f'<span style="font-size:1.35rem;font-weight:800">{table.at[name, "minutes"]:.0f}</span></td>')
         for label, col in stats.items():
             line = lines.get((name, label))
             value = line.Projected if line else (table.at[name, col]
@@ -4061,11 +4563,11 @@ path = zones_path()
 zones = load_zones(path, os.path.getmtime(path), stamp) if path else None
 apply_jump(data, stamp)
 # the three main pages, with the full team tables folded into a drop-down underneath
-page = st.sidebar.radio("Page", ["Today's picks", "Best edges", "Teams", "Play types", "Player splits"], key="page", index=4,
+page = st.sidebar.radio("Page", ["Today's picks", "Edges", "Teams", "Player splits"], key="page", index=3,
                         format_func=lambda x: {"Teams": "Player projections"}.get(x, x),
                         on_change=lambda: st.session_state.update(more_page=None))
 with st.sidebar.expander("More pages", expanded=st.session_state.get("more_page") is not None):
-    more = st.radio("More pages", ["Hit rates", "Projection", "All projections", "Defense rankings", "Shot zones", "More stats"], index=None, key="more_page",
+    more = st.radio("More pages", ["Play types", "Hit rates", "Projection", "All projections", "Defense rankings", "Shot zones", "More stats"], index=None, key="more_page",
                     label_visibility="collapsed", on_change=lambda: st.session_state.update(page=None))
 page = more or page or "Player splits"
 update_button()
@@ -4079,7 +4581,7 @@ elif page == "Shot zones":
         zones_page(zones, data)
 elif page == "Today's picks":
     picks_page(data, stamp)
-elif page == "Best edges":
+elif page == "Edges":
     edges_page(data, stamp)
 elif page == "Play types":
     play_types_page(data, stamp)
