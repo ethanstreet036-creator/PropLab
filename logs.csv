@@ -118,6 +118,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600438,AJ Dybantsa,Wizards,Trail Blazers,1,F,33.7,25.0,3.0,5.0,0.0,3.0,2.0,2.0,4.0,9.0,16.0,0.0
 2026-12-27,22600447,AJ Dybantsa,Wizards,Cavaliers,0,F,32.0,12.0,4.0,3.0,0.0,2.0,1.0,0.0,4.0,12.0,2.0,2.0
 2026-12-30,22600472,AJ Dybantsa,Wizards,Raptors,0,F,32.2,19.0,7.0,2.0,0.0,2.0,0.0,0.0,3.0,14.0,12.0,0.0
+2027-01-01,22600486,AJ Dybantsa,Wizards,Spurs,1,F,36.4,23.0,8.0,4.0,0.0,3.0,1.0,0.0,4.0,12.0,12.0,3.0
 2024-01-06,22300496,AJ Green,Bucks,Rockets,0,G,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-08,22300510,AJ Green,Bucks,Jazz,1,G,11.0,8.0,1.0,0.0,2.0,3.0,0.0,0.0,0.0,4.0,0.0,1.0
 2024-01-11,22300528,AJ Green,Bucks,Celtics,1,G,8.0,9.0,2.0,2.0,2.0,5.0,0.0,1.0,0.0,6.0,1.0,0.0
@@ -348,6 +349,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,AJ Green,Bucks,Magic,0,G,29.5,6.0,1.0,0.0,2.0,7.0,2.0,1.0,1.0,7.0,0.0,0.0
 2026-12-29,22600467,AJ Green,Bucks,Thunder,0,G,33.1,6.0,1.0,5.0,2.0,5.0,1.0,0.0,0.0,6.0,0.0,0.0
 2026-12-31,22600478,AJ Green,Bucks,Hawks,0,G,28.5,9.0,3.0,0.0,3.0,7.0,0.0,0.0,1.0,9.0,0.0,0.0
+2027-01-01,22600489,AJ Green,Bucks,76ers,1,G,35.8,12.0,2.0,4.0,3.0,11.0,1.0,0.0,1.0,12.0,1.0,0.0
 2024-01-05,22300480,AJ Griffin,Hawks,Pacers,0,F,7.0,3.0,0.0,0.0,1.0,3.0,0.0,0.0,2.0,3.0,0.0,0.0
 2024-01-12,22300533,AJ Griffin,Hawks,Pacers,1,F,3.0,2.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,2.0,0.0,0.0
 2024-01-13,22300543,AJ Griffin,Hawks,Wizards,1,F,4.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -631,6 +633,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Aaron Gordon,Clippers,76ers,1,F,30.1,13.0,7.0,7.0,1.0,7.0,0.0,0.0,3.0,15.0,4.0,2.0
 2026-12-29,22600464,Aaron Gordon,Clippers,Pacers,0,F,28.9,21.0,10.0,1.0,1.0,4.0,0.0,0.0,2.0,16.0,4.0,4.0
 2026-12-31,22600479,Aaron Gordon,Clippers,Cavaliers,0,F,21.0,7.0,6.0,2.0,1.0,3.0,0.0,0.0,0.0,7.0,2.0,1.0
+2027-01-01,22600488,Aaron Gordon,Clippers,Raptors,0,F,20.3,9.0,9.0,2.0,0.0,2.0,0.0,0.0,2.0,4.0,6.0,1.0
 2024-01-01,22300453,Aaron Holiday,Rockets,Pistons,1,G,10.0,0.0,3.0,4.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,1.0
 2024-01-03,22300469,Aaron Holiday,Rockets,Nets,1,G,14.0,3.0,1.0,3.0,1.0,3.0,0.0,0.0,1.0,5.0,0.0,0.0
 2024-01-05,22300485,Aaron Holiday,Rockets,Timberwolves,1,G,18.0,5.0,2.0,2.0,1.0,1.0,0.0,0.0,0.0,3.0,0.0,0.0
@@ -1012,7 +1015,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600440,Aaron Nesmith,Pacers,Jazz,0,G-F,33.6,18.0,1.0,3.0,4.0,5.0,0.0,0.0,3.0,6.0,7.0,0.0
 2026-12-29,22600464,Aaron Nesmith,Pacers,Clippers,1,G-F,34.7,14.0,5.0,5.0,2.0,5.0,3.0,0.0,0.0,15.0,0.0,0.0
 2026-12-31,22600480,Aaron Nesmith,Pacers,Magic,1,G-F,24.5,20.0,1.0,3.0,1.0,2.0,0.0,0.0,3.0,9.0,4.0,0.0
-2023-12-31,22300447,Aaron Wiggins,Thunder,Nets,1,G,10.0,0.0,5.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,1.0
 2024-01-02,22300462,Aaron Wiggins,Thunder,Celtics,1,G,12.0,4.0,1.0,1.0,0.0,1.0,1.0,0.0,0.0,3.0,2.0,0.0
 2024-01-03,22300467,Aaron Wiggins,Thunder,Hawks,0,G,21.0,13.0,3.0,2.0,1.0,1.0,1.0,1.0,0.0,7.0,0.0,1.0
 2024-01-05,22300481,Aaron Wiggins,Thunder,Nets,0,G,7.0,2.0,0.0,2.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
@@ -1632,6 +1634,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Adem Bona,76ers,Clippers,0,F,13.7,2.0,5.0,0.0,0.0,0.0,0.0,3.0,2.0,1.0,0.0,2.0
 2026-12-29,22600469,Adem Bona,76ers,Kings,0,F,18.3,5.0,13.0,0.0,0.0,0.0,1.0,2.0,0.0,4.0,2.0,2.0
 2026-12-30,22600474,Adem Bona,76ers,Suns,0,F,19.4,2.0,6.0,0.0,0.0,0.0,1.0,1.0,0.0,4.0,0.0,1.0
+2027-01-01,22600489,Adem Bona,76ers,Bucks,0,F,12.0,0.0,4.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2024-01-03,22300476,Admiral Schofield,Magic,Kings,0,F,5.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-05,22300488,Admiral Schofield,Magic,Nuggets,0,F,8.0,5.0,1.0,1.0,1.0,2.0,0.0,0.0,0.0,3.0,0.0,1.0
 2024-01-22,22300607,Admiral Schofield,Magic,Cavaliers,1,F,2.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
@@ -1833,7 +1836,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-13,22600350,Ajay Mitchell,Thunder,Raptors,1,G,34.8,14.0,5.0,3.0,1.0,2.0,2.0,1.0,1.0,14.0,4.0,2.0
 2026-12-16,22600378,Ajay Mitchell,Thunder,Kings,1,G,26.0,16.0,3.0,5.0,1.0,3.0,0.0,0.0,3.0,13.0,2.0,1.0
 2026-12-18,22600384,Ajay Mitchell,Thunder,Hornets,0,G,14.6,12.0,2.0,4.0,1.0,3.0,1.0,0.0,1.0,7.0,2.0,0.0
-2023-12-31,22300448,Al Horford,Celtics,Spurs,0,F-C,19.0,7.0,7.0,4.0,1.0,3.0,0.0,0.0,0.0,5.0,0.0,1.0
 2024-01-02,22300462,Al Horford,Celtics,Thunder,0,F-C,19.0,7.0,2.0,3.0,1.0,3.0,1.0,5.0,0.0,5.0,0.0,0.0
 2024-01-06,22300493,Al Horford,Celtics,Pacers,0,F-C,29.0,10.0,7.0,8.0,2.0,5.0,1.0,2.0,2.0,8.0,2.0,1.0
 2024-01-08,22300507,Al Horford,Celtics,Pacers,0,F-C,32.0,11.0,6.0,0.0,3.0,4.0,0.0,1.0,1.0,5.0,0.0,0.0
@@ -2414,7 +2416,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-16,22600378,Alex Karaban,Kings,Thunder,0,F,2.7,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
 2026-12-29,22600469,Alex Karaban,Kings,76ers,1,F,16.1,8.0,4.0,1.0,2.0,4.0,0.0,1.0,0.0,6.0,0.0,1.0
 2026-12-31,22600482,Alex Karaban,Kings,Nets,1,F,19.8,11.0,4.0,1.0,3.0,6.0,1.0,0.0,1.0,6.0,2.0,1.0
-2023-12-31,22300449,Alex Len,Kings,Grizzlies,0,C,12.0,0.0,9.0,1.0,0.0,0.0,0.0,1.0,2.0,1.0,0.0,4.0
 2024-01-02,22300464,Alex Len,Kings,Hornets,1,C,12.0,3.0,4.0,3.0,0.0,0.0,0.0,0.0,1.0,1.0,2.0,0.0
 2024-01-07,22300500,Alex Len,Kings,Pelicans,1,C,9.0,0.0,1.0,3.0,0.0,0.0,1.0,0.0,0.0,2.0,0.0,1.0
 2024-01-09,22300512,Alex Len,Kings,Pistons,0,C,10.0,6.0,3.0,0.0,0.0,0.0,0.0,1.0,1.0,3.0,1.0,1.0
@@ -2526,6 +2527,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Alex Morales,Magic,Bucks,1,G,4.7,3.0,1.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-29,22600463,Alex Morales,Magic,Hornets,0,G,3.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-31,22600480,Alex Morales,Magic,Pacers,0,G,6.1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2027-01-01,22600487,Alex Morales,Magic,Pistons,0,G,1.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-10-27,22400100,Alex Reese,Thunder,Hawks,1,F-C,1.5,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
 2025-03-04,22400887,Alex Reese,76ers,Timberwolves,0,F-C,4.1,3.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2025-03-06,22400900,Alex Reese,76ers,Celtics,0,F-C,9.4,3.0,3.0,1.0,0.0,2.0,0.0,2.0,0.0,4.0,1.0,3.0
@@ -2689,6 +2691,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600438,Alex Sarr,Wizards,Trail Blazers,1,C,31.6,24.0,10.0,0.0,4.0,7.0,4.0,4.0,1.0,18.0,3.0,3.0
 2026-12-27,22600447,Alex Sarr,Wizards,Cavaliers,0,C,31.4,6.0,4.0,1.0,2.0,7.0,0.0,3.0,0.0,10.0,0.0,0.0
 2026-12-30,22600472,Alex Sarr,Wizards,Raptors,0,C,32.1,24.0,4.0,1.0,2.0,3.0,0.0,2.0,1.0,13.0,2.0,0.0
+2027-01-01,22600486,Alex Sarr,Wizards,Spurs,1,C,25.7,2.0,4.0,1.0,0.0,1.0,2.0,1.0,2.0,4.0,0.0,2.0
 2025-12-07,22500358,Alijah Martin,Raptors,Celtics,1,G,4.2,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0
 2025-12-09,22501202,Alijah Martin,Raptors,Knicks,1,G,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-01-03,22500488,Alijah Martin,Raptors,Hawks,1,G,1.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -2742,6 +2745,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600442,Alijah Martin,Raptors,Magic,0,G,14.5,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-28,22600458,Alijah Martin,Raptors,Pelicans,1,G,16.8,6.0,2.0,1.0,2.0,6.0,2.0,0.0,0.0,8.0,0.0,0.0
 2026-12-30,22600472,Alijah Martin,Raptors,Wizards,1,G,9.6,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
+2027-01-01,22600488,Alijah Martin,Raptors,Clippers,1,G,19.6,9.0,3.0,3.0,2.0,2.0,0.0,1.0,0.0,3.0,1.0,1.0
 2026-10-23,22600097,Allen Graves,Raptors,Wizards,0,F,6.4,2.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0
 2026-10-25,22600115,Allen Graves,Raptors,Timberwolves,0,F,19.8,11.0,6.0,4.0,1.0,3.0,1.0,1.0,0.0,7.0,1.0,4.0
 2026-10-28,22600136,Allen Graves,Raptors,Magic,1,F,18.2,3.0,1.0,0.0,0.0,1.0,1.0,0.0,1.0,3.0,4.0,1.0
@@ -2774,6 +2778,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600442,Allen Graves,Raptors,Magic,0,F,28.9,9.0,7.0,0.0,1.0,4.0,2.0,0.0,2.0,10.0,0.0,5.0
 2026-12-28,22600458,Allen Graves,Raptors,Pelicans,1,F,18.1,2.0,5.0,0.0,0.0,3.0,2.0,1.0,0.0,4.0,0.0,2.0
 2026-12-30,22600472,Allen Graves,Raptors,Wizards,1,F,25.4,5.0,2.0,1.0,1.0,2.0,0.0,2.0,0.0,2.0,2.0,2.0
+2027-01-01,22600488,Allen Graves,Raptors,Clippers,1,F,30.8,8.0,14.0,4.0,1.0,9.0,1.0,0.0,0.0,15.0,1.0,4.0
 2024-02-13,22300773,Alondes Williams,Heat,Bucks,0,G,6.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0
 2024-02-26,22300831,Alondes Williams,Heat,Kings,0,G,3.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-03-26,22301044,Alondes Williams,Heat,Warriors,1,G,1.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0
@@ -3009,6 +3014,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600446,Alperen Sengun,Rockets,Thunder,1,C,39.8,36.0,18.0,4.0,1.0,5.0,2.0,2.0,5.0,27.0,10.0,8.0
 2026-12-29,22600470,Alperen Sengun,Rockets,Lakers,0,C,38.2,28.0,8.0,6.0,1.0,2.0,1.0,0.0,6.0,13.0,12.0,2.0
 2026-12-30,22600476,Alperen Sengun,Rockets,Warriors,0,C,33.9,17.0,10.0,9.0,0.0,2.0,0.0,0.0,4.0,20.0,2.0,3.0
+2027-01-01,22600490,Alperen Sengun,Rockets,Mavericks,1,C,34.1,21.0,7.0,3.0,0.0,1.0,0.0,1.0,4.0,18.0,4.0,3.0
 2026-10-22,22600007,Alpha Diallo,Nuggets,Thunder,0,G,22.2,4.0,2.0,3.0,0.0,2.0,1.0,0.0,2.0,4.0,0.0,1.0
 2026-11-02,22600169,Alpha Diallo,Nuggets,Trail Blazers,1,G,5.6,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-11-04,22600182,Alpha Diallo,Nuggets,Raptors,1,G,3.8,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0
@@ -3298,6 +3304,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600446,Amen Thompson,Rockets,Thunder,1,G-F,31.7,11.0,10.0,2.0,0.0,1.0,1.0,0.0,0.0,6.0,6.0,2.0
 2026-12-29,22600470,Amen Thompson,Rockets,Lakers,0,G-F,36.7,15.0,8.0,8.0,0.0,1.0,1.0,0.0,1.0,13.0,2.0,1.0
 2026-12-30,22600476,Amen Thompson,Rockets,Warriors,0,G-F,37.6,15.0,7.0,5.0,0.0,2.0,1.0,0.0,0.0,9.0,8.0,3.0
+2027-01-01,22600490,Amen Thompson,Rockets,Mavericks,1,G-F,39.2,16.0,8.0,7.0,0.0,1.0,1.0,1.0,3.0,10.0,1.0,2.0
 2024-01-01,22300458,Amir Coffey,Clippers,Heat,1,G-F,18.0,5.0,1.0,2.0,1.0,2.0,0.0,0.0,0.0,3.0,0.0,1.0
 2024-01-03,22300473,Amir Coffey,Clippers,Suns,0,G-F,13.0,3.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0
 2024-01-05,22300486,Amir Coffey,Clippers,Pelicans,0,G-F,20.0,4.0,3.0,0.0,0.0,2.0,1.0,0.0,2.0,4.0,0.0,1.0
@@ -4465,7 +4472,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Anfernee Simons,76ers,Clippers,0,G,19.9,17.0,4.0,1.0,5.0,11.0,0.0,0.0,1.0,13.0,0.0,0.0
 2026-12-29,22600469,Anfernee Simons,76ers,Kings,0,G,26.4,5.0,2.0,3.0,1.0,6.0,1.0,1.0,0.0,8.0,2.0,1.0
 2026-12-30,22600474,Anfernee Simons,76ers,Suns,0,G,23.6,15.0,3.0,0.0,3.0,6.0,1.0,0.0,1.0,11.0,0.0,0.0
-2023-12-31,22300450,Anthony Black,Magic,Suns,0,G,21.0,2.0,2.0,0.0,0.0,1.0,0.0,0.0,2.0,3.0,0.0,0.0
+2027-01-01,22600489,Anfernee Simons,76ers,Bucks,0,G,23.2,0.0,0.0,2.0,0.0,2.0,1.0,0.0,0.0,2.0,0.0,0.0
 2024-01-02,22300463,Anthony Black,Magic,Warriors,0,G,13.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,2.0,0.0,0.0
 2024-01-03,22300476,Anthony Black,Magic,Kings,0,G,24.0,9.0,2.0,4.0,1.0,1.0,0.0,0.0,1.0,7.0,0.0,1.0
 2024-01-05,22300488,Anthony Black,Magic,Nuggets,0,G,4.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -4691,7 +4698,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Anthony Black,Magic,Bucks,1,G,35.9,20.0,7.0,5.0,1.0,6.0,1.0,2.0,4.0,11.0,9.0,1.0
 2026-12-29,22600463,Anthony Black,Magic,Hornets,0,G,30.2,5.0,5.0,6.0,0.0,2.0,0.0,0.0,3.0,7.0,4.0,0.0
 2026-12-31,22600480,Anthony Black,Magic,Pacers,0,G,26.0,17.0,7.0,1.0,2.0,4.0,3.0,0.0,0.0,12.0,4.0,2.0
-2023-12-31,22300446,Anthony Davis,Lakers,Pelicans,0,F-C,35.0,20.0,10.0,3.0,0.0,2.0,0.0,5.0,3.0,15.0,8.0,2.0
+2027-01-01,22600487,Anthony Black,Magic,Pistons,0,G,33.6,6.0,6.0,4.0,1.0,5.0,0.0,0.0,0.0,9.0,1.0,1.0
 2024-01-03,22300475,Anthony Davis,Lakers,Heat,1,F-C,42.0,29.0,17.0,6.0,0.0,1.0,3.0,5.0,5.0,17.0,10.0,3.0
 2024-01-05,22300491,Anthony Davis,Lakers,Grizzlies,1,F-C,40.0,31.0,6.0,4.0,0.0,3.0,0.0,2.0,4.0,22.0,7.0,3.0
 2024-01-07,22300505,Anthony Davis,Lakers,Clippers,1,F-C,39.0,22.0,10.0,1.0,0.0,1.0,3.0,1.0,3.0,15.0,4.0,1.0
@@ -5669,7 +5676,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600443,Ausar Thompson,Pistons,Bulls,0,G-F,24.1,12.0,3.0,5.0,0.0,1.0,2.0,1.0,0.0,10.0,2.0,1.0
 2026-12-27,22600452,Ausar Thompson,Pistons,Trail Blazers,1,G-F,36.5,10.0,15.0,9.0,0.0,0.0,1.0,2.0,3.0,13.0,6.0,8.0
 2026-12-30,22600471,Ausar Thompson,Pistons,Pelicans,1,G-F,23.4,10.0,6.0,5.0,0.0,0.0,1.0,3.0,2.0,7.0,2.0,1.0
-2023-12-31,22300446,Austin Reaves,Lakers,Pelicans,0,G,36.0,20.0,2.0,9.0,1.0,5.0,1.0,1.0,0.0,12.0,6.0,1.0
+2027-01-01,22600487,Ausar Thompson,Pistons,Magic,1,G-F,31.3,14.0,10.0,6.0,0.0,0.0,1.0,1.0,1.0,8.0,4.0,5.0
 2024-01-03,22300475,Austin Reaves,Lakers,Heat,1,G,36.0,24.0,5.0,8.0,2.0,6.0,0.0,0.0,3.0,12.0,9.0,0.0
 2024-01-05,22300491,Austin Reaves,Lakers,Grizzlies,1,G,40.0,19.0,7.0,12.0,0.0,3.0,2.0,0.0,1.0,14.0,4.0,0.0
 2024-01-07,22300505,Austin Reaves,Lakers,Clippers,1,G,32.0,8.0,0.0,2.0,0.0,3.0,0.0,0.0,2.0,5.0,5.0,0.0
@@ -6517,6 +6524,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600011,Baylor Scheierman,Celtics,Heat,1,G,15.8,13.0,4.0,1.0,3.0,5.0,0.0,0.0,0.0,8.0,2.0,0.0
 2026-12-28,22600459,Baylor Scheierman,Celtics,Cavaliers,1,G,16.0,7.0,4.0,4.0,1.0,4.0,1.0,0.0,0.0,7.0,0.0,3.0
 2026-12-30,22600473,Baylor Scheierman,Celtics,Bulls,0,G,26.5,5.0,8.0,0.0,1.0,3.0,0.0,0.0,0.0,5.0,0.0,4.0
+2027-01-01,22600491,Baylor Scheierman,Celtics,Jazz,0,G,30.6,4.0,5.0,3.0,0.0,2.0,0.0,0.0,2.0,4.0,2.0,2.0
 2025-10-22,22500080,Ben Saraf,Nets,Hornets,0,G,20.0,8.0,7.0,4.0,0.0,3.0,0.0,0.0,0.0,7.0,6.0,1.0
 2025-10-24,22500091,Ben Saraf,Nets,Cavaliers,1,G,18.3,2.0,0.0,1.0,0.0,0.0,0.0,0.0,3.0,2.0,0.0,0.0
 2025-10-26,22500105,Ben Saraf,Nets,Spurs,0,G,14.4,0.0,1.0,5.0,0.0,2.0,1.0,0.0,0.0,4.0,0.0,0.0
@@ -7079,7 +7087,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-07,22501153,Bez Mbeng,Jazz,Pelicans,0,G,48.0,26.0,3.0,3.0,1.0,4.0,5.0,0.0,2.0,18.0,2.0,1.0
 2026-04-10,22501181,Bez Mbeng,Jazz,Grizzlies,1,G,38.1,27.0,11.0,11.0,1.0,3.0,3.0,0.0,1.0,19.0,3.0,4.0
 2026-04-12,22501198,Bez Mbeng,Jazz,Lakers,0,G,48.0,14.0,4.0,9.0,1.0,4.0,5.0,0.0,4.0,10.0,5.0,0.0
-2023-12-31,22300445,Bilal Coulibaly,Wizards,Hawks,1,G,17.0,2.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,3.0,2.0,1.0
 2024-01-03,22300465,Bilal Coulibaly,Wizards,Cavaliers,0,G,32.0,5.0,5.0,1.0,1.0,4.0,3.0,2.0,2.0,12.0,2.0,1.0
 2024-01-05,22300482,Bilal Coulibaly,Wizards,Cavaliers,0,G,36.0,15.0,7.0,1.0,2.0,4.0,1.0,3.0,1.0,13.0,3.0,2.0
 2024-01-06,22300494,Bilal Coulibaly,Wizards,Knicks,1,G,27.0,4.0,3.0,3.0,0.0,2.0,0.0,0.0,3.0,5.0,0.0,2.0
@@ -7260,7 +7267,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600438,Bilal Coulibaly,Wizards,Trail Blazers,1,G,18.8,0.0,1.0,4.0,0.0,3.0,1.0,1.0,2.0,5.0,0.0,0.0
 2026-12-27,22600447,Bilal Coulibaly,Wizards,Cavaliers,0,G,19.9,2.0,1.0,2.0,0.0,2.0,2.0,0.0,0.0,3.0,0.0,0.0
 2026-12-30,22600472,Bilal Coulibaly,Wizards,Raptors,0,G,29.9,9.0,2.0,1.0,1.0,3.0,0.0,1.0,0.0,6.0,1.0,1.0
-2023-12-31,22300449,Bismack Biyombo,Grizzlies,Kings,1,C,21.0,0.0,6.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+2027-01-01,22600486,Bilal Coulibaly,Wizards,Spurs,1,G,28.8,16.0,5.0,3.0,2.0,9.0,2.0,2.0,1.0,15.0,2.0,1.0
 2024-01-02,22300460,Bismack Biyombo,Grizzlies,Spurs,1,C,27.0,4.0,8.0,1.0,0.0,0.0,1.0,3.0,2.0,4.0,0.0,2.0
 2024-01-05,22300491,Bismack Biyombo,Grizzlies,Lakers,0,C,31.0,6.0,10.0,1.0,0.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0
 2024-01-07,22300503,Bismack Biyombo,Grizzlies,Suns,0,C,25.0,1.0,6.0,2.0,0.0,0.0,0.0,3.0,2.0,2.0,2.0,1.0
@@ -7351,7 +7358,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-07,22501153,Blake Hinson,Jazz,Pelicans,0,F,11.2,10.0,1.0,3.0,2.0,5.0,1.0,0.0,1.0,7.0,2.0,0.0
 2026-04-10,22501181,Blake Hinson,Jazz,Grizzlies,1,F,34.6,30.0,2.0,2.0,4.0,9.0,2.0,0.0,2.0,19.0,2.0,0.0
 2026-04-12,22501198,Blake Hinson,Jazz,Lakers,0,F,25.4,10.0,6.0,2.0,2.0,8.0,1.0,0.0,0.0,12.0,0.0,3.0
-2023-12-31,22300448,Blake Wesley,Spurs,Celtics,1,G,16.0,1.0,2.0,6.0,0.0,2.0,0.0,0.0,1.0,3.0,2.0,1.0
 2024-01-02,22300460,Blake Wesley,Spurs,Grizzlies,0,G,21.0,10.0,1.0,1.0,0.0,2.0,2.0,0.0,1.0,8.0,2.0,0.0
 2024-01-04,22300477,Blake Wesley,Spurs,Bucks,1,G,14.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-07,22300497,Blake Wesley,Spurs,Cavaliers,0,G,11.0,3.0,2.0,0.0,0.0,1.0,0.0,0.0,2.0,2.0,2.0,0.0
@@ -7745,7 +7751,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-03-05,22500904,Bobi Klintman,Pistons,Spurs,0,F,0.4,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-03-08,22500923,Bobi Klintman,Pistons,Heat,0,F,4.3,3.0,0.0,2.0,1.0,1.0,0.0,0.0,1.0,2.0,0.0,0.0
 2026-03-26,22501064,Bobi Klintman,Pistons,Pelicans,1,F,2.3,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
-2023-12-31,22300445,Bogdan Bogdanovic,Hawks,Wizards,0,G,27.0,12.0,1.0,1.0,1.0,8.0,0.0,0.0,0.0,19.0,1.0,0.0
 2024-01-03,22300467,Bogdan Bogdanovic,Hawks,Thunder,1,G,27.0,23.0,1.0,4.0,5.0,11.0,1.0,0.0,0.0,16.0,4.0,0.0
 2024-01-05,22300480,Bogdan Bogdanovic,Hawks,Pacers,0,G,23.0,16.0,4.0,3.0,1.0,9.0,2.0,0.0,3.0,14.0,10.0,0.0
 2024-01-07,22300499,Bogdan Bogdanovic,Hawks,Magic,0,G,26.0,18.0,3.0,1.0,4.0,9.0,4.0,0.0,0.0,17.0,0.0,1.0
@@ -7908,6 +7913,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600430,Bogdan Bogdanovic,Rockets,76ers,0,G,12.8,3.0,3.0,3.0,1.0,1.0,1.0,0.0,0.0,2.0,0.0,2.0
 2026-12-27,22600446,Bogdan Bogdanovic,Rockets,Thunder,1,G,5.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-30,22600476,Bogdan Bogdanovic,Rockets,Warriors,0,G,20.6,11.0,2.0,2.0,1.0,6.0,1.0,0.0,0.0,11.0,5.0,0.0
+2027-01-01,22600490,Bogdan Bogdanovic,Rockets,Mavericks,1,G,11.1,5.0,1.0,1.0,1.0,2.0,1.0,0.0,0.0,3.0,1.0,0.0
 2026-10-28,22600138,Bogoljub Markovic,Bucks,Rockets,1,F,5.3,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
 2026-11-10,22600211,Bogoljub Markovic,Bucks,Knicks,0,F,3.8,0.0,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-11-11,22600222,Bogoljub Markovic,Bucks,Lakers,1,F,4.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -8213,7 +8219,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-17,22600381,Braden Smith,Pacers,Trail Blazers,1,G,6.2,0.0,1.0,1.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0
 2026-12-27,22600454,Braden Smith,Pacers,Nuggets,0,G,21.1,4.0,2.0,3.0,0.0,0.0,1.0,0.0,2.0,2.0,3.0,0.0
 2026-12-31,22600480,Braden Smith,Pacers,Magic,1,G,6.4,0.0,0.0,4.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0
-2023-12-31,22300450,Bradley Beal,Suns,Magic,1,G,34.0,25.0,1.0,2.0,1.0,2.0,1.0,1.0,1.0,13.0,4.0,0.0
 2024-01-01,22300456,Bradley Beal,Suns,Trail Blazers,1,G,34.0,21.0,4.0,1.0,1.0,3.0,1.0,1.0,4.0,16.0,4.0,0.0
 2024-01-03,22300473,Bradley Beal,Suns,Clippers,1,G,40.0,21.0,5.0,4.0,0.0,6.0,1.0,1.0,3.0,20.0,7.0,2.0
 2024-01-05,22300489,Bradley Beal,Suns,Heat,1,G,36.0,25.0,8.0,9.0,2.0,6.0,0.0,0.0,2.0,18.0,1.0,1.0
@@ -8802,7 +8807,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-03-19,22401008,Brandon Clarke,Grizzlies,Trail Blazers,0,F,5.3,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2025-12-17,22500368,Brandon Clarke,Grizzlies,Timberwolves,0,F,16.3,6.0,3.0,1.0,0.0,0.0,1.0,0.0,0.0,7.0,4.0,3.0
 2025-12-20,22500391,Brandon Clarke,Grizzlies,Wizards,1,F,3.5,2.0,3.0,0.0,0.0,0.0,1.0,0.0,0.0,2.0,0.0,1.0
-2023-12-31,22300446,Brandon Ingram,Pelicans,Lakers,1,F,37.0,26.0,5.0,8.0,4.0,7.0,3.0,2.0,3.0,18.0,5.0,1.0
 2024-01-02,22300461,Brandon Ingram,Pelicans,Nets,1,F,24.0,12.0,5.0,5.0,2.0,2.0,0.0,1.0,1.0,9.0,0.0,1.0
 2024-01-03,22300471,Brandon Ingram,Pelicans,Timberwolves,0,F,32.0,19.0,4.0,7.0,1.0,3.0,2.0,0.0,3.0,11.0,5.0,0.0
 2024-01-05,22300486,Brandon Ingram,Pelicans,Clippers,1,F,30.0,12.0,1.0,4.0,0.0,1.0,0.0,0.0,2.0,9.0,7.0,0.0
@@ -8959,6 +8963,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600445,Brandon Ingram,Clippers,Grizzlies,1,F,28.7,19.0,1.0,0.0,2.0,3.0,0.0,0.0,3.0,12.0,8.0,1.0
 2026-12-29,22600464,Brandon Ingram,Clippers,Pacers,0,F,34.6,18.0,4.0,6.0,0.0,4.0,0.0,1.0,0.0,19.0,4.0,1.0
 2026-12-31,22600479,Brandon Ingram,Clippers,Cavaliers,0,F,24.4,10.0,5.0,2.0,0.0,4.0,0.0,0.0,3.0,12.0,3.0,3.0
+2027-01-01,22600488,Brandon Ingram,Clippers,Raptors,0,F,21.3,8.0,2.0,0.0,0.0,1.0,1.0,0.0,3.0,8.0,1.0,0.0
 2024-01-01,22300455,Brandon Miller,Hornets,Nuggets,0,F,31.0,15.0,5.0,1.0,3.0,9.0,0.0,0.0,2.0,17.0,2.0,0.0
 2024-01-05,22300484,Brandon Miller,Hornets,Bulls,0,F,22.0,9.0,3.0,1.0,1.0,7.0,1.0,0.0,0.0,13.0,2.0,0.0
 2024-01-08,22300506,Brandon Miller,Hornets,Bulls,1,F,30.0,4.0,6.0,4.0,0.0,7.0,1.0,0.0,3.0,11.0,0.0,0.0
@@ -9325,6 +9330,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Brayden Burries,Bucks,Magic,0,G,24.3,16.0,2.0,1.0,2.0,2.0,1.0,0.0,2.0,9.0,5.0,2.0
 2026-12-29,22600467,Brayden Burries,Bucks,Thunder,0,G,37.4,24.0,5.0,4.0,3.0,7.0,3.0,1.0,2.0,14.0,8.0,0.0
 2026-12-31,22600478,Brayden Burries,Bucks,Hawks,0,G,37.4,26.0,3.0,5.0,4.0,7.0,0.0,0.0,1.0,17.0,4.0,1.0
+2027-01-01,22600489,Brayden Burries,Bucks,76ers,1,G,36.2,8.0,9.0,2.0,0.0,5.0,2.0,0.0,1.0,10.0,7.0,3.0
 2024-01-10,22300524,Brice Sensabaugh,Jazz,Nuggets,1,F,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-12,22300540,Brice Sensabaugh,Jazz,Raptors,1,F,3.0,5.0,0.0,2.0,1.0,2.0,0.0,0.0,0.0,4.0,0.0,0.0
 2024-02-12,22300769,Brice Sensabaugh,Jazz,Warriors,1,F,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0
@@ -9535,6 +9541,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600440,Brice Sensabaugh,Jazz,Pacers,1,F,21.4,7.0,1.0,3.0,1.0,1.0,1.0,0.0,1.0,4.0,0.0,0.0
 2026-12-27,22600451,Brice Sensabaugh,Jazz,Kings,0,F,9.7,0.0,2.0,0.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
 2026-12-30,22600475,Brice Sensabaugh,Jazz,Knicks,1,F,22.2,14.0,4.0,1.0,3.0,11.0,0.0,0.0,1.0,14.0,3.0,0.0
+2027-01-01,22600491,Brice Sensabaugh,Jazz,Celtics,1,F,27.3,9.0,6.0,3.0,1.0,4.0,1.0,0.0,1.0,9.0,0.0,1.0
 2024-10-22,22400062,Bronny James,Lakers,Timberwolves,1,G,2.4,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,1.0
 2024-10-30,22400118,Bronny James,Lakers,Cavaliers,0,G,5.2,2.0,0.0,2.0,0.0,1.0,1.0,0.0,0.0,2.0,0.0,0.0
 2024-11-01,22400137,Bronny James,Lakers,Raptors,0,G,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -9872,6 +9879,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Brook Lopez,Clippers,76ers,1,C,34.8,21.0,9.0,2.0,6.0,10.0,1.0,1.0,2.0,11.0,4.0,2.0
 2026-12-29,22600464,Brook Lopez,Clippers,Pacers,0,C,23.2,3.0,7.0,2.0,0.0,3.0,1.0,2.0,3.0,5.0,1.0,0.0
 2026-12-31,22600479,Brook Lopez,Clippers,Cavaliers,0,C,18.3,9.0,4.0,0.0,0.0,3.0,1.0,2.0,2.0,7.0,1.0,1.0
+2027-01-01,22600488,Brook Lopez,Clippers,Raptors,0,C,19.8,0.0,1.0,5.0,0.0,3.0,0.0,0.0,2.0,3.0,0.0,0.0
 2025-10-21,22500001,Brooks Barnhizer,Thunder,Rockets,1,G,2.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2025-10-23,22500005,Brooks Barnhizer,Thunder,Pacers,0,G,14.2,2.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,1.0
 2025-10-25,22500101,Brooks Barnhizer,Thunder,Hawks,0,G,10.5,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -10116,7 +10124,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-10,22601226,Bruce Thornton,Rockets,Clippers,0,G,0.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-16,22600379,Bruce Thornton,Rockets,Bucks,1,G,8.7,10.0,0.0,0.0,1.0,2.0,0.0,1.0,1.0,4.0,4.0,0.0
 2026-12-23,22600430,Bruce Thornton,Rockets,76ers,0,G,4.8,3.0,1.0,0.0,1.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
-2023-12-31,22300445,Bruno Fernando,Hawks,Wizards,0,F-C,14.0,0.0,3.0,2.0,0.0,0.0,1.0,0.0,1.0,2.0,0.0,0.0
 2024-01-05,22300480,Bruno Fernando,Hawks,Pacers,0,F-C,7.0,6.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,2.0,2.0,0.0
 2024-01-10,22300521,Bruno Fernando,Hawks,76ers,1,F-C,17.0,8.0,5.0,0.0,0.0,0.0,1.0,3.0,1.0,4.0,9.0,2.0
 2024-01-12,22300533,Bruno Fernando,Hawks,Pacers,1,F-C,3.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -10488,6 +10495,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600438,Bub Carrington,Wizards,Trail Blazers,1,G,23.3,9.0,2.0,5.0,3.0,7.0,1.0,0.0,0.0,8.0,0.0,0.0
 2026-12-27,22600447,Bub Carrington,Wizards,Cavaliers,0,G,25.6,14.0,4.0,2.0,4.0,5.0,1.0,0.0,2.0,6.0,3.0,1.0
 2026-12-30,22600472,Bub Carrington,Wizards,Raptors,0,G,24.2,4.0,1.0,3.0,0.0,0.0,2.0,1.0,3.0,1.0,2.0,0.0
+2027-01-01,22600486,Bub Carrington,Wizards,Spurs,1,G,23.2,8.0,3.0,2.0,2.0,5.0,0.0,0.0,0.0,7.0,0.0,1.0
 2024-03-20,22300997,Buddy Boeheim,Pistons,Pacers,1,F,3.0,6.0,1.0,0.0,1.0,2.0,0.0,0.0,0.0,3.0,3.0,1.0
 2024-03-22,22301011,Buddy Boeheim,Pistons,Celtics,1,F,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-03-24,22301027,Buddy Boeheim,Pistons,Pelicans,1,F,22.0,13.0,3.0,3.0,3.0,7.0,0.0,0.0,0.0,8.0,2.0,0.0
@@ -10742,7 +10750,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-03-30,22501093,CJ Huntley,Suns,Grizzlies,0,F,2.2,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-04-10,22501185,CJ Huntley,Suns,Lakers,0,F,4.1,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0
 2026-04-12,22501196,CJ Huntley,Suns,Thunder,0,F,29.2,10.0,4.0,1.0,0.0,2.0,1.0,0.0,0.0,8.0,0.0,1.0
-2023-12-31,22300446,CJ McCollum,Pelicans,Lakers,1,G,35.0,22.0,5.0,9.0,6.0,11.0,1.0,1.0,1.0,19.0,0.0,0.0
 2024-01-02,22300461,CJ McCollum,Pelicans,Nets,1,G,24.0,16.0,6.0,5.0,4.0,8.0,0.0,0.0,2.0,11.0,0.0,2.0
 2024-01-03,22300471,CJ McCollum,Pelicans,Timberwolves,0,G,29.0,24.0,3.0,5.0,4.0,6.0,0.0,1.0,2.0,16.0,4.0,0.0
 2024-01-05,22300486,CJ McCollum,Pelicans,Clippers,1,G,31.0,12.0,6.0,3.0,4.0,9.0,1.0,0.0,1.0,13.0,0.0,1.0
@@ -11147,7 +11154,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-11-17,22600255,Cade Cunningham,Pistons,Spurs,0,G,37.5,27.0,5.0,6.0,1.0,4.0,0.0,1.0,2.0,25.0,3.0,1.0
 2026-11-20,22600046,Cade Cunningham,Pistons,Raptors,1,G,35.7,23.0,5.0,9.0,2.0,7.0,1.0,0.0,3.0,22.0,4.0,1.0
 2026-11-22,22600280,Cade Cunningham,Pistons,Hawks,0,G,33.2,5.0,4.0,15.0,1.0,3.0,1.0,1.0,6.0,9.0,0.0,0.0
-2023-12-31,22300450,Caleb Houstan,Magic,Suns,0,G,7.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-02,22300463,Caleb Houstan,Magic,Warriors,0,G,8.0,6.0,1.0,0.0,2.0,3.0,0.0,0.0,0.0,3.0,0.0,0.0
 2024-01-03,22300476,Caleb Houstan,Magic,Kings,0,G,30.0,15.0,2.0,1.0,4.0,6.0,4.0,0.0,1.0,6.0,3.0,0.0
 2024-01-05,22300488,Caleb Houstan,Magic,Nuggets,0,G,24.0,8.0,0.0,1.0,2.0,5.0,0.0,0.0,0.0,6.0,2.0,0.0
@@ -11600,6 +11606,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600445,Cam Christie,Clippers,Grizzlies,1,G,9.1,2.0,1.0,1.0,0.0,2.0,1.0,0.0,0.0,4.0,0.0,1.0
 2026-12-27,22600456,Cam Christie,Clippers,76ers,1,G,29.8,7.0,2.0,3.0,1.0,4.0,0.0,1.0,1.0,8.0,0.0,1.0
 2026-12-31,22600479,Cam Christie,Clippers,Cavaliers,0,G,10.1,3.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0,2.0,2.0,0.0
+2027-01-01,22600488,Cam Christie,Clippers,Raptors,0,G,14.7,3.0,1.0,2.0,0.0,2.0,0.0,0.0,1.0,5.0,1.0,0.0
 2024-01-03,22300475,Cam Reddish,Lakers,Heat,1,G-F,18.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,4.0,1.0,0.0,0.0
 2024-01-05,22300491,Cam Reddish,Lakers,Grizzlies,1,G-F,32.0,8.0,2.0,0.0,2.0,3.0,1.0,0.0,0.0,8.0,0.0,1.0
 2024-01-07,22300505,Cam Reddish,Lakers,Clippers,1,G-F,20.0,7.0,4.0,1.0,2.0,3.0,2.0,0.0,5.0,6.0,2.0,1.0
@@ -11786,7 +11793,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600445,Cam Spencer,Grizzlies,Clippers,0,G,31.0,20.0,4.0,11.0,3.0,7.0,3.0,0.0,0.0,14.0,3.0,2.0
 2026-12-27,22600457,Cam Spencer,Grizzlies,Lakers,0,G,34.6,15.0,3.0,4.0,1.0,5.0,0.0,0.0,3.0,12.0,2.0,1.0
 2026-12-29,22600466,Cam Spencer,Grizzlies,Spurs,1,G,34.3,12.0,5.0,8.0,1.0,4.0,1.0,0.0,1.0,10.0,6.0,2.0
-2023-12-31,22300447,Cam Thomas,Nets,Thunder,0,G,26.0,20.0,1.0,1.0,3.0,8.0,1.0,0.0,1.0,18.0,7.0,1.0
 2024-01-02,22300461,Cam Thomas,Nets,Pelicans,0,G,20.0,0.0,2.0,0.0,0.0,4.0,1.0,0.0,1.0,11.0,0.0,1.0
 2024-01-03,22300469,Cam Thomas,Nets,Rockets,0,G,17.0,4.0,0.0,5.0,0.0,2.0,1.0,0.0,1.0,7.0,4.0,0.0
 2024-01-05,22300481,Cam Thomas,Nets,Thunder,1,G,24.0,19.0,2.0,0.0,3.0,5.0,1.0,0.0,1.0,14.0,5.0,0.0
@@ -11909,6 +11915,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600440,Cam Thomas,Jazz,Pacers,1,G,24.0,18.0,2.0,5.0,2.0,5.0,0.0,0.0,1.0,14.0,4.0,1.0
 2026-12-27,22600451,Cam Thomas,Jazz,Kings,0,G,24.0,18.0,2.0,4.0,0.0,5.0,0.0,0.0,3.0,14.0,6.0,0.0
 2026-12-30,22600475,Cam Thomas,Jazz,Knicks,1,G,11.7,5.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,5.0,2.0,0.0
+2027-01-01,22600491,Cam Thomas,Jazz,Celtics,1,G,22.9,17.0,5.0,3.0,1.0,3.0,1.0,1.0,1.0,13.0,2.0,1.0
 2024-01-01,22300453,Cam Whitmore,Rockets,Pistons,1,F,7.0,9.0,4.0,0.0,1.0,1.0,0.0,0.0,0.0,5.0,0.0,1.0
 2024-01-03,22300469,Cam Whitmore,Rockets,Nets,1,F,16.0,11.0,2.0,1.0,3.0,5.0,2.0,0.0,1.0,7.0,0.0,0.0
 2024-01-05,22300485,Cam Whitmore,Rockets,Timberwolves,1,F,14.0,11.0,2.0,0.0,1.0,4.0,2.0,0.0,4.0,10.0,2.0,0.0
@@ -12061,7 +12068,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-19,22600399,Cameron Carr,Lakers,Nuggets,0,G,7.8,3.0,2.0,0.0,1.0,4.0,0.0,0.0,1.0,4.0,0.0,0.0
 2026-12-23,22600435,Cameron Carr,Lakers,Nuggets,1,G,12.0,11.0,2.0,1.0,3.0,8.0,0.0,0.0,0.0,11.0,0.0,0.0
 2026-12-25,22600012,Cameron Carr,Lakers,76ers,1,G,4.5,2.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,3.0,2.0,1.0
-2023-12-31,22300447,Cameron Johnson,Nets,Thunder,0,F,33.0,13.0,6.0,0.0,2.0,6.0,1.0,0.0,1.0,11.0,2.0,1.0
 2024-01-02,22300461,Cameron Johnson,Nets,Pelicans,0,F,26.0,17.0,4.0,2.0,5.0,9.0,1.0,0.0,1.0,12.0,0.0,0.0
 2024-01-03,22300469,Cameron Johnson,Nets,Rockets,0,F,32.0,15.0,6.0,5.0,3.0,6.0,0.0,1.0,0.0,13.0,2.0,0.0
 2024-01-05,22300481,Cameron Johnson,Nets,Thunder,1,F,32.0,9.0,3.0,2.0,3.0,10.0,1.0,0.0,0.0,15.0,0.0,1.0
@@ -12606,6 +12612,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-12,22600341,Caris LeVert,Bucks,Grizzlies,0,G,4.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0
 2026-12-14,22600360,Caris LeVert,Bucks,Mavericks,0,G,24.7,3.0,3.0,2.0,1.0,3.0,1.0,0.0,0.0,4.0,0.0,0.0
 2026-12-16,22600379,Caris LeVert,Bucks,Rockets,0,G,21.2,5.0,3.0,1.0,0.0,2.0,2.0,1.0,1.0,5.0,6.0,2.0
+2027-01-01,22600489,Caris LeVert,Bucks,76ers,1,G,6.7,0.0,2.0,1.0,0.0,1.0,0.0,0.0,1.0,4.0,0.0,1.0
 2026-10-31,22600150,Carson Cooper,Grizzlies,Kings,1,F,3.2,1.0,2.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,2.0,0.0
 2026-11-17,22600256,Carson Cooper,Lakers,Hornets,1,F,18.0,3.0,4.0,2.0,0.0,0.0,0.0,0.0,0.0,1.0,6.0,2.0
 2026-11-18,22600268,Carson Cooper,Lakers,Jazz,1,F,1.8,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -12741,7 +12748,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600453,Carter Bryant,Spurs,Hawks,1,F,24.8,21.0,2.0,2.0,4.0,8.0,1.0,0.0,1.0,12.0,2.0,0.0
 2026-12-29,22600466,Carter Bryant,Spurs,Grizzlies,0,F,20.7,18.0,3.0,1.0,3.0,6.0,1.0,0.0,1.0,10.0,3.0,2.0
 2026-12-31,22600477,Carter Bryant,Spurs,Hornets,0,F,26.6,0.0,5.0,1.0,0.0,2.0,2.0,0.0,0.0,2.0,0.0,1.0
-2023-12-31,22300447,Cason Wallace,Thunder,Nets,1,G,22.0,10.0,3.0,1.0,2.0,4.0,0.0,1.0,0.0,7.0,2.0,1.0
+2027-01-01,22600486,Carter Bryant,Spurs,Wizards,0,F,23.1,10.0,5.0,4.0,1.0,2.0,1.0,1.0,1.0,5.0,1.0,0.0
 2024-01-02,22300462,Cason Wallace,Thunder,Celtics,1,G,17.0,5.0,1.0,3.0,1.0,2.0,1.0,0.0,0.0,3.0,0.0,1.0
 2024-01-03,22300467,Cason Wallace,Thunder,Hawks,0,G,19.0,15.0,1.0,2.0,3.0,7.0,1.0,0.0,0.0,9.0,2.0,0.0
 2024-01-05,22300481,Cason Wallace,Thunder,Nets,0,G,23.0,8.0,2.0,0.0,2.0,4.0,1.0,0.0,0.0,7.0,0.0,1.0
@@ -12990,7 +12997,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-10-20,22600003,Cason Wallace,Thunder,Spurs,0,G,19.2,6.0,3.0,2.0,0.0,4.0,1.0,0.0,1.0,8.0,0.0,0.0
 2026-10-22,22600007,Cason Wallace,Thunder,Nuggets,1,G,24.0,9.0,1.0,1.0,3.0,6.0,4.0,0.0,0.0,8.0,0.0,0.0
 2026-10-25,22600116,Cason Wallace,Thunder,Clippers,1,G,5.6,4.0,3.0,1.0,0.0,0.0,2.0,0.0,2.0,4.0,0.0,1.0
-2023-12-31,22300448,Cedi Osman,Spurs,Celtics,1,F,16.0,5.0,0.0,2.0,1.0,2.0,1.0,0.0,0.0,4.0,0.0,0.0
 2024-01-02,22300460,Cedi Osman,Spurs,Grizzlies,0,F,12.0,0.0,6.0,2.0,0.0,2.0,0.0,0.0,2.0,3.0,0.0,0.0
 2024-01-04,22300477,Cedi Osman,Spurs,Bucks,1,F,28.0,13.0,2.0,5.0,3.0,6.0,3.0,0.0,1.0,7.0,3.0,0.0
 2024-01-07,22300497,Cedi Osman,Spurs,Cavaliers,0,F,20.0,9.0,6.0,1.0,1.0,4.0,1.0,0.0,0.0,7.0,0.0,2.0
@@ -13306,7 +13312,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600423,Chaz Lanier,Pistons,Hawks,0,G,8.4,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0.0,3.0,0.0,0.0
 2026-12-27,22600452,Chaz Lanier,Pistons,Trail Blazers,1,G,4.7,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-30,22600471,Chaz Lanier,Pistons,Pelicans,1,G,6.4,3.0,1.0,0.0,1.0,3.0,0.0,0.0,0.0,3.0,0.0,0.0
-2023-12-31,22300447,Chet Holmgren,Thunder,Nets,1,F-C,32.0,18.0,10.0,3.0,3.0,5.0,0.0,2.0,3.0,10.0,2.0,0.0
+2027-01-01,22600487,Chaz Lanier,Pistons,Magic,1,G,1.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-02,22300462,Chet Holmgren,Thunder,Celtics,1,F-C,32.0,14.0,3.0,7.0,3.0,5.0,0.0,4.0,1.0,9.0,2.0,0.0
 2024-01-03,22300467,Chet Holmgren,Thunder,Hawks,0,F-C,24.0,12.0,3.0,1.0,2.0,5.0,0.0,0.0,4.0,9.0,0.0,0.0
 2024-01-05,22300481,Chet Holmgren,Thunder,Nets,0,F-C,34.0,17.0,6.0,3.0,0.0,4.0,1.0,1.0,1.0,15.0,2.0,3.0
@@ -13510,7 +13516,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-10-20,22600003,Chet Holmgren,Thunder,Spurs,0,F-C,30.5,14.0,7.0,2.0,0.0,1.0,0.0,4.0,1.0,8.0,8.0,4.0
 2026-10-22,22600007,Chet Holmgren,Thunder,Nuggets,1,F-C,27.8,12.0,17.0,2.0,0.0,1.0,1.0,4.0,3.0,9.0,2.0,9.0
 2026-10-25,22600116,Chet Holmgren,Thunder,Clippers,1,F-C,31.4,10.0,4.0,0.0,2.0,4.0,1.0,1.0,1.0,10.0,2.0,1.0
-2023-12-31,22300450,Chimezie Metu,Suns,Magic,1,F-C,16.0,6.0,6.0,0.0,0.0,2.0,0.0,0.0,1.0,7.0,0.0,2.0
 2024-01-01,22300456,Chimezie Metu,Suns,Trail Blazers,1,F-C,26.0,14.0,5.0,1.0,2.0,4.0,1.0,0.0,2.0,8.0,4.0,2.0
 2024-01-03,22300473,Chimezie Metu,Suns,Clippers,1,F-C,14.0,7.0,3.0,2.0,1.0,4.0,2.0,0.0,1.0,6.0,0.0,1.0
 2024-01-05,22300489,Chimezie Metu,Suns,Heat,1,F-C,17.0,7.0,2.0,0.0,0.0,0.0,2.0,0.0,2.0,3.0,1.0,0.0
@@ -13632,7 +13637,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-11-29,22600303,Chris Cenac Jr.,Celtics,Spurs,0,F,11.6,0.0,5.0,2.0,0.0,2.0,0.0,0.0,1.0,4.0,0.0,0.0
 2026-12-25,22600011,Chris Cenac Jr.,Celtics,Heat,1,F,4.6,2.0,2.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,2.0,0.0
 2026-12-30,22600473,Chris Cenac Jr.,Celtics,Bulls,0,F,4.2,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,2.0,0.0,1.0
-2023-12-31,22300449,Chris Duarte,Kings,Grizzlies,0,G,26.0,7.0,6.0,0.0,1.0,2.0,0.0,0.0,1.0,6.0,2.0,1.0
+2027-01-01,22600491,Chris Cenac Jr.,Celtics,Jazz,0,F,15.4,7.0,4.0,2.0,1.0,1.0,2.0,1.0,0.0,3.0,0.0,1.0
 2024-01-02,22300464,Chris Duarte,Kings,Hornets,1,G,29.0,12.0,7.0,4.0,2.0,4.0,1.0,0.0,1.0,11.0,0.0,4.0
 2024-01-03,22300476,Chris Duarte,Kings,Magic,1,G,10.0,0.0,0.0,1.0,0.0,1.0,1.0,0.0,2.0,3.0,0.0,0.0
 2024-01-05,22300492,Chris Duarte,Kings,Raptors,1,G,16.0,10.0,0.0,1.0,2.0,3.0,0.0,0.0,1.0,6.0,0.0,0.0
@@ -14234,7 +14239,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-03-28,22501078,Christian Koloko,Hawks,Kings,1,C,11.0,0.0,0.0,2.0,0.0,0.0,1.0,1.0,0.0,2.0,0.0,0.0
 2026-04-03,22501122,Christian Koloko,Hawks,Nets,0,C,4.0,5.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0
 2026-04-12,22501189,Christian Koloko,Hawks,Heat,0,C,21.2,4.0,8.0,1.0,0.0,2.0,0.0,1.0,3.0,5.0,4.0,3.0
-2023-12-31,22300446,Christian Wood,Lakers,Pelicans,0,F,25.0,3.0,5.0,1.0,1.0,4.0,0.0,1.0,0.0,4.0,0.0,0.0
 2024-01-03,22300475,Christian Wood,Lakers,Heat,1,F,24.0,13.0,8.0,3.0,0.0,2.0,0.0,1.0,2.0,10.0,3.0,4.0
 2024-01-05,22300491,Christian Wood,Lakers,Grizzlies,1,F,16.0,11.0,5.0,0.0,1.0,2.0,1.0,0.0,1.0,5.0,4.0,0.0
 2024-01-07,22300505,Christian Wood,Lakers,Clippers,1,F,15.0,9.0,10.0,0.0,1.0,2.0,0.0,2.0,1.0,6.0,0.0,1.0
@@ -14258,6 +14262,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-02-14,22300788,Christian Wood,Lakers,Jazz,0,F,16.0,2.0,4.0,1.0,0.0,4.0,0.0,0.0,1.0,5.0,0.0,1.0
 2025-11-30,22500303,Chucky Hepburn,Raptors,Knicks,0,G,4.5,0.0,1.0,0.0,0.0,2.0,1.0,0.0,0.0,3.0,0.0,0.0
 2025-12-09,22501202,Chucky Hepburn,Raptors,Knicks,1,G,8.2,0.0,0.0,2.0,0.0,3.0,0.0,0.0,1.0,3.0,0.0,0.0
+2027-01-01,22600491,Chucky Hepburn,Jazz,Celtics,1,G,1.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-03,22300476,Chuma Okeke,Magic,Kings,0,F,27.0,11.0,7.0,3.0,3.0,4.0,0.0,1.0,0.0,5.0,0.0,1.0
 2024-01-05,22300488,Chuma Okeke,Magic,Nuggets,0,F,28.0,3.0,7.0,1.0,1.0,3.0,1.0,1.0,4.0,3.0,2.0,3.0
 2024-01-07,22300499,Chuma Okeke,Magic,Hawks,1,F,38.0,3.0,7.0,2.0,1.0,5.0,0.0,0.0,1.0,5.0,0.0,0.0
@@ -14302,7 +14307,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-04-20,42400101,Chuma Okeke,Cavaliers,Heat,1,F,1.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2025-04-28,42400104,Chuma Okeke,Cavaliers,Heat,0,F,6.4,0.0,0.0,0.0,0.0,3.0,1.0,0.0,0.0,3.0,0.0,0.0
 2025-05-11,42400204,Chuma Okeke,Cavaliers,Pacers,0,F,4.4,3.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
-2023-12-31,22300445,Clint Capela,Hawks,Wizards,0,C,32.0,11.0,17.0,3.0,0.0,0.0,1.0,1.0,3.0,11.0,4.0,7.0
 2024-01-03,22300467,Clint Capela,Hawks,Thunder,1,C,25.0,12.0,14.0,0.0,0.0,0.0,0.0,3.0,0.0,8.0,2.0,7.0
 2024-01-05,22300480,Clint Capela,Hawks,Pacers,0,C,19.0,9.0,7.0,0.0,0.0,0.0,0.0,1.0,1.0,9.0,2.0,5.0
 2024-01-07,22300499,Clint Capela,Hawks,Magic,0,C,36.0,4.0,12.0,0.0,0.0,0.0,3.0,2.0,1.0,6.0,2.0,4.0
@@ -14983,7 +14987,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-04-11,22401176,Colby Jones,Wizards,Bulls,0,G,32.0,3.0,7.0,5.0,0.0,2.0,1.0,0.0,1.0,5.0,2.0,1.0
 2025-04-13,22401190,Colby Jones,Wizards,Heat,0,G,42.0,20.0,10.0,4.0,0.0,4.0,0.0,0.0,2.0,18.0,4.0,1.0
 2025-10-27,22500007,Colby Jones,Pistons,Cavaliers,1,G,6.5,2.0,4.0,2.0,0.0,2.0,0.0,0.0,0.0,3.0,0.0,0.0
-2023-12-31,22300450,Cole Anthony,Magic,Suns,0,G,18.0,13.0,5.0,0.0,2.0,4.0,1.0,0.0,2.0,7.0,3.0,1.0
 2024-01-02,22300463,Cole Anthony,Magic,Warriors,0,G,25.0,8.0,4.0,2.0,1.0,2.0,0.0,1.0,2.0,8.0,1.0,3.0
 2024-01-05,22300488,Cole Anthony,Magic,Nuggets,0,G,31.0,23.0,2.0,4.0,3.0,8.0,1.0,0.0,3.0,15.0,4.0,0.0
 2024-01-07,22300499,Cole Anthony,Magic,Hawks,1,G,30.0,10.0,9.0,5.0,0.0,3.0,0.0,0.0,4.0,13.0,4.0,0.0
@@ -15223,6 +15226,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Colin Castleton,Magic,Bucks,1,C,4.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2026-12-29,22600463,Colin Castleton,Magic,Hornets,0,C,3.7,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0
 2026-12-31,22600480,Colin Castleton,Magic,Pacers,0,C,6.5,4.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,1.0
+2027-01-01,22600487,Colin Castleton,Magic,Pistons,0,C,1.7,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
 2024-01-07,22300502,Collin Gillespie,Nuggets,Pistons,1,G,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2024-01-10,22300524,Collin Gillespie,Nuggets,Jazz,0,G,5.0,8.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,3.0,4.0,0.0
 2024-01-12,22300539,Collin Gillespie,Nuggets,Pelicans,1,G,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -15472,6 +15476,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600442,Collin Murray-Boyles,Raptors,Magic,0,F,27.3,12.0,9.0,2.0,1.0,2.0,4.0,2.0,3.0,8.0,1.0,2.0
 2026-12-28,22600458,Collin Murray-Boyles,Raptors,Pelicans,1,F,30.3,14.0,13.0,2.0,0.0,1.0,2.0,0.0,1.0,11.0,4.0,5.0
 2026-12-30,22600472,Collin Murray-Boyles,Raptors,Wizards,1,F,31.3,16.0,7.0,5.0,1.0,1.0,0.0,1.0,3.0,10.0,6.0,2.0
+2027-01-01,22600488,Collin Murray-Boyles,Raptors,Clippers,1,F,28.5,28.0,5.0,2.0,2.0,2.0,9.0,0.0,0.0,15.0,4.0,1.0
 2024-01-01,22300457,Collin Sexton,Jazz,Mavericks,1,G,18.0,8.0,3.0,6.0,0.0,3.0,0.0,0.0,1.0,8.0,4.0,1.0
 2024-01-03,22300474,Collin Sexton,Jazz,Pistons,1,G,30.0,25.0,2.0,5.0,1.0,2.0,1.0,0.0,0.0,14.0,10.0,1.0
 2024-01-05,22300479,Collin Sexton,Jazz,Celtics,0,G,20.0,13.0,1.0,3.0,0.0,3.0,3.0,0.0,3.0,12.0,3.0,0.0
@@ -15780,7 +15785,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600436,Cooper Flagg,Mavericks,Kings,0,F,38.0,39.0,7.0,15.0,2.0,6.0,1.0,1.0,5.0,18.0,23.0,2.0
 2026-12-26,22600444,Cooper Flagg,Mavericks,Suns,1,F,40.1,41.0,7.0,15.0,0.0,4.0,1.0,1.0,6.0,23.0,16.0,0.0
 2026-12-29,22600465,Cooper Flagg,Mavericks,Heat,1,F,37.0,39.0,11.0,10.0,5.0,8.0,3.0,3.0,0.0,29.0,8.0,3.0
-2023-12-31,22300445,Corey Kispert,Wizards,Hawks,1,F,17.0,15.0,0.0,4.0,1.0,5.0,0.0,0.0,0.0,10.0,5.0,0.0
 2024-01-03,22300465,Corey Kispert,Wizards,Cavaliers,0,F,19.0,12.0,1.0,0.0,0.0,5.0,0.0,0.0,0.0,9.0,6.0,0.0
 2024-01-05,22300482,Corey Kispert,Wizards,Cavaliers,0,F,20.0,13.0,1.0,1.0,1.0,6.0,0.0,1.0,2.0,12.0,0.0,0.0
 2024-01-06,22300494,Corey Kispert,Wizards,Knicks,1,F,14.0,8.0,2.0,1.0,1.0,2.0,0.0,1.0,4.0,4.0,1.0,0.0
@@ -16580,7 +16584,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-12-02,22400318,Daishen Nix,Timberwolves,Lakers,1,G,4.3,0.0,2.0,2.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0
 2024-12-04,22400324,Daishen Nix,Timberwolves,Clippers,0,G,6.3,1.0,2.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,2.0,0.0
 2024-12-06,22400338,Daishen Nix,Timberwolves,Warriors,0,G,2.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
-2023-12-31,22300448,Dalano Banton,Celtics,Spurs,0,F,10.0,4.0,4.0,1.0,0.0,0.0,0.0,0.0,2.0,2.0,4.0,1.0
 2024-01-05,22300479,Dalano Banton,Celtics,Jazz,1,F,5.0,5.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,2.0,4.0,0.0
 2024-01-06,22300493,Dalano Banton,Celtics,Pacers,0,F,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-08,22300507,Dalano Banton,Celtics,Pacers,0,F,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
@@ -17214,7 +17217,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-04-09,22401164,Damion Lee,Suns,Thunder,1,G-F,1.5,2.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2025-04-11,22401182,Damion Lee,Suns,Spurs,1,G-F,3.1,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0
 2025-04-13,22401200,Damion Lee,Suns,Kings,0,G-F,5.3,4.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,4.0,0.0,0.0
-2023-12-31,22300445,Daniel Gafford,Wizards,Hawks,1,F-C,28.0,10.0,9.0,0.0,0.0,0.0,2.0,4.0,0.0,4.0,4.0,2.0
 2024-01-03,22300465,Daniel Gafford,Wizards,Cavaliers,0,F-C,20.0,12.0,5.0,1.0,0.0,0.0,0.0,1.0,0.0,8.0,1.0,3.0
 2024-01-05,22300482,Daniel Gafford,Wizards,Cavaliers,0,F-C,24.0,4.0,4.0,1.0,0.0,0.0,0.0,1.0,0.0,2.0,2.0,0.0
 2024-01-06,22300494,Daniel Gafford,Wizards,Knicks,1,F-C,30.0,6.0,12.0,3.0,0.0,0.0,1.0,1.0,1.0,2.0,4.0,4.0
@@ -17656,6 +17658,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600443,Daniss Jenkins,Pistons,Bulls,0,G,36.8,9.0,4.0,13.0,0.0,3.0,1.0,0.0,1.0,11.0,3.0,0.0
 2026-12-27,22600452,Daniss Jenkins,Pistons,Trail Blazers,1,G,29.4,9.0,0.0,5.0,1.0,3.0,1.0,0.0,2.0,11.0,0.0,0.0
 2026-12-30,22600471,Daniss Jenkins,Pistons,Pelicans,1,G,32.8,15.0,4.0,7.0,3.0,8.0,0.0,0.0,1.0,12.0,2.0,1.0
+2027-01-01,22600487,Daniss Jenkins,Pistons,Magic,1,G,34.0,25.0,2.0,3.0,5.0,9.0,0.0,0.0,1.0,16.0,0.0,0.0
 2025-11-03,22500156,Danny Wolf,Nets,Timberwolves,1,F,3.3,0.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2025-11-11,22500207,Danny Wolf,Nets,Raptors,1,F,2.1,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0
 2025-11-18,22500250,Danny Wolf,Nets,Celtics,1,F,1.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -18208,7 +18211,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-20,22600406,David Jones Garcia,Spurs,Pelicans,0,G,0.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-21,22600417,David Jones Garcia,Spurs,Bucks,1,G,10.4,2.0,4.0,3.0,0.0,1.0,0.0,1.0,1.0,2.0,0.0,0.0
 2026-12-27,22600453,David Jones Garcia,Spurs,Hawks,1,G,7.2,6.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,5.0,2.0,1.0
-2023-12-31,22300449,David Roddy,Grizzlies,Kings,1,F,10.0,2.0,0.0,1.0,0.0,2.0,0.0,0.0,1.0,3.0,2.0,0.0
+2027-01-01,22600486,David Jones Garcia,Spurs,Wizards,0,G,15.9,5.0,4.0,2.0,0.0,1.0,2.0,0.0,0.0,7.0,2.0,1.0
 2024-01-03,22300470,David Roddy,Grizzlies,Raptors,1,F,7.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-01-05,22300491,David Roddy,Grizzlies,Lakers,0,F,6.0,0.0,2.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-01-09,22300515,David Roddy,Grizzlies,Mavericks,0,F,25.0,11.0,5.0,3.0,1.0,2.0,0.0,0.0,2.0,7.0,4.0,2.0
@@ -18280,7 +18283,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-01,22501112,David Roddy,Nuggets,Jazz,0,F,1.4,2.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2026-04-10,22501182,David Roddy,Nuggets,Thunder,1,F,25.4,21.0,2.0,0.0,3.0,6.0,2.0,1.0,2.0,12.0,2.0,0.0
 2026-04-12,22501197,David Roddy,Nuggets,Spurs,0,F,33.3,15.0,13.0,2.0,0.0,1.0,1.0,0.0,0.0,13.0,3.0,7.0
-2023-12-31,22300449,Davion Mitchell,Kings,Grizzlies,0,G,14.0,8.0,2.0,4.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0
 2024-01-02,22300464,Davion Mitchell,Kings,Hornets,1,G,14.0,4.0,1.0,0.0,1.0,1.0,0.0,0.0,1.0,3.0,2.0,0.0
 2024-01-03,22300476,Davion Mitchell,Kings,Magic,1,G,13.0,2.0,1.0,3.0,0.0,2.0,0.0,0.0,2.0,3.0,0.0,0.0
 2024-01-05,22300492,Davion Mitchell,Kings,Raptors,1,G,10.0,7.0,1.0,2.0,1.0,4.0,0.0,0.0,0.0,8.0,0.0,0.0
@@ -18545,7 +18547,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-04-09,22301144,Davis Bertans,Hornets,Mavericks,1,F,23.0,13.0,4.0,0.0,3.0,7.0,0.0,0.0,0.0,11.0,0.0,0.0
 2024-04-10,22301159,Davis Bertans,Hornets,Hawks,0,F,18.0,6.0,1.0,0.0,1.0,6.0,0.0,1.0,1.0,7.0,1.0,0.0
 2024-04-12,22301173,Davis Bertans,Hornets,Celtics,0,F,22.0,9.0,0.0,1.0,3.0,7.0,1.0,1.0,2.0,7.0,0.0,0.0
-2023-12-31,22300447,Day'Ron Sharpe,Nets,Thunder,0,C,8.0,3.0,2.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,2.0,1.0
 2024-01-02,22300461,Day'Ron Sharpe,Nets,Pelicans,0,C,17.0,12.0,9.0,2.0,0.0,0.0,0.0,1.0,1.0,9.0,0.0,3.0
 2024-01-03,22300469,Day'Ron Sharpe,Nets,Rockets,0,C,20.0,11.0,12.0,1.0,0.0,0.0,1.0,1.0,1.0,7.0,6.0,4.0
 2024-01-05,22300481,Day'Ron Sharpe,Nets,Thunder,1,C,8.0,6.0,2.0,2.0,0.0,0.0,1.0,0.0,0.0,3.0,4.0,1.0
@@ -18719,7 +18720,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600449,Day'Ron Sharpe,Nets,Knicks,0,C,28.2,11.0,8.0,6.0,1.0,2.0,0.0,0.0,1.0,6.0,0.0,5.0
 2026-12-29,22600468,Day'Ron Sharpe,Nets,Trail Blazers,0,C,28.6,5.0,9.0,5.0,1.0,3.0,1.0,1.0,0.0,12.0,0.0,7.0
 2026-12-31,22600482,Day'Ron Sharpe,Nets,Kings,0,C,26.2,7.0,9.0,5.0,0.0,1.0,0.0,4.0,2.0,5.0,1.0,6.0
-2023-12-31,22300449,De'Aaron Fox,Kings,Grizzlies,0,G,34.0,24.0,4.0,4.0,3.0,8.0,0.0,1.0,1.0,23.0,5.0,1.0
 2024-01-02,22300464,De'Aaron Fox,Kings,Hornets,1,G,37.0,30.0,5.0,6.0,3.0,10.0,1.0,1.0,3.0,25.0,8.0,0.0
 2024-01-03,22300476,De'Aaron Fox,Kings,Magic,1,G,43.0,15.0,4.0,7.0,0.0,5.0,1.0,0.0,3.0,22.0,4.0,3.0
 2024-01-05,22300492,De'Aaron Fox,Kings,Raptors,1,G,37.0,24.0,2.0,4.0,1.0,3.0,2.0,1.0,2.0,20.0,3.0,1.0
@@ -19777,6 +19777,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Dean Wade,76ers,Clippers,0,F-C,21.4,5.0,3.0,0.0,1.0,2.0,3.0,0.0,0.0,2.0,2.0,0.0
 2026-12-29,22600469,Dean Wade,76ers,Kings,0,F-C,15.0,6.0,2.0,0.0,2.0,4.0,1.0,0.0,0.0,5.0,0.0,0.0
 2026-12-30,22600474,Dean Wade,76ers,Suns,0,F-C,26.0,3.0,6.0,2.0,1.0,2.0,1.0,0.0,0.0,2.0,0.0,3.0
+2027-01-01,22600489,Dean Wade,76ers,Bucks,0,F-C,30.1,0.0,3.0,1.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,1.0
 2024-01-19,22300590,Deandre Ayton,Trail Blazers,Pacers,1,C,30.0,12.0,8.0,1.0,0.0,0.0,0.0,2.0,1.0,15.0,0.0,2.0
 2024-01-21,22300605,Deandre Ayton,Trail Blazers,Lakers,0,C,22.0,6.0,4.0,0.0,0.0,0.0,0.0,0.0,1.0,7.0,0.0,1.0
 2024-01-23,22300617,Deandre Ayton,Trail Blazers,Thunder,0,C,27.0,5.0,7.0,2.0,0.0,0.0,0.0,0.0,3.0,7.0,2.0,2.0
@@ -19956,7 +19957,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600425,Deandre Ayton,Wizards,Cavaliers,1,C,17.2,4.0,5.0,1.0,0.0,0.0,0.0,0.0,2.0,3.0,0.0,2.0
 2026-12-26,22600438,Deandre Ayton,Wizards,Trail Blazers,1,C,14.7,8.0,5.0,2.0,0.0,0.0,0.0,1.0,1.0,4.0,0.0,1.0
 2026-12-30,22600472,Deandre Ayton,Wizards,Raptors,0,C,12.1,0.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
-2023-12-31,22300445,Dejounte Murray,Hawks,Wizards,0,G,34.0,32.0,6.0,3.0,3.0,6.0,0.0,0.0,1.0,21.0,5.0,1.0
+2027-01-01,22600486,Deandre Ayton,Wizards,Spurs,1,C,19.6,4.0,8.0,2.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,2.0
 2024-01-03,22300467,Dejounte Murray,Hawks,Thunder,1,G,35.0,22.0,6.0,6.0,2.0,5.0,0.0,0.0,3.0,18.0,4.0,2.0
 2024-01-05,22300480,Dejounte Murray,Hawks,Pacers,0,G,34.0,30.0,1.0,2.0,2.0,3.0,0.0,0.0,1.0,19.0,2.0,0.0
 2024-01-07,22300499,Dejounte Murray,Hawks,Magic,0,G,40.0,24.0,6.0,2.0,0.0,2.0,0.0,0.0,3.0,20.0,10.0,0.0
@@ -20069,7 +20070,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600444,Dejounte Murray,Suns,Mavericks,0,G,22.4,9.0,0.0,1.0,1.0,4.0,2.0,0.0,2.0,11.0,0.0,0.0
 2026-12-28,22600460,Dejounte Murray,Suns,Warriors,1,G,29.5,23.0,2.0,6.0,3.0,6.0,3.0,0.0,2.0,18.0,0.0,0.0
 2026-12-30,22600474,Dejounte Murray,Suns,76ers,1,G,20.6,9.0,1.0,3.0,1.0,3.0,0.0,0.0,0.0,9.0,4.0,0.0
-2023-12-31,22300445,Delon Wright,Wizards,Hawks,1,G,17.0,3.0,0.0,2.0,1.0,2.0,0.0,0.0,3.0,2.0,0.0,0.0
 2024-01-03,22300465,Delon Wright,Wizards,Cavaliers,0,G,18.0,0.0,2.0,4.0,0.0,1.0,1.0,1.0,1.0,3.0,0.0,0.0
 2024-01-05,22300482,Delon Wright,Wizards,Cavaliers,0,G,16.0,7.0,2.0,2.0,1.0,3.0,5.0,0.0,1.0,6.0,0.0,0.0
 2024-01-06,22300494,Delon Wright,Wizards,Knicks,1,G,16.0,2.0,3.0,3.0,0.0,1.0,0.0,0.0,0.0,6.0,0.0,0.0
@@ -20158,7 +20158,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-05-27,42400304,Delon Wright,Knicks,Pacers,0,G,9.0,3.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,2.0,0.0,0.0
 2025-05-29,42400305,Delon Wright,Knicks,Pacers,1,G,10.1,0.0,1.0,3.0,0.0,3.0,1.0,0.0,0.0,4.0,0.0,1.0
 2025-05-31,42400306,Delon Wright,Knicks,Pacers,0,G,11.4,2.0,1.0,0.0,0.0,2.0,0.0,0.0,0.0,2.0,2.0,0.0
-2023-12-31,22300445,Deni Avdija,Wizards,Hawks,1,F,31.0,17.0,12.0,2.0,2.0,6.0,1.0,1.0,3.0,9.0,8.0,1.0
 2024-01-03,22300465,Deni Avdija,Wizards,Cavaliers,0,F,21.0,7.0,6.0,4.0,1.0,3.0,1.0,0.0,3.0,11.0,0.0,2.0
 2024-01-05,22300482,Deni Avdija,Wizards,Cavaliers,0,F,25.0,13.0,5.0,4.0,0.0,1.0,2.0,1.0,3.0,8.0,4.0,0.0
 2024-01-06,22300494,Deni Avdija,Wizards,Knicks,1,F,33.0,23.0,10.0,6.0,2.0,4.0,2.0,0.0,4.0,13.0,5.0,3.0
@@ -20615,7 +20614,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600448,Dennis Schroder,Hornets,Heat,0,G,34.4,17.0,2.0,7.0,1.0,3.0,0.0,0.0,0.0,10.0,4.0,0.0
 2026-12-29,22600463,Dennis Schroder,Hornets,Magic,1,G,28.0,13.0,4.0,5.0,1.0,3.0,0.0,0.0,2.0,10.0,0.0,0.0
 2026-12-31,22600477,Dennis Schroder,Hornets,Spurs,1,G,27.3,7.0,2.0,3.0,1.0,2.0,1.0,0.0,2.0,6.0,0.0,0.0
-2023-12-31,22300447,Dennis Smith Jr.,Nets,Thunder,0,G,14.0,7.0,3.0,4.0,0.0,1.0,1.0,0.0,3.0,3.0,3.0,1.0
 2024-01-02,22300461,Dennis Smith Jr.,Nets,Pelicans,0,G,19.0,9.0,1.0,4.0,2.0,4.0,1.0,0.0,1.0,7.0,2.0,0.0
 2024-01-05,22300481,Dennis Smith Jr.,Nets,Thunder,1,G,24.0,13.0,12.0,7.0,1.0,4.0,2.0,0.0,0.0,11.0,0.0,6.0
 2024-01-07,22300498,Dennis Smith Jr.,Nets,Trail Blazers,1,G,29.0,10.0,2.0,10.0,0.0,1.0,2.0,1.0,1.0,8.0,4.0,0.0
@@ -21096,7 +21094,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600014,Derrick Jones Jr.,Nuggets,Warriors,0,F,33.4,10.0,8.0,0.0,1.0,3.0,3.0,2.0,1.0,11.0,5.0,6.0
 2026-12-27,22600454,Derrick Jones Jr.,Nuggets,Pacers,1,F,28.6,7.0,4.0,0.0,1.0,2.0,2.0,0.0,0.0,8.0,0.0,1.0
 2026-12-28,22600461,Derrick Jones Jr.,Nuggets,Timberwolves,1,F,5.6,3.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0
-2023-12-31,22300449,Derrick Rose,Grizzlies,Kings,1,G,12.0,2.0,0.0,3.0,0.0,0.0,0.0,0.0,1.0,3.0,0.0,0.0
 2024-01-02,22300460,Derrick Rose,Grizzlies,Spurs,1,G,8.0,4.0,0.0,2.0,0.0,1.0,0.0,0.0,0.0,4.0,0.0,0.0
 2024-02-02,22300693,Derrick Rose,Grizzlies,Warriors,1,G,15.0,12.0,1.0,4.0,1.0,3.0,0.0,0.0,0.0,9.0,1.0,0.0
 2024-02-06,22300722,Derrick Rose,Grizzlies,Knicks,0,G,11.0,7.0,3.0,2.0,1.0,1.0,1.0,0.0,3.0,4.0,2.0,0.0
@@ -21105,7 +21102,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-02-23,22300807,Derrick Rose,Grizzlies,Clippers,1,G,14.0,4.0,1.0,2.0,0.0,0.0,0.0,0.0,3.0,5.0,0.0,0.0
 2024-02-26,22300830,Derrick Rose,Grizzlies,Nets,1,G,15.0,6.0,2.0,4.0,0.0,1.0,0.0,0.0,2.0,4.0,0.0,0.0
 2024-02-28,22300845,Derrick Rose,Grizzlies,Timberwolves,0,G,5.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0.0
-2023-12-31,22300448,Derrick White,Celtics,Spurs,0,G,25.0,17.0,3.0,5.0,3.0,6.0,0.0,0.0,0.0,11.0,0.0,1.0
 2024-01-02,22300462,Derrick White,Celtics,Thunder,0,G,28.0,19.0,5.0,6.0,5.0,9.0,1.0,1.0,2.0,12.0,0.0,0.0
 2024-01-05,22300479,Derrick White,Celtics,Jazz,1,G,26.0,10.0,7.0,3.0,2.0,7.0,1.0,1.0,0.0,9.0,2.0,0.0
 2024-01-06,22300493,Derrick White,Celtics,Pacers,0,G,24.0,7.0,5.0,2.0,1.0,2.0,0.0,1.0,4.0,6.0,0.0,0.0
@@ -21371,7 +21367,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600011,Derrick White,Celtics,Heat,1,G,22.7,20.0,6.0,2.0,2.0,4.0,0.0,1.0,0.0,12.0,3.0,1.0
 2026-12-28,22600459,Derrick White,Celtics,Cavaliers,1,G,32.8,12.0,3.0,7.0,2.0,5.0,0.0,0.0,1.0,10.0,2.0,0.0
 2026-12-30,22600473,Derrick White,Celtics,Bulls,0,G,27.6,5.0,3.0,3.0,1.0,8.0,1.0,1.0,1.0,12.0,0.0,1.0
-2023-12-31,22300449,Desmond Bane,Grizzlies,Kings,1,G,35.0,17.0,7.0,6.0,3.0,7.0,0.0,0.0,2.0,14.0,3.0,0.0
+2027-01-01,22600491,Derrick White,Celtics,Jazz,0,G,37.1,28.0,9.0,7.0,3.0,9.0,1.0,1.0,4.0,20.0,7.0,3.0
 2024-01-02,22300460,Desmond Bane,Grizzlies,Spurs,1,G,34.0,24.0,3.0,2.0,2.0,6.0,0.0,0.0,3.0,17.0,0.0,0.0
 2024-01-03,22300470,Desmond Bane,Grizzlies,Raptors,1,G,37.0,22.0,4.0,8.0,2.0,6.0,0.0,0.0,0.0,18.0,2.0,2.0
 2024-01-05,22300491,Desmond Bane,Grizzlies,Lakers,0,G,37.0,24.0,5.0,13.0,5.0,8.0,1.0,0.0,3.0,14.0,4.0,0.0
@@ -21581,7 +21577,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Desmond Bane,Magic,Bucks,1,G,29.4,19.0,3.0,3.0,3.0,8.0,1.0,0.0,1.0,11.0,4.0,0.0
 2026-12-29,22600463,Desmond Bane,Magic,Hornets,0,G,26.9,3.0,3.0,1.0,0.0,6.0,1.0,0.0,3.0,10.0,1.0,0.0
 2026-12-31,22600480,Desmond Bane,Magic,Pacers,0,G,24.8,22.0,2.0,3.0,3.0,9.0,0.0,0.0,1.0,16.0,1.0,0.0
-2023-12-31,22300450,Devin Booker,Suns,Magic,1,G,36.0,21.0,4.0,5.0,3.0,8.0,3.0,0.0,1.0,17.0,5.0,0.0
+2027-01-01,22600487,Desmond Bane,Magic,Pistons,0,G,31.4,20.0,7.0,3.0,1.0,9.0,0.0,0.0,4.0,16.0,9.0,0.0
 2024-01-01,22300456,Devin Booker,Suns,Trail Blazers,1,G,30.0,10.0,8.0,6.0,1.0,4.0,1.0,0.0,2.0,16.0,2.0,3.0
 2024-01-03,22300473,Devin Booker,Suns,Clippers,1,G,37.0,35.0,2.0,6.0,5.0,8.0,0.0,0.0,6.0,15.0,9.0,0.0
 2024-01-05,22300489,Devin Booker,Suns,Heat,1,G,34.0,20.0,5.0,10.0,2.0,7.0,2.0,0.0,3.0,19.0,0.0,0.0
@@ -21888,7 +21884,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-11-21,22600279,Devin Carter,Celtics,Kings,0,G,4.0,0.0,2.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,1.0
 2026-12-14,22600358,Devin Carter,Celtics,Wizards,1,G,4.0,0.0,2.0,3.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0
 2026-12-16,22600368,Devin Carter,Celtics,Wizards,1,G,6.3,0.0,2.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,1.0
-2023-12-31,22300448,Devin Vassell,Spurs,Celtics,1,G-F,31.0,22.0,4.0,1.0,2.0,4.0,2.0,0.0,2.0,15.0,2.0,0.0
 2024-01-02,22300460,Devin Vassell,Spurs,Grizzlies,0,G-F,34.0,11.0,2.0,3.0,1.0,2.0,1.0,1.0,2.0,8.0,5.0,1.0
 2024-01-04,22300477,Devin Vassell,Spurs,Bucks,1,G-F,34.0,34.0,6.0,4.0,6.0,9.0,1.0,0.0,0.0,21.0,0.0,1.0
 2024-01-07,22300497,Devin Vassell,Spurs,Cavaliers,0,G-F,35.0,22.0,2.0,3.0,4.0,9.0,3.0,0.0,0.0,19.0,0.0,0.0
@@ -22118,7 +22113,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600453,Devin Vassell,Spurs,Hawks,1,G-F,26.6,11.0,7.0,5.0,2.0,4.0,0.0,1.0,0.0,9.0,1.0,0.0
 2026-12-29,22600466,Devin Vassell,Spurs,Grizzlies,0,G-F,29.3,8.0,3.0,7.0,0.0,5.0,0.0,2.0,0.0,13.0,0.0,0.0
 2026-12-31,22600477,Devin Vassell,Spurs,Hornets,0,G-F,32.0,16.0,6.0,2.0,2.0,5.0,3.0,0.0,1.0,11.0,2.0,1.0
-2023-12-31,22300448,Devonte' Graham,Spurs,Celtics,1,G,8.0,9.0,2.0,1.0,2.0,2.0,0.0,0.0,1.0,4.0,1.0,1.0
+2027-01-01,22600486,Devin Vassell,Spurs,Wizards,0,G-F,27.9,19.0,1.0,1.0,3.0,5.0,1.0,0.0,0.0,10.0,4.0,1.0
 2024-01-12,22300541,Devonte' Graham,Spurs,Hornets,1,G,9.0,8.0,0.0,2.0,2.0,4.0,1.0,0.0,0.0,5.0,0.0,0.0
 2024-01-17,22300571,Devonte' Graham,Spurs,Celtics,0,G,4.0,0.0,1.0,0.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-01-24,22300622,Devonte' Graham,Spurs,Thunder,1,G,4.0,3.0,2.0,0.0,1.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
@@ -22424,7 +22419,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-11-02,22600167,Dillon Mitchell,Celtics,Rockets,0,F,2.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-14,22600358,Dillon Mitchell,Celtics,Wizards,1,F,6.2,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-25,22600011,Dillon Mitchell,Celtics,Heat,1,F,6.6,0.0,3.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300449,Domantas Sabonis,Kings,Grizzlies,0,F-C,31.0,13.0,21.0,12.0,0.0,1.0,1.0,0.0,3.0,11.0,5.0,2.0
 2024-01-02,22300464,Domantas Sabonis,Kings,Hornets,1,F-C,34.0,23.0,19.0,4.0,1.0,1.0,1.0,0.0,11.0,21.0,1.0,9.0
 2024-01-03,22300476,Domantas Sabonis,Kings,Magic,1,F-C,45.0,22.0,23.0,12.0,0.0,0.0,2.0,1.0,6.0,14.0,9.0,6.0
 2024-01-05,22300492,Domantas Sabonis,Kings,Raptors,1,F-C,38.0,24.0,15.0,11.0,0.0,0.0,0.0,0.0,6.0,16.0,3.0,4.0
@@ -22599,7 +22593,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600451,Domantas Sabonis,Kings,Jazz,1,F-C,28.8,25.0,12.0,7.0,2.0,2.0,2.0,0.0,2.0,10.0,4.0,5.0
 2026-12-29,22600469,Domantas Sabonis,Kings,76ers,1,F-C,20.1,5.0,11.0,2.0,0.0,0.0,0.0,0.0,3.0,10.0,2.0,4.0
 2026-12-31,22600482,Domantas Sabonis,Kings,Nets,1,F-C,15.5,8.0,7.0,3.0,0.0,0.0,0.0,1.0,1.0,7.0,0.0,2.0
-2023-12-31,22300448,Dominick Barlow,Spurs,Celtics,1,F,12.0,8.0,5.0,1.0,1.0,1.0,2.0,0.0,0.0,6.0,2.0,2.0
 2024-01-02,22300460,Dominick Barlow,Spurs,Grizzlies,0,F,13.0,4.0,7.0,2.0,0.0,0.0,0.0,0.0,2.0,6.0,0.0,4.0
 2024-01-04,22300477,Dominick Barlow,Spurs,Bucks,1,F,14.0,6.0,1.0,4.0,0.0,0.0,1.0,2.0,0.0,3.0,0.0,0.0
 2024-01-07,22300497,Dominick Barlow,Spurs,Cavaliers,0,F,22.0,6.0,6.0,2.0,0.0,0.0,1.0,1.0,1.0,5.0,0.0,2.0
@@ -22755,6 +22748,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Dominick Barlow,76ers,Clippers,0,F,25.6,6.0,4.0,1.0,0.0,0.0,0.0,1.0,0.0,4.0,0.0,2.0
 2026-12-29,22600469,Dominick Barlow,76ers,Kings,0,F,29.0,22.0,3.0,2.0,2.0,4.0,2.0,2.0,1.0,15.0,0.0,0.0
 2026-12-30,22600474,Dominick Barlow,76ers,Suns,0,F,28.9,5.0,3.0,4.0,0.0,0.0,0.0,1.0,2.0,4.0,1.0,2.0
+2027-01-01,22600489,Dominick Barlow,76ers,Bucks,0,F,19.1,10.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,4.0,5.0,0.0
 2024-10-23,22400072,Donovan Clingan,Trail Blazers,Warriors,1,C,12.4,2.0,2.0,0.0,0.0,0.0,1.0,1.0,1.0,2.0,0.0,0.0
 2024-10-25,22400086,Donovan Clingan,Trail Blazers,Pelicans,1,C,14.3,4.0,6.0,0.0,0.0,0.0,0.0,4.0,2.0,1.0,3.0,2.0
 2024-10-27,22400099,Donovan Clingan,Trail Blazers,Pelicans,1,C,13.1,9.0,9.0,0.0,0.0,0.0,0.0,2.0,0.0,6.0,1.0,6.0
@@ -23408,7 +23402,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600013,Donte DiVincenzo,Timberwolves,Thunder,1,G,23.7,13.0,0.0,3.0,4.0,9.0,1.0,1.0,1.0,10.0,2.0,0.0
 2026-12-28,22600461,Donte DiVincenzo,Timberwolves,Nuggets,0,G,20.9,8.0,5.0,3.0,2.0,9.0,3.0,1.0,3.0,10.0,0.0,1.0
 2026-12-31,22600481,Donte DiVincenzo,Timberwolves,Nuggets,1,G,24.4,3.0,1.0,4.0,1.0,5.0,0.0,0.0,3.0,5.0,2.0,0.0
-2023-12-31,22300447,Dorian Finney-Smith,Nets,Thunder,0,F,24.0,8.0,6.0,2.0,2.0,8.0,1.0,0.0,0.0,13.0,0.0,3.0
 2024-01-02,22300461,Dorian Finney-Smith,Nets,Pelicans,0,F,20.0,3.0,4.0,1.0,1.0,4.0,2.0,0.0,0.0,6.0,0.0,1.0
 2024-01-03,22300469,Dorian Finney-Smith,Nets,Rockets,0,F,20.0,9.0,2.0,2.0,1.0,11.0,0.0,1.0,2.0,16.0,0.0,1.0
 2024-01-05,22300481,Dorian Finney-Smith,Nets,Thunder,1,F,21.0,9.0,3.0,2.0,3.0,5.0,1.0,1.0,0.0,6.0,0.0,1.0
@@ -23566,7 +23559,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-20,22600405,Dorian Finney-Smith,Hawks,Thunder,1,F,3.8,2.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0
 2026-12-26,22600439,Dorian Finney-Smith,Hawks,Hornets,1,F,8.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-27,22600453,Dorian Finney-Smith,Hawks,Spurs,0,F,9.0,0.0,0.0,1.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
-2023-12-31,22300448,Doug McDermott,Spurs,Celtics,1,F,15.0,0.0,0.0,1.0,0.0,3.0,0.0,0.0,1.0,3.0,0.0,0.0
 2024-01-02,22300460,Doug McDermott,Spurs,Grizzlies,0,F,16.0,3.0,0.0,0.0,1.0,4.0,0.0,0.0,0.0,4.0,0.0,0.0
 2024-01-10,22300519,Doug McDermott,Spurs,Pistons,0,F,14.0,14.0,2.0,0.0,4.0,5.0,0.0,0.0,0.0,6.0,0.0,0.0
 2024-01-12,22300541,Doug McDermott,Spurs,Hornets,1,F,11.0,14.0,2.0,0.0,4.0,6.0,0.0,0.0,0.0,6.0,3.0,0.0
@@ -24538,6 +24530,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600443,Duncan Robinson,Pistons,Bulls,0,F,31.0,16.0,2.0,2.0,4.0,8.0,1.0,0.0,1.0,11.0,4.0,0.0
 2026-12-27,22600452,Duncan Robinson,Pistons,Trail Blazers,1,F,31.1,12.0,4.0,2.0,4.0,10.0,1.0,0.0,1.0,13.0,0.0,1.0
 2026-12-30,22600471,Duncan Robinson,Pistons,Pelicans,1,F,25.6,11.0,1.0,0.0,3.0,7.0,0.0,3.0,2.0,9.0,0.0,0.0
+2027-01-01,22600487,Duncan Robinson,Pistons,Magic,1,F,28.9,10.0,4.0,3.0,2.0,7.0,0.0,0.0,1.0,13.0,0.0,1.0
 2024-01-03,22300472,Duop Reath,Trail Blazers,Mavericks,0,C,6.0,2.0,2.0,1.0,0.0,1.0,0.0,0.0,2.0,2.0,0.0,0.0
 2024-01-05,22300487,Duop Reath,Trail Blazers,Mavericks,0,C,26.0,16.0,7.0,2.0,1.0,3.0,0.0,0.0,3.0,12.0,2.0,4.0
 2024-01-07,22300498,Duop Reath,Trail Blazers,Nets,0,C,40.0,15.0,13.0,1.0,3.0,4.0,1.0,3.0,1.0,10.0,3.0,3.0
@@ -25023,6 +25016,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600453,Dylan Harper,Spurs,Hawks,1,G,27.7,26.0,4.0,8.0,4.0,9.0,3.0,0.0,2.0,19.0,1.0,0.0
 2026-12-29,22600466,Dylan Harper,Spurs,Grizzlies,0,G,33.3,20.0,6.0,6.0,2.0,4.0,0.0,2.0,2.0,16.0,0.0,1.0
 2026-12-31,22600477,Dylan Harper,Spurs,Hornets,0,G,31.2,6.0,6.0,7.0,0.0,4.0,0.0,0.0,1.0,11.0,2.0,1.0
+2027-01-01,22600486,Dylan Harper,Spurs,Wizards,0,G,32.2,21.0,9.0,12.0,2.0,4.0,1.0,0.0,2.0,12.0,8.0,1.0
 2024-01-11,22300531,Dylan Windler,Lakers,Suns,1,G-F,5.0,3.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-30,22300669,Dylan Windler,Lakers,Hawks,0,G-F,3.0,6.0,1.0,1.0,2.0,3.0,0.0,0.0,0.0,4.0,0.0,0.0
 2024-02-09,22300747,Dylan Windler,Lakers,Pelicans,1,G-F,2.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -25034,7 +25028,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-03-27,22301051,Dylan Windler,Hawks,Trail Blazers,1,G-F,17.0,11.0,2.0,0.0,3.0,5.0,1.0,0.0,0.0,6.0,0.0,0.0
 2024-03-30,22301076,Dylan Windler,Hawks,Bucks,1,G-F,3.0,0.0,2.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-04-10,22301159,Dylan Windler,Hawks,Hornets,1,G-F,26.0,12.0,3.0,1.0,4.0,7.0,0.0,0.0,1.0,7.0,0.0,2.0
-2023-12-31,22300446,Dyson Daniels,Pelicans,Lakers,1,G,7.0,3.0,1.0,0.0,1.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0
 2024-01-02,22300461,Dyson Daniels,Pelicans,Nets,1,G,19.0,7.0,2.0,3.0,1.0,4.0,2.0,2.0,1.0,5.0,2.0,1.0
 2024-01-03,22300471,Dyson Daniels,Pelicans,Timberwolves,0,G,23.0,7.0,5.0,1.0,1.0,1.0,1.0,0.0,0.0,3.0,2.0,2.0
 2024-01-05,22300486,Dyson Daniels,Pelicans,Clippers,1,G,26.0,2.0,3.0,3.0,0.0,1.0,4.0,0.0,0.0,4.0,2.0,0.0
@@ -25320,6 +25313,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600443,Ebuka Okorie,Pistons,Bulls,0,G,12.6,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.0,0.0,0.0
 2026-12-27,22600452,Ebuka Okorie,Pistons,Trail Blazers,1,G,18.1,5.0,2.0,4.0,1.0,5.0,3.0,0.0,1.0,9.0,0.0,1.0
 2026-12-30,22600471,Ebuka Okorie,Pistons,Pelicans,1,G,17.4,12.0,0.0,5.0,2.0,3.0,0.0,0.0,1.0,7.0,2.0,0.0
+2027-01-01,22600487,Ebuka Okorie,Pistons,Magic,1,G,14.6,8.0,0.0,1.0,0.0,1.0,1.0,0.0,1.0,8.0,2.0,0.0
 2025-10-22,22500080,Egor Demin,Nets,Hornets,0,G,22.2,14.0,5.0,2.0,4.0,6.0,1.0,0.0,2.0,6.0,2.0,0.0
 2025-10-24,22500091,Egor Demin,Nets,Cavaliers,1,G,24.4,9.0,6.0,4.0,3.0,5.0,0.0,0.0,3.0,5.0,0.0,1.0
 2025-10-26,22500105,Egor Demin,Nets,Spurs,0,G,18.5,3.0,4.0,1.0,1.0,5.0,0.0,0.0,2.0,5.0,0.0,1.0
@@ -25556,7 +25550,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-02-11,22500783,Enrique Freeman,Timberwolves,Trail Blazers,1,F,3.5,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
 2026-04-07,22501152,Enrique Freeman,Timberwolves,Pacers,0,F,3.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-04-12,22501195,Enrique Freeman,Timberwolves,Pelicans,1,F,26.1,13.0,7.0,2.0,2.0,4.0,2.0,2.0,2.0,8.0,4.0,2.0
-2023-12-31,22300450,Eric Gordon,Suns,Magic,1,G,29.0,0.0,1.0,0.0,0.0,2.0,2.0,0.0,0.0,3.0,0.0,0.0
 2024-01-01,22300456,Eric Gordon,Suns,Trail Blazers,1,G,20.0,12.0,3.0,1.0,2.0,6.0,1.0,0.0,1.0,10.0,5.0,0.0
 2024-01-03,22300473,Eric Gordon,Suns,Clippers,1,G,27.0,16.0,5.0,1.0,3.0,6.0,1.0,0.0,1.0,11.0,4.0,1.0
 2024-01-08,22300511,Eric Gordon,Suns,Clippers,0,G,24.0,12.0,1.0,2.0,2.0,7.0,0.0,0.0,1.0,8.0,4.0,0.0
@@ -25966,12 +25959,12 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-11-09,22600205,Felix Okpara,Wizards,Pistons,0,C,1.6,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-14,22600358,Felix Okpara,Wizards,Celtics,0,C,3.2,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0
 2026-12-26,22600438,Felix Okpara,Wizards,Trail Blazers,1,C,1.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+2027-01-01,22600486,Felix Okpara,Wizards,Spurs,1,C,2.2,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0
 2024-01-17,22300575,Frank Ntilikina,Hornets,Pelicans,0,G,3.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0
 2024-01-24,22300619,Frank Ntilikina,Hornets,Pistons,0,G,8.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-26,22300635,Frank Ntilikina,Hornets,Rockets,1,G,9.0,5.0,0.0,0.0,1.0,2.0,0.0,0.0,0.0,2.0,2.0,0.0
 2024-01-29,22300657,Frank Ntilikina,Hornets,Knicks,1,G,11.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
 2024-01-31,22300674,Frank Ntilikina,Hornets,Bulls,1,G,9.0,0.0,3.0,3.0,0.0,4.0,0.0,0.0,0.0,4.0,0.0,0.0
-2023-12-31,22300450,Franz Wagner,Magic,Suns,0,F,38.0,27.0,7.0,6.0,2.0,8.0,0.0,1.0,2.0,25.0,3.0,1.0
 2024-01-02,22300463,Franz Wagner,Magic,Warriors,0,F,36.0,25.0,6.0,3.0,1.0,5.0,2.0,0.0,4.0,19.0,4.0,2.0
 2024-01-03,22300476,Franz Wagner,Magic,Kings,0,F,5.0,6.0,2.0,1.0,1.0,1.0,0.0,0.0,0.0,4.0,1.0,0.0
 2024-01-21,22300601,Franz Wagner,Magic,Heat,1,F,27.0,19.0,2.0,5.0,2.0,5.0,0.0,0.0,0.0,13.0,5.0,1.0
@@ -26286,6 +26279,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600430,Fred VanVleet,Rockets,76ers,0,G,24.2,2.0,3.0,2.0,0.0,1.0,1.0,1.0,2.0,2.0,0.0,0.0
 2026-12-27,22600446,Fred VanVleet,Rockets,Thunder,1,G,30.9,8.0,0.0,5.0,2.0,5.0,1.0,0.0,1.0,9.0,0.0,0.0
 2026-12-29,22600470,Fred VanVleet,Rockets,Lakers,0,G,29.6,8.0,2.0,3.0,2.0,6.0,1.0,0.0,3.0,8.0,0.0,1.0
+2027-01-01,22600490,Fred VanVleet,Rockets,Mavericks,1,G,34.3,2.0,1.0,5.0,0.0,4.0,1.0,0.0,0.0,7.0,0.0,0.0
 2024-01-12,22300532,Furkan Korkmaz,76ers,Kings,1,G-F,3.0,3.0,0.0,0.0,1.0,2.0,1.0,0.0,0.0,3.0,0.0,0.0
 2024-01-15,22300555,Furkan Korkmaz,76ers,Rockets,1,G-F,6.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0
 2024-01-16,22300566,Furkan Korkmaz,76ers,Nuggets,1,G-F,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -26676,7 +26670,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-12,22501192,Garrett Temple,Raptors,Nets,1,G-F,4.2,3.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0
 2026-04-23,42500133,Garrett Temple,Raptors,Cavaliers,1,G-F,1.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-05-03,42500137,Garrett Temple,Raptors,Cavaliers,0,G-F,0.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300445,Garrison Mathews,Hawks,Wizards,0,G,13.0,0.0,2.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0
 2024-01-03,22300467,Garrison Mathews,Hawks,Thunder,1,G,16.0,5.0,0.0,2.0,1.0,2.0,0.0,0.0,1.0,3.0,1.0,0.0
 2024-01-05,22300480,Garrison Mathews,Hawks,Pacers,0,G,19.0,6.0,3.0,2.0,2.0,3.0,0.0,0.0,1.0,3.0,0.0,1.0
 2024-01-07,22300499,Garrison Mathews,Hawks,Magic,0,G,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -26786,7 +26779,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-12-20,22500389,Garrison Mathews,Pacers,Pelicans,0,G,10.4,7.0,1.0,1.0,2.0,2.0,1.0,1.0,0.0,2.0,2.0,0.0
 2025-12-22,22500403,Garrison Mathews,Pacers,Celtics,0,G,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0
 2025-12-23,22500413,Garrison Mathews,Pacers,Bucks,1,G,11.1,6.0,2.0,0.0,2.0,3.0,1.0,0.0,0.0,4.0,0.0,0.0
-2023-12-31,22300450,Gary Harris,Magic,Suns,0,G,32.0,5.0,2.0,2.0,1.0,6.0,0.0,0.0,0.0,7.0,0.0,0.0
 2024-01-02,22300463,Gary Harris,Magic,Warriors,0,G,28.0,8.0,2.0,2.0,2.0,6.0,0.0,0.0,0.0,7.0,0.0,0.0
 2024-01-03,22300476,Gary Harris,Magic,Kings,0,G,11.0,5.0,1.0,1.0,1.0,3.0,1.0,0.0,1.0,4.0,1.0,0.0
 2024-02-02,22300694,Gary Harris,Magic,Timberwolves,0,G,17.0,2.0,2.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0
@@ -28027,6 +28019,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Gradey Dick,Clippers,76ers,1,G-F,21.3,14.0,4.0,0.0,2.0,2.0,2.0,0.0,1.0,8.0,4.0,0.0
 2026-12-29,22600464,Gradey Dick,Clippers,Pacers,0,G-F,14.8,3.0,0.0,1.0,1.0,3.0,0.0,0.0,2.0,5.0,0.0,0.0
 2026-12-31,22600479,Gradey Dick,Clippers,Cavaliers,0,G-F,24.4,8.0,2.0,2.0,2.0,3.0,1.0,0.0,2.0,4.0,1.0,0.0
+2027-01-01,22600488,Gradey Dick,Clippers,Raptors,0,G-F,23.2,7.0,2.0,3.0,1.0,2.0,2.0,1.0,0.0,6.0,2.0,0.0
 2026-10-21,22600005,Graham Ike,Warriors,Lakers,0,F-C,12.0,8.0,2.0,1.0,1.0,1.0,1.0,1.0,0.0,3.0,4.0,1.0
 2026-10-23,22600101,Graham Ike,Warriors,Grizzlies,1,F-C,12.3,10.0,2.0,1.0,2.0,2.0,1.0,0.0,0.0,7.0,0.0,2.0
 2026-10-24,22600111,Graham Ike,Warriors,Suns,0,F-C,26.4,12.0,10.0,2.0,0.0,0.0,1.0,0.0,1.0,13.0,2.0,5.0
@@ -28186,7 +28179,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600439,Grant Williams,Hornets,Hawks,0,F,23.7,3.0,3.0,1.0,1.0,3.0,0.0,1.0,2.0,8.0,0.0,1.0
 2026-12-27,22600448,Grant Williams,Hornets,Heat,0,F,31.4,19.0,6.0,0.0,4.0,7.0,1.0,0.0,1.0,12.0,1.0,0.0
 2026-12-29,22600463,Grant Williams,Hornets,Magic,1,F,23.2,2.0,2.0,1.0,0.0,1.0,1.0,1.0,1.0,2.0,0.0,0.0
-2023-12-31,22300450,Grayson Allen,Suns,Magic,1,G,35.0,10.0,2.0,4.0,2.0,4.0,2.0,1.0,1.0,8.0,0.0,0.0
 2024-01-01,22300456,Grayson Allen,Suns,Trail Blazers,1,G,27.0,12.0,2.0,4.0,2.0,5.0,2.0,1.0,1.0,7.0,2.0,0.0
 2024-01-03,22300473,Grayson Allen,Suns,Clippers,1,G,32.0,10.0,4.0,3.0,2.0,4.0,2.0,0.0,1.0,9.0,1.0,1.0
 2024-01-05,22300489,Grayson Allen,Suns,Heat,1,G,37.0,31.0,4.0,4.0,9.0,14.0,0.0,2.0,2.0,19.0,0.0,1.0
@@ -28784,7 +28776,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-21,22600413,Hansen Yang,Trail Blazers,Nets,0,C,6.0,4.0,2.0,2.0,0.0,1.0,0.0,0.0,1.0,3.0,0.0,0.0
 2026-12-26,22600438,Hansen Yang,Trail Blazers,Wizards,0,C,3.3,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-27,22600452,Hansen Yang,Trail Blazers,Pistons,0,C,7.0,2.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0
-2023-12-31,22300449,Harrison Barnes,Kings,Grizzlies,0,F,19.0,11.0,2.0,0.0,2.0,5.0,0.0,1.0,1.0,8.0,1.0,0.0
 2024-01-02,22300464,Harrison Barnes,Kings,Hornets,1,F,23.0,3.0,1.0,1.0,1.0,2.0,2.0,0.0,1.0,2.0,0.0,0.0
 2024-01-03,22300476,Harrison Barnes,Kings,Magic,1,F,36.0,17.0,3.0,1.0,4.0,6.0,1.0,0.0,0.0,9.0,5.0,1.0
 2024-01-05,22300492,Harrison Barnes,Kings,Raptors,1,F,33.0,16.0,4.0,2.0,5.0,8.0,0.0,0.0,1.0,12.0,2.0,3.0
@@ -29047,6 +29038,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-21,22600417,Harrison Barnes,Spurs,Bucks,1,F,5.6,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
 2026-12-23,22600427,Harrison Barnes,Spurs,Nets,0,F,3.3,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,1.0
 2026-12-27,22600453,Harrison Barnes,Spurs,Hawks,1,F,18.1,6.0,2.0,2.0,2.0,4.0,0.0,0.0,0.0,4.0,0.0,1.0
+2027-01-01,22600486,Harrison Barnes,Spurs,Wizards,0,F,20.4,7.0,1.0,1.0,0.0,4.0,1.0,0.0,2.0,6.0,5.0,1.0
 2024-11-06,22400173,Harrison Ingram,Spurs,Rockets,0,F,6.4,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2025-02-03,22400703,Harrison Ingram,Spurs,Grizzlies,0,F,3.5,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2025-03-14,22400964,Harrison Ingram,Spurs,Hornets,1,F,6.4,2.0,3.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0
@@ -29060,6 +29052,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-02,22501119,Harrison Ingram,Spurs,Clippers,0,F,3.1,2.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0
 2026-04-10,22501180,Harrison Ingram,Spurs,Mavericks,1,F,5.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-11-23,22600295,Harrison Ingram,Jazz,Lakers,0,F,1.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2027-01-01,22600491,Harrison Ingram,Jazz,Celtics,1,F,1.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-02,22300461,Harry Giles III,Nets,Pelicans,0,F-C,8.0,6.0,3.0,1.0,0.0,2.0,0.0,1.0,0.0,6.0,2.0,1.0
 2024-01-11,22300527,Harry Giles III,Nets,Cavaliers,0,F-C,3.0,2.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,1.0
 2024-01-19,22300591,Harry Giles III,Nets,Lakers,0,F-C,5.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0
@@ -29218,7 +29211,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-04-07,22301136,Henri Drell,Bulls,Magic,0,F,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2024-04-11,22301166,Henri Drell,Bulls,Pistons,0,F,2.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-04-12,22301172,Henri Drell,Bulls,Wizards,0,F,23.0,9.0,2.0,1.0,2.0,4.0,2.0,1.0,1.0,7.0,2.0,0.0
-2023-12-31,22300446,Herbert Jones,Pelicans,Lakers,1,F,29.0,13.0,4.0,1.0,3.0,5.0,0.0,0.0,0.0,9.0,0.0,3.0
 2024-01-02,22300461,Herbert Jones,Pelicans,Nets,1,F,24.0,14.0,4.0,1.0,2.0,4.0,2.0,1.0,3.0,10.0,2.0,2.0
 2024-01-03,22300471,Herbert Jones,Pelicans,Timberwolves,0,F,36.0,16.0,3.0,2.0,4.0,5.0,1.0,1.0,3.0,11.0,0.0,0.0
 2024-01-05,22300486,Herbert Jones,Pelicans,Clippers,1,F,25.0,9.0,0.0,2.0,1.0,2.0,1.0,1.0,0.0,6.0,2.0,0.0
@@ -29491,6 +29483,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600011,Hugo Gonzalez,Celtics,Heat,1,G,12.0,3.0,0.0,0.0,1.0,2.0,0.0,1.0,0.0,3.0,0.0,0.0
 2026-12-28,22600459,Hugo Gonzalez,Celtics,Cavaliers,1,G,4.9,2.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,2.0,0.0
 2026-12-30,22600473,Hugo Gonzalez,Celtics,Bulls,0,G,9.0,5.0,2.0,0.0,1.0,1.0,1.0,0.0,0.0,2.0,0.0,0.0
+2027-01-01,22600491,Hugo Gonzalez,Celtics,Jazz,0,G,12.2,7.0,3.0,0.0,1.0,3.0,0.0,0.0,1.0,5.0,1.0,0.0
 2025-10-22,22500085,Hunter Dickinson,Pelicans,Grizzlies,0,C,4.4,2.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,2.0,0.0,0.0
 2026-04-05,22501138,Hunter Dickinson,Pelicans,Magic,1,C,4.2,0.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0,1.0,0.0,0.0
 2026-04-07,22501153,Hunter Dickinson,Pelicans,Jazz,1,C,7.5,2.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,2.0,0.0
@@ -29778,6 +29771,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600431,Immanuel Quickley,Raptors,Grizzlies,0,G,21.2,12.0,4.0,4.0,2.0,5.0,0.0,0.0,1.0,6.0,4.0,1.0
 2026-12-26,22600442,Immanuel Quickley,Raptors,Magic,0,G,34.9,17.0,5.0,6.0,0.0,9.0,4.0,0.0,5.0,22.0,4.0,2.0
 2026-12-28,22600458,Immanuel Quickley,Raptors,Pelicans,1,G,29.5,23.0,4.0,10.0,3.0,8.0,2.0,0.0,3.0,15.0,8.0,1.0
+2027-01-01,22600488,Immanuel Quickley,Raptors,Clippers,1,G,29.5,19.0,3.0,8.0,3.0,9.0,3.0,0.0,1.0,13.0,6.0,0.0
 2024-10-28,22400112,Isaac Jones,Kings,Trail Blazers,1,F,2.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-10-29,22400115,Isaac Jones,Kings,Jazz,0,F,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-11-06,22400180,Isaac Jones,Kings,Raptors,1,F,1.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -29835,6 +29829,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-13,22600351,Isaac Jones,Pistons,Pacers,0,F,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-14,22600356,Isaac Jones,Pistons,Nets,1,F,5.2,4.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,2.0,0.0
 2026-12-27,22600452,Isaac Jones,Pistons,Trail Blazers,1,F,9.3,4.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0
+2027-01-01,22600487,Isaac Jones,Pistons,Magic,1,F,0.8,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-01,22300452,Isaac Okoro,Cavaliers,Raptors,0,G-F,27.0,16.0,1.0,3.0,0.0,4.0,2.0,1.0,1.0,10.0,7.0,0.0
 2024-01-03,22300465,Isaac Okoro,Cavaliers,Wizards,1,G-F,19.0,9.0,2.0,3.0,1.0,1.0,1.0,0.0,0.0,4.0,0.0,0.0
 2024-01-05,22300482,Isaac Okoro,Cavaliers,Wizards,1,G-F,21.0,8.0,4.0,0.0,0.0,0.0,1.0,0.0,3.0,5.0,6.0,2.0
@@ -30205,6 +30200,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600440,Isaiah Collier,Jazz,Pacers,1,G,6.0,4.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0
 2026-12-27,22600451,Isaiah Collier,Jazz,Kings,0,G,9.6,7.0,2.0,4.0,0.0,0.0,1.0,0.0,0.0,3.0,6.0,0.0
 2026-12-30,22600475,Isaiah Collier,Jazz,Knicks,1,G,11.5,0.0,1.0,3.0,0.0,0.0,0.0,0.0,3.0,0.0,2.0,0.0
+2027-01-01,22600491,Isaiah Collier,Jazz,Celtics,1,G,18.2,6.0,1.0,6.0,1.0,2.0,2.0,0.0,1.0,5.0,2.0,0.0
 2024-12-08,22400357,Isaiah Crawford,Kings,Jazz,1,F,5.1,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-12-30,22400448,Isaiah Crawford,Kings,Mavericks,1,F,1.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2025-01-19,22400598,Isaiah Crawford,Kings,Wizards,1,F,2.4,2.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0
@@ -30633,7 +30629,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-18,22600385,Isaiah Jackson,Clippers,Heat,0,F,2.7,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0
 2026-12-20,22600409,Isaiah Jackson,Clippers,Pacers,1,F,8.4,0.0,3.0,0.0,0.0,0.0,2.0,1.0,0.0,1.0,0.0,1.0
 2026-12-31,22600479,Isaiah Jackson,Clippers,Cavaliers,0,F,9.8,4.0,3.0,1.0,0.0,0.0,1.0,0.0,1.0,3.0,0.0,1.0
-2023-12-31,22300447,Isaiah Joe,Thunder,Nets,1,G,15.0,7.0,1.0,0.0,2.0,2.0,0.0,0.0,2.0,2.0,2.0,0.0
+2027-01-01,22600488,Isaiah Jackson,Clippers,Raptors,0,F,20.2,7.0,4.0,1.0,0.0,0.0,0.0,1.0,1.0,6.0,2.0,2.0
 2024-01-02,22300462,Isaiah Joe,Thunder,Celtics,1,G,12.0,10.0,3.0,0.0,2.0,3.0,0.0,0.0,1.0,5.0,0.0,0.0
 2024-01-03,22300467,Isaiah Joe,Thunder,Hawks,0,G,17.0,9.0,1.0,1.0,1.0,5.0,1.0,0.0,2.0,8.0,0.0,1.0
 2024-01-05,22300481,Isaiah Joe,Thunder,Nets,0,G,19.0,3.0,1.0,1.0,1.0,3.0,0.0,1.0,1.0,5.0,0.0,0.0
@@ -30893,6 +30889,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600443,Isaiah Joe,Pistons,Bulls,0,G,31.5,28.0,0.0,3.0,7.0,13.0,1.0,0.0,1.0,17.0,1.0,0.0
 2026-12-27,22600452,Isaiah Joe,Pistons,Trail Blazers,1,G,31.9,13.0,5.0,3.0,1.0,7.0,4.0,0.0,2.0,11.0,6.0,1.0
 2026-12-30,22600471,Isaiah Joe,Pistons,Pelicans,1,G,31.0,20.0,4.0,4.0,1.0,5.0,4.0,0.0,2.0,11.0,9.0,0.0
+2027-01-01,22600487,Isaiah Joe,Pistons,Magic,1,G,28.4,14.0,6.0,6.0,1.0,5.0,1.0,0.0,1.0,9.0,5.0,0.0
 2024-01-01,22300453,Isaiah Livers,Pistons,Rockets,0,F,13.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-01-03,22300474,Isaiah Livers,Pistons,Jazz,0,F,36.0,10.0,4.0,0.0,1.0,4.0,2.0,0.0,1.0,7.0,1.0,3.0
 2024-01-05,22300490,Isaiah Livers,Pistons,Warriors,0,F,21.0,5.0,1.0,1.0,1.0,2.0,1.0,0.0,0.0,3.0,0.0,0.0
@@ -31516,7 +31513,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-04-08,22401148,JT Thor,Wizards,Pacers,0,F,25.0,7.0,6.0,0.0,0.0,2.0,0.0,3.0,0.0,6.0,4.0,3.0
 2025-04-09,22401157,JT Thor,Wizards,76ers,1,F,4.3,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
 2025-04-11,22401176,JT Thor,Wizards,Bulls,0,F,24.2,3.0,4.0,0.0,0.0,1.0,1.0,0.0,1.0,4.0,2.0,1.0
-2023-12-31,22300449,Ja Morant,Grizzlies,Kings,1,G,30.0,17.0,3.0,3.0,2.0,4.0,0.0,0.0,0.0,12.0,8.0,0.0
 2024-01-02,22300460,Ja Morant,Grizzlies,Spurs,1,G,35.0,26.0,5.0,10.0,3.0,9.0,1.0,0.0,4.0,15.0,12.0,0.0
 2024-01-03,22300470,Ja Morant,Grizzlies,Raptors,1,G,34.0,28.0,8.0,9.0,3.0,6.0,1.0,0.0,2.0,18.0,6.0,1.0
 2024-01-05,22300491,Ja Morant,Grizzlies,Lakers,0,G,34.0,21.0,7.0,7.0,3.0,7.0,1.0,1.0,2.0,17.0,5.0,2.0
@@ -31775,6 +31771,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600442,Ja'Kobe Walter,Raptors,Magic,0,G,37.1,5.0,1.0,3.0,1.0,8.0,1.0,0.0,1.0,10.0,4.0,0.0
 2026-12-28,22600458,Ja'Kobe Walter,Raptors,Pelicans,1,G,21.1,9.0,1.0,0.0,3.0,8.0,1.0,0.0,1.0,9.0,0.0,0.0
 2026-12-30,22600472,Ja'Kobe Walter,Raptors,Wizards,1,G,36.5,9.0,4.0,1.0,1.0,7.0,3.0,0.0,2.0,10.0,3.0,2.0
+2027-01-01,22600488,Ja'Kobe Walter,Raptors,Clippers,1,G,31.7,18.0,4.0,0.0,5.0,7.0,0.0,0.0,1.0,9.0,2.0,1.0
 2026-10-20,22600003,Ja'Kobi Gillespie,Spurs,Thunder,1,G,1.2,2.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2026-10-24,22600109,Ja'Kobi Gillespie,Spurs,Mavericks,0,G,3.0,3.0,0.0,0.0,1.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
 2026-11-23,22600296,Ja'Kobi Gillespie,Spurs,Kings,0,G,14.6,3.0,2.0,4.0,1.0,3.0,1.0,0.0,0.0,3.0,0.0,1.0
@@ -31791,7 +31788,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600453,Ja'Kobi Gillespie,Spurs,Hawks,1,G,18.3,7.0,5.0,4.0,1.0,4.0,2.0,0.0,0.0,6.0,0.0,2.0
 2026-12-29,22600466,Ja'Kobi Gillespie,Spurs,Grizzlies,0,G,18.0,3.0,0.0,3.0,1.0,3.0,0.0,0.0,0.0,3.0,0.0,0.0
 2026-12-31,22600477,Ja'Kobi Gillespie,Spurs,Hornets,0,G,12.8,3.0,1.0,2.0,1.0,2.0,0.0,0.0,0.0,3.0,0.0,1.0
-2023-12-31,22300449,JaVale McGee,Kings,Grizzlies,0,F-C,3.0,0.0,2.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0.0,0.0
+2027-01-01,22600486,Ja'Kobi Gillespie,Spurs,Wizards,0,G,30.9,10.0,4.0,2.0,2.0,3.0,1.0,0.0,0.0,5.0,0.0,1.0
 2024-01-03,22300476,JaVale McGee,Kings,Magic,1,F-C,7.0,5.0,2.0,0.0,0.0,0.0,1.0,0.0,0.0,2.0,3.0,0.0
 2024-01-05,22300492,JaVale McGee,Kings,Raptors,1,F-C,7.0,6.0,2.0,1.0,0.0,0.0,0.0,0.0,0.0,3.0,2.0,0.0
 2024-01-07,22300500,JaVale McGee,Kings,Pelicans,1,F-C,6.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0
@@ -32038,6 +32035,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600446,Jabari Smith Jr.,Rockets,Thunder,1,F,28.5,13.0,3.0,1.0,2.0,5.0,0.0,1.0,1.0,7.0,5.0,0.0
 2026-12-29,22600470,Jabari Smith Jr.,Rockets,Lakers,0,F,32.9,13.0,5.0,0.0,3.0,8.0,1.0,1.0,2.0,12.0,0.0,0.0
 2026-12-30,22600476,Jabari Smith Jr.,Rockets,Warriors,0,F,38.2,28.0,2.0,3.0,4.0,6.0,0.0,3.0,0.0,17.0,2.0,0.0
+2027-01-01,22600490,Jabari Smith Jr.,Rockets,Mavericks,1,F,37.0,18.0,4.0,4.0,3.0,8.0,1.0,0.0,1.0,11.0,3.0,0.0
 2024-01-01,22300456,Jabari Walker,Trail Blazers,Suns,0,F,25.0,10.0,9.0,0.0,0.0,2.0,1.0,0.0,1.0,7.0,6.0,2.0
 2024-01-03,22300472,Jabari Walker,Trail Blazers,Mavericks,0,F,16.0,4.0,5.0,4.0,0.0,1.0,0.0,0.0,1.0,3.0,2.0,1.0
 2024-01-12,22300538,Jabari Walker,Trail Blazers,Timberwolves,0,F,32.0,17.0,13.0,3.0,1.0,2.0,1.0,0.0,4.0,11.0,4.0,2.0
@@ -32319,6 +32317,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-14,22600355,Jaden Bradley,Raptors,Hornets,0,G,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2026-12-28,22600458,Jaden Bradley,Raptors,Pelicans,1,G,2.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-30,22600472,Jaden Bradley,Raptors,Wizards,1,G,13.6,4.0,3.0,2.0,0.0,0.0,1.0,0.0,0.0,3.0,0.0,0.0
+2027-01-01,22600488,Jaden Bradley,Raptors,Clippers,1,G,4.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0
 2024-01-01,22300457,Jaden Hardy,Mavericks,Jazz,0,G,21.0,17.0,3.0,1.0,5.0,9.0,0.0,0.0,2.0,15.0,0.0,0.0
 2024-01-03,22300472,Jaden Hardy,Mavericks,Trail Blazers,1,G,10.0,11.0,1.0,1.0,1.0,6.0,0.0,1.0,0.0,10.0,3.0,0.0
 2024-01-05,22300487,Jaden Hardy,Mavericks,Trail Blazers,1,G,32.0,19.0,9.0,9.0,3.0,7.0,1.0,0.0,4.0,14.0,0.0,2.0
@@ -34361,6 +34360,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-10-23,22600098,Jalen Duren,Pistons,Heat,0,C,10.1,4.0,6.0,3.0,0.0,0.0,1.0,1.0,1.0,4.0,0.0,1.0
 2026-12-16,22600370,Jalen Duren,Pistons,Suns,1,C,17.4,11.0,6.0,3.0,2.0,2.0,0.0,1.0,2.0,8.0,4.0,3.0
 2026-12-30,22600471,Jalen Duren,Pistons,Pelicans,1,C,16.1,12.0,11.0,1.0,0.0,1.0,1.0,0.0,1.0,7.0,9.0,4.0
+2027-01-01,22600487,Jalen Duren,Pistons,Magic,1,C,16.5,13.0,7.0,3.0,0.0,0.0,0.0,4.0,1.0,11.0,2.0,2.0
 2024-01-01,22300453,Jalen Green,Rockets,Pistons,1,G,27.0,22.0,5.0,1.0,5.0,9.0,1.0,0.0,0.0,12.0,6.0,0.0
 2024-01-03,22300469,Jalen Green,Rockets,Nets,1,G,31.0,14.0,8.0,4.0,3.0,9.0,0.0,0.0,4.0,15.0,2.0,0.0
 2024-01-05,22300485,Jalen Green,Rockets,Timberwolves,1,G,30.0,20.0,5.0,2.0,4.0,8.0,0.0,0.0,2.0,16.0,4.0,1.0
@@ -34572,7 +34572,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-28,22600458,Jalen Green,Pelicans,Raptors,0,G,27.2,14.0,1.0,1.0,1.0,2.0,1.0,0.0,2.0,9.0,5.0,0.0
 2026-12-30,22600471,Jalen Green,Pelicans,Pistons,0,G,28.2,19.0,2.0,1.0,2.0,5.0,0.0,0.0,0.0,14.0,3.0,0.0
 2026-12-31,22600483,Jalen Green,Pelicans,Lakers,1,G,38.6,24.0,2.0,0.0,3.0,5.0,0.0,1.0,7.0,12.0,6.0,0.0
-2023-12-31,22300446,Jalen Hood-Schifino,Lakers,Pelicans,0,G,4.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0
 2024-01-03,22300475,Jalen Hood-Schifino,Lakers,Heat,1,G,6.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,1.0
 2024-01-11,22300531,Jalen Hood-Schifino,Lakers,Suns,1,G,5.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0
 2024-01-19,22300591,Jalen Hood-Schifino,Lakers,Nets,1,G,2.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0
@@ -34599,7 +34598,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-04-07,22401145,Jalen Hood-Schifino,76ers,Heat,0,G,20.0,0.0,2.0,1.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
 2025-04-11,22401173,Jalen Hood-Schifino,76ers,Hawks,1,G,32.1,7.0,5.0,6.0,1.0,2.0,0.0,0.0,0.0,11.0,0.0,0.0
 2025-04-13,22401191,Jalen Hood-Schifino,76ers,Bulls,1,G,27.0,7.0,2.0,3.0,1.0,4.0,0.0,0.0,2.0,9.0,2.0,1.0
-2023-12-31,22300445,Jalen Johnson,Hawks,Wizards,0,F,36.0,24.0,13.0,4.0,2.0,4.0,0.0,0.0,1.0,12.0,5.0,0.0
 2024-01-03,22300467,Jalen Johnson,Hawks,Thunder,1,F,28.0,28.0,7.0,3.0,2.0,4.0,4.0,0.0,1.0,18.0,4.0,1.0
 2024-01-05,22300480,Jalen Johnson,Hawks,Pacers,0,F,29.0,12.0,8.0,3.0,1.0,4.0,1.0,0.0,0.0,11.0,1.0,1.0
 2024-01-07,22300499,Jalen Johnson,Hawks,Magic,0,F,40.0,12.0,11.0,4.0,0.0,4.0,0.0,1.0,3.0,12.0,0.0,1.0
@@ -34942,6 +34940,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Jalen Pickett,Clippers,76ers,1,G,21.2,6.0,3.0,3.0,0.0,3.0,0.0,0.0,0.0,7.0,0.0,0.0
 2026-12-29,22600464,Jalen Pickett,Clippers,Pacers,0,G,15.4,7.0,3.0,6.0,1.0,5.0,0.0,0.0,0.0,7.0,0.0,1.0
 2026-12-31,22600479,Jalen Pickett,Clippers,Cavaliers,0,G,12.3,8.0,0.0,3.0,2.0,2.0,0.0,0.0,0.0,2.0,2.0,0.0
+2027-01-01,22600488,Jalen Pickett,Clippers,Raptors,0,G,11.8,11.0,0.0,0.0,3.0,4.0,0.0,0.0,0.0,6.0,0.0,0.0
 2024-03-12,22300945,Jalen Slawson,Kings,Bucks,1,F,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-03-20,22300999,Jalen Slawson,Kings,Raptors,0,F,8.0,2.0,2.0,0.0,0.0,1.0,1.0,0.0,0.0,2.0,0.0,1.0
 2024-03-26,22301047,Jalen Slawson,Kings,Mavericks,1,F,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -35180,7 +35179,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-14,22600359,Jalen Smith,Bulls,Heat,1,F-C,28.6,4.0,7.0,3.0,1.0,8.0,2.0,0.0,1.0,9.0,2.0,1.0
 2026-12-16,22600375,Jalen Smith,Bulls,Jazz,1,F-C,23.7,12.0,8.0,4.0,2.0,7.0,1.0,1.0,2.0,10.0,2.0,1.0
 2026-12-18,22600395,Jalen Smith,Bulls,Spurs,0,F-C,28.0,13.0,5.0,0.0,1.0,3.0,0.0,1.0,1.0,9.0,2.0,3.0
-2023-12-31,22300450,Jalen Suggs,Magic,Suns,0,G,28.0,4.0,4.0,3.0,1.0,7.0,0.0,1.0,1.0,10.0,2.0,0.0
 2024-01-02,22300463,Jalen Suggs,Magic,Warriors,0,G,31.0,10.0,2.0,3.0,3.0,7.0,0.0,0.0,4.0,14.0,2.0,1.0
 2024-01-03,22300476,Jalen Suggs,Magic,Kings,0,G,39.0,24.0,3.0,4.0,6.0,12.0,2.0,2.0,4.0,18.0,2.0,1.0
 2024-01-05,22300488,Jalen Suggs,Magic,Nuggets,0,G,33.0,27.0,4.0,1.0,7.0,9.0,0.0,1.0,2.0,15.0,4.0,2.0
@@ -35361,7 +35359,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Jalen Suggs,Magic,Bucks,1,G,31.4,9.0,2.0,3.0,1.0,6.0,3.0,1.0,3.0,9.0,0.0,0.0
 2026-12-29,22600463,Jalen Suggs,Magic,Hornets,0,G,32.0,10.0,3.0,3.0,0.0,3.0,3.0,0.0,2.0,11.0,4.0,0.0
 2026-12-31,22600480,Jalen Suggs,Magic,Pacers,0,G,25.8,8.0,4.0,13.0,1.0,4.0,1.0,0.0,4.0,7.0,4.0,0.0
-2023-12-31,22300447,Jalen Williams,Thunder,Nets,1,G-F,28.0,17.0,3.0,5.0,1.0,3.0,0.0,1.0,3.0,14.0,4.0,0.0
+2027-01-01,22600487,Jalen Suggs,Magic,Pistons,0,G,23.9,12.0,4.0,6.0,2.0,4.0,0.0,0.0,2.0,9.0,4.0,2.0
 2024-01-02,22300462,Jalen Williams,Thunder,Celtics,1,G-F,31.0,16.0,1.0,1.0,2.0,2.0,3.0,2.0,5.0,9.0,2.0,0.0
 2024-01-03,22300467,Jalen Williams,Thunder,Hawks,0,G-F,34.0,21.0,3.0,6.0,1.0,1.0,4.0,0.0,2.0,12.0,5.0,1.0
 2024-01-05,22300481,Jalen Williams,Thunder,Nets,0,G-F,35.0,20.0,5.0,5.0,2.0,4.0,0.0,1.0,3.0,11.0,3.0,0.0
@@ -35845,6 +35843,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Jamal Cain,Magic,Bucks,1,F,16.2,4.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,4.0,1.0
 2026-12-29,22600463,Jamal Cain,Magic,Hornets,0,F,24.0,9.0,5.0,1.0,0.0,1.0,0.0,0.0,2.0,5.0,2.0,3.0
 2026-12-31,22600480,Jamal Cain,Magic,Pacers,0,F,25.4,16.0,5.0,2.0,2.0,8.0,1.0,0.0,1.0,14.0,3.0,1.0
+2027-01-01,22600487,Jamal Cain,Magic,Pistons,0,F,13.1,4.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,1.0
 2024-01-01,22300455,Jamal Murray,Nuggets,Hornets,1,G,26.0,25.0,3.0,7.0,5.0,9.0,2.0,1.0,2.0,16.0,7.0,0.0
 2024-01-04,22300478,Jamal Murray,Nuggets,Warriors,0,G,32.0,25.0,2.0,6.0,1.0,6.0,2.0,0.0,0.0,16.0,9.0,0.0
 2024-01-05,22300488,Jamal Murray,Nuggets,Magic,1,G,33.0,20.0,7.0,9.0,0.0,6.0,1.0,0.0,3.0,23.0,2.0,1.0
@@ -36285,6 +36284,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600442,Jamal Shead,Raptors,Magic,0,G,17.0,0.0,2.0,4.0,0.0,1.0,1.0,0.0,3.0,3.0,0.0,1.0
 2026-12-28,22600458,Jamal Shead,Raptors,Pelicans,1,G,25.2,2.0,3.0,5.0,0.0,3.0,2.0,0.0,3.0,6.0,2.0,0.0
 2026-12-30,22600472,Jamal Shead,Raptors,Wizards,1,G,34.4,17.0,5.0,10.0,1.0,4.0,0.0,0.0,3.0,14.0,2.0,2.0
+2027-01-01,22600488,Jamal Shead,Raptors,Clippers,1,G,19.2,2.0,2.0,7.0,0.0,2.0,2.0,0.0,1.0,4.0,2.0,0.0
 2024-04-09,22301151,Jamaree Bouyea,Spurs,Grizzlies,0,G,3.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-04-10,22301163,Jamaree Bouyea,Spurs,Thunder,0,G,12.0,2.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0
 2024-04-14,22301197,Jamaree Bouyea,Spurs,Pistons,1,G,22.0,5.0,8.0,2.0,1.0,1.0,0.0,0.0,1.0,4.0,0.0,1.0
@@ -36926,6 +36926,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-22,22600420,Jamison Battle,Raptors,Wizards,0,F,24.3,11.0,3.0,0.0,3.0,7.0,1.0,0.0,0.0,9.0,0.0,1.0
 2026-12-28,22600458,Jamison Battle,Raptors,Pelicans,1,F,21.5,5.0,5.0,0.0,1.0,3.0,0.0,0.0,0.0,6.0,0.0,1.0
 2026-12-30,22600472,Jamison Battle,Raptors,Wizards,1,F,14.2,8.0,5.0,1.0,2.0,4.0,1.0,0.0,0.0,6.0,0.0,0.0
+2027-01-01,22600488,Jamison Battle,Raptors,Clippers,1,F,24.0,9.0,6.0,1.0,1.0,5.0,0.0,0.0,2.0,10.0,0.0,2.0
 2024-01-03,22300466,Jarace Walker,Pacers,Bucks,1,F,1.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0
 2024-01-05,22300480,Jarace Walker,Pacers,Hawks,1,F,12.0,8.0,1.0,1.0,2.0,3.0,0.0,0.0,1.0,6.0,0.0,1.0
 2024-01-06,22300493,Jarace Walker,Pacers,Celtics,1,F,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -37394,7 +37395,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-04-04,22401121,Jared Rhoden,Raptors,Pistons,1,G,16.3,6.0,5.0,2.0,0.0,3.0,1.0,0.0,0.0,5.0,2.0,2.0
 2025-04-06,22401134,Jared Rhoden,Raptors,Nets,0,G,17.2,10.0,0.0,1.0,0.0,2.0,2.0,0.0,1.0,7.0,0.0,0.0
 2025-04-09,22401158,Jared Rhoden,Raptors,Hornets,1,G,29.5,23.0,7.0,4.0,3.0,5.0,0.0,0.0,1.0,12.0,4.0,1.0
-2023-12-31,22300449,Jaren Jackson Jr.,Grizzlies,Kings,1,F-C,28.0,18.0,3.0,1.0,1.0,4.0,1.0,0.0,0.0,14.0,6.0,0.0
 2024-01-02,22300460,Jaren Jackson Jr.,Grizzlies,Spurs,1,F-C,32.0,10.0,7.0,1.0,1.0,4.0,3.0,4.0,1.0,14.0,4.0,1.0
 2024-01-03,22300470,Jaren Jackson Jr.,Grizzlies,Raptors,1,F-C,36.0,24.0,4.0,0.0,4.0,8.0,1.0,4.0,3.0,18.0,6.0,1.0
 2024-01-05,22300491,Jaren Jackson Jr.,Grizzlies,Lakers,0,F-C,29.0,31.0,9.0,1.0,5.0,6.0,0.0,3.0,3.0,14.0,4.0,0.0
@@ -37569,6 +37569,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600440,Jaren Jackson Jr.,Jazz,Pacers,1,F-C,21.6,15.0,4.0,1.0,2.0,3.0,0.0,0.0,0.0,10.0,5.0,0.0
 2026-12-27,22600451,Jaren Jackson Jr.,Jazz,Kings,0,F-C,21.1,7.0,7.0,5.0,1.0,3.0,1.0,1.0,0.0,10.0,0.0,1.0
 2026-12-30,22600475,Jaren Jackson Jr.,Jazz,Knicks,1,F-C,20.4,8.0,4.0,2.0,0.0,3.0,1.0,0.0,1.0,11.0,2.0,1.0
+2027-01-01,22600491,Jaren Jackson Jr.,Jazz,Celtics,1,F-C,19.8,10.0,1.0,2.0,0.0,1.0,1.0,1.0,1.0,7.0,7.0,1.0
 2026-11-11,22600223,Jaron Pierre Jr.,Pelicans,Nets,1,G,6.6,4.0,4.0,0.0,1.0,3.0,0.0,0.0,0.0,6.0,2.0,4.0
 2026-11-13,22600038,Jaron Pierre Jr.,Pelicans,Grizzlies,1,G,4.2,0.0,0.0,0.0,0.0,1.0,1.0,0.0,2.0,1.0,0.0,0.0
 2026-11-14,22600231,Jaron Pierre Jr.,Pelicans,Nuggets,1,G,23.3,13.0,2.0,0.0,2.0,5.0,1.0,1.0,0.0,11.0,2.0,1.0
@@ -37576,7 +37577,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-11-18,22600264,Jaron Pierre Jr.,Pelicans,Pistons,1,G,17.2,7.0,1.0,1.0,1.0,3.0,0.0,0.0,0.0,9.0,0.0,1.0
 2026-11-20,22600048,Jaron Pierre Jr.,Pelicans,Thunder,0,G,3.9,3.0,2.0,0.0,1.0,2.0,0.0,0.0,0.0,3.0,0.0,0.0
 2026-11-21,22600278,Jaron Pierre Jr.,Pelicans,Spurs,0,G,24.8,6.0,5.0,0.0,2.0,5.0,0.0,0.0,1.0,7.0,0.0,1.0
-2023-12-31,22300446,Jarred Vanderbilt,Lakers,Pelicans,0,F,20.0,4.0,2.0,0.0,0.0,1.0,1.0,0.0,1.0,4.0,0.0,0.0
 2024-01-03,22300475,Jarred Vanderbilt,Lakers,Heat,1,F,15.0,4.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,3.0,0.0,0.0
 2024-01-05,22300491,Jarred Vanderbilt,Lakers,Grizzlies,1,F,16.0,0.0,5.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0
 2024-01-07,22300505,Jarred Vanderbilt,Lakers,Clippers,1,F,20.0,2.0,4.0,4.0,0.0,1.0,1.0,0.0,1.0,3.0,0.0,2.0
@@ -38056,6 +38056,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-21,22600412,Jase Richardson,Magic,Kings,1,G,12.0,3.0,0.0,3.0,1.0,2.0,2.0,0.0,1.0,3.0,0.0,0.0
 2026-12-29,22600463,Jase Richardson,Magic,Hornets,0,G,3.7,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0
 2026-12-31,22600480,Jase Richardson,Magic,Pacers,0,G,8.4,10.0,2.0,3.0,0.0,0.0,1.0,0.0,0.0,5.0,2.0,1.0
+2027-01-01,22600487,Jase Richardson,Magic,Pistons,0,G,1.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-02-08,22300739,Jason Preston,Jazz,Suns,0,G,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0
 2024-03-15,22300966,Jason Preston,Jazz,Hawks,1,G,12.0,2.0,2.0,2.0,0.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0
 2024-03-16,22300974,Jason Preston,Jazz,Timberwolves,1,G,12.0,2.0,4.0,5.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,1.0
@@ -38378,7 +38379,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600443,Javonte Green,Pistons,Bulls,0,G,6.8,3.0,0.0,0.0,0.0,2.0,0.0,1.0,0.0,3.0,1.0,0.0
 2026-12-27,22600452,Javonte Green,Pistons,Trail Blazers,1,G,5.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0
 2026-12-30,22600471,Javonte Green,Pistons,Pelicans,1,G,7.3,6.0,0.0,0.0,2.0,3.0,0.0,0.0,0.0,4.0,0.0,0.0
-2023-12-31,22300446,Jaxson Hayes,Lakers,Pelicans,0,F-C,9.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+2027-01-01,22600487,Javonte Green,Pistons,Magic,1,G,6.8,3.0,2.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-11,22300531,Jaxson Hayes,Lakers,Suns,1,F-C,13.0,6.0,2.0,1.0,0.0,0.0,0.0,2.0,2.0,3.0,0.0,1.0
 2024-01-17,22300577,Jaxson Hayes,Lakers,Mavericks,1,F-C,4.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0
 2024-01-19,22300591,Jaxson Hayes,Lakers,Nets,1,F-C,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -38777,7 +38778,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600454,Jay Huff,Pacers,Nuggets,0,C,22.8,21.0,3.0,1.0,3.0,7.0,1.0,1.0,1.0,13.0,0.0,2.0
 2026-12-29,22600464,Jay Huff,Pacers,Clippers,1,C,3.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-31,22600480,Jay Huff,Pacers,Magic,1,C,10.4,3.0,1.0,1.0,1.0,2.0,0.0,1.0,1.0,2.0,0.0,0.0
-2023-12-31,22300448,Jaylen Brown,Celtics,Spurs,0,G-F,26.0,24.0,6.0,3.0,2.0,2.0,2.0,0.0,2.0,13.0,6.0,1.0
 2024-01-02,22300462,Jaylen Brown,Celtics,Thunder,0,G-F,37.0,15.0,6.0,3.0,0.0,8.0,0.0,0.0,4.0,18.0,8.0,2.0
 2024-01-05,22300479,Jaylen Brown,Celtics,Jazz,1,G-F,26.0,13.0,3.0,5.0,2.0,4.0,1.0,1.0,3.0,12.0,2.0,0.0
 2024-01-06,22300493,Jaylen Brown,Celtics,Pacers,0,G-F,35.0,31.0,4.0,1.0,1.0,4.0,0.0,1.0,3.0,20.0,8.0,1.0
@@ -39011,6 +39011,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600012,Jaylen Brown,76ers,Lakers,0,G-F,26.4,12.0,3.0,3.0,0.0,2.0,1.0,0.0,2.0,11.0,5.0,2.0
 2026-12-27,22600456,Jaylen Brown,76ers,Clippers,0,G-F,31.2,12.0,8.0,1.0,0.0,2.0,2.0,0.0,2.0,13.0,4.0,0.0
 2026-12-30,22600474,Jaylen Brown,76ers,Suns,0,G-F,36.5,36.0,6.0,3.0,3.0,7.0,3.0,1.0,3.0,21.0,8.0,1.0
+2027-01-01,22600489,Jaylen Brown,76ers,Bucks,0,G-F,39.0,30.0,4.0,3.0,4.0,6.0,1.0,0.0,2.0,22.0,1.0,2.0
 2025-01-09,22400519,Jaylen Clark,Timberwolves,Magic,0,G,3.1,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2025-01-13,22400548,Jaylen Clark,Timberwolves,Wizards,0,G,1.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2025-01-17,22400578,Jaylen Clark,Timberwolves,Knicks,0,G,1.1,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
@@ -39371,7 +39372,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-11-23,22600292,Jaylin Sellers,Bulls,Cavaliers,1,G,21.8,9.0,2.0,4.0,1.0,2.0,2.0,0.0,0.0,6.0,0.0,1.0
 2026-12-07,22601214,Jaylin Sellers,Bulls,Nets,1,G,26.3,13.0,0.0,3.0,3.0,7.0,3.0,0.0,0.0,11.0,2.0,0.0
 2026-12-23,22600428,Jaylin Sellers,Bulls,Heat,0,G,20.8,11.0,2.0,3.0,2.0,5.0,4.0,0.0,1.0,8.0,2.0,1.0
-2023-12-31,22300447,Jaylin Williams,Thunder,Nets,1,F,6.0,3.0,3.0,2.0,0.0,1.0,0.0,1.0,0.0,3.0,1.0,1.0
 2024-01-02,22300462,Jaylin Williams,Thunder,Celtics,1,F,8.0,5.0,2.0,1.0,1.0,3.0,0.0,1.0,0.0,4.0,0.0,0.0
 2024-01-03,22300467,Jaylin Williams,Thunder,Hawks,0,F,15.0,3.0,3.0,2.0,1.0,2.0,2.0,0.0,0.0,2.0,0.0,0.0
 2024-01-05,22300481,Jaylin Williams,Thunder,Nets,0,F,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -39756,7 +39756,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600426,Jayson Kent,Trail Blazers,Celtics,0,F,15.7,0.0,2.0,1.0,0.0,4.0,0.0,0.0,1.0,5.0,0.0,1.0
 2026-12-26,22600438,Jayson Kent,Trail Blazers,Wizards,0,F,13.8,3.0,1.0,0.0,1.0,2.0,1.0,0.0,0.0,3.0,0.0,1.0
 2026-12-27,22600452,Jayson Kent,Trail Blazers,Pistons,0,F,8.2,0.0,3.0,0.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,1.0
-2023-12-31,22300448,Jayson Tatum,Celtics,Spurs,0,G-F,30.0,25.0,6.0,2.0,5.0,10.0,0.0,2.0,3.0,17.0,0.0,1.0
 2024-01-02,22300462,Jayson Tatum,Celtics,Thunder,0,G-F,37.0,30.0,13.0,8.0,2.0,5.0,1.0,0.0,4.0,21.0,10.0,5.0
 2024-01-05,22300479,Jayson Tatum,Celtics,Jazz,1,G-F,24.0,30.0,9.0,5.0,5.0,8.0,1.0,1.0,1.0,12.0,14.0,0.0
 2024-01-06,22300493,Jayson Tatum,Celtics,Pacers,0,G-F,37.0,38.0,13.0,6.0,8.0,13.0,1.0,0.0,4.0,23.0,4.0,1.0
@@ -40531,7 +40530,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-01-19,22500016,Jeremiah Robinson-Earl,Mavericks,Knicks,0,F,14.1,4.0,3.0,1.0,0.0,2.0,0.0,0.0,0.0,4.0,2.0,1.0
 2026-01-22,22500630,Jeremiah Robinson-Earl,Mavericks,Warriors,1,F,2.3,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-01-24,22500648,Jeremiah Robinson-Earl,Mavericks,Lakers,1,F,3.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
-2023-12-31,22300448,Jeremy Sochan,Spurs,Celtics,1,F,24.0,9.0,3.0,5.0,1.0,4.0,0.0,0.0,1.0,11.0,0.0,0.0
 2024-01-02,22300460,Jeremy Sochan,Spurs,Grizzlies,0,F,27.0,12.0,2.0,1.0,1.0,2.0,0.0,2.0,1.0,6.0,4.0,0.0
 2024-01-04,22300477,Jeremy Sochan,Spurs,Bucks,1,F,32.0,9.0,8.0,5.0,1.0,5.0,2.0,1.0,1.0,11.0,2.0,2.0
 2024-01-07,22300497,Jeremy Sochan,Spurs,Cavaliers,0,F,27.0,11.0,5.0,4.0,2.0,5.0,0.0,0.0,1.0,9.0,1.0,1.0
@@ -40859,6 +40857,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Jericho Sims,Bucks,Magic,0,C,16.4,5.0,1.0,1.0,0.0,0.0,0.0,0.0,2.0,2.0,2.0,0.0
 2026-12-29,22600467,Jericho Sims,Bucks,Thunder,0,C,12.0,0.0,2.0,3.0,0.0,0.0,1.0,0.0,3.0,0.0,0.0,1.0
 2026-12-31,22600478,Jericho Sims,Bucks,Hawks,0,C,7.2,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+2027-01-01,22600489,Jericho Sims,Bucks,76ers,1,C,14.6,0.0,4.0,2.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,2.0
 2024-01-26,22300635,Jermaine Samuels Jr.,Rockets,Hornets,0,F,5.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
 2024-02-02,22300692,Jermaine Samuels Jr.,Rockets,Raptors,1,F,3.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-02-04,22300709,Jermaine Samuels Jr.,Rockets,Timberwolves,0,F,4.0,4.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0
@@ -41181,6 +41180,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Jevon Carter,Magic,Bucks,1,G,11.3,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2026-12-29,22600463,Jevon Carter,Magic,Hornets,0,G,3.7,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-31,22600480,Jevon Carter,Magic,Pacers,0,G,14.8,3.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
+2027-01-01,22600487,Jevon Carter,Magic,Pistons,0,G,8.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-15,22300562,Jimmy Butler,Heat,Nets,0,F,40.0,31.0,5.0,4.0,0.0,0.0,2.0,0.0,1.0,12.0,16.0,2.0
 2024-01-17,22300574,Jimmy Butler,Heat,Raptors,0,F,30.0,16.0,5.0,5.0,0.0,0.0,2.0,0.0,1.0,11.0,5.0,2.0
 2024-01-19,22300587,Jimmy Butler,Heat,Hawks,1,F,36.0,25.0,5.0,6.0,0.0,0.0,2.0,0.0,4.0,10.0,10.0,4.0
@@ -41771,6 +41771,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-17,22600382,Joel Embiid,76ers,Mavericks,1,F-C,31.1,30.0,3.0,1.0,1.0,5.0,3.0,0.0,3.0,19.0,8.0,1.0
 2026-12-27,22600456,Joel Embiid,76ers,Clippers,0,F-C,31.2,16.0,10.0,4.0,1.0,4.0,0.0,0.0,5.0,14.0,6.0,1.0
 2026-12-29,22600469,Joel Embiid,76ers,Kings,0,F-C,28.0,18.0,11.0,1.0,0.0,1.0,0.0,1.0,0.0,12.0,8.0,2.0
+2027-01-01,22600489,Joel Embiid,76ers,Bucks,0,F-C,33.8,26.0,8.0,1.0,0.0,2.0,0.0,0.0,0.0,14.0,10.0,3.0
 2024-01-01,22300457,John Collins,Jazz,Mavericks,1,F-C,17.0,15.0,5.0,1.0,0.0,5.0,1.0,0.0,0.0,13.0,1.0,0.0
 2024-01-03,22300474,John Collins,Jazz,Pistons,1,F-C,23.0,17.0,4.0,3.0,2.0,6.0,0.0,0.0,2.0,13.0,2.0,4.0
 2024-01-05,22300479,John Collins,Jazz,Celtics,0,F-C,21.0,12.0,11.0,2.0,0.0,1.0,0.0,1.0,2.0,8.0,3.0,0.0
@@ -41951,7 +41952,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-22,22600421,John Collins,Pistons,Thunder,0,F-C,31.4,17.0,5.0,0.0,3.0,6.0,0.0,2.0,5.0,10.0,2.0,2.0
 2026-12-23,22600423,John Collins,Pistons,Hawks,0,F-C,21.2,11.0,1.0,2.0,2.0,4.0,0.0,2.0,0.0,8.0,2.0,1.0
 2026-12-26,22600443,John Collins,Pistons,Bulls,0,F-C,0.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
-2023-12-31,22300449,John Konchar,Grizzlies,Kings,1,G,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-03,22300470,John Konchar,Grizzlies,Raptors,1,G,8.0,0.0,2.0,1.0,0.0,0.0,2.0,1.0,1.0,2.0,0.0,0.0
 2024-01-07,22300503,John Konchar,Grizzlies,Suns,0,G,3.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-09,22300515,John Konchar,Grizzlies,Mavericks,0,G,25.0,4.0,7.0,3.0,0.0,2.0,0.0,1.0,0.0,3.0,2.0,3.0
@@ -42121,6 +42121,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600438,John Ukomadu,Wizards,Trail Blazers,1,F,17.2,7.0,6.0,1.0,0.0,2.0,1.0,2.0,1.0,4.0,4.0,3.0
 2026-12-27,22600447,John Ukomadu,Wizards,Cavaliers,0,F,14.2,8.0,9.0,1.0,2.0,3.0,3.0,0.0,2.0,6.0,0.0,2.0
 2026-12-30,22600472,John Ukomadu,Wizards,Raptors,0,F,26.2,6.0,2.0,2.0,1.0,4.0,2.0,1.0,0.0,7.0,2.0,1.0
+2027-01-01,22600486,John Ukomadu,Wizards,Spurs,1,F,20.8,11.0,5.0,0.0,3.0,8.0,0.0,0.0,1.0,8.0,2.0,1.0
 2025-11-02,22500149,Johni Broome,76ers,Nets,0,F,4.4,4.0,2.0,1.0,0.0,1.0,0.0,0.0,0.0,5.0,0.0,2.0
 2025-11-05,22500171,Johni Broome,76ers,Cavaliers,0,F,1.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2025-11-23,22500275,Johni Broome,76ers,Heat,1,F,0.5,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -42420,7 +42421,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-02-04,22500727,Johnny Juzang,Timberwolves,Raptors,0,G,2.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0
 2026-02-06,22500744,Johnny Juzang,Timberwolves,Pelicans,1,G,10.1,3.0,1.0,0.0,1.0,2.0,0.0,1.0,0.0,2.0,0.0,0.0
 2026-11-23,22600295,Jonas Aidoo,Jazz,Lakers,0,C,1.5,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300446,Jonas Valanciunas,Pelicans,Lakers,1,C,24.0,13.0,8.0,1.0,0.0,0.0,1.0,1.0,0.0,7.0,5.0,2.0
+2027-01-01,22600491,Jonas Aidoo,Jazz,Celtics,1,C,1.5,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-02,22300461,Jonas Valanciunas,Pelicans,Nets,1,C,19.0,11.0,12.0,0.0,1.0,1.0,1.0,1.0,1.0,5.0,0.0,3.0
 2024-01-03,22300471,Jonas Valanciunas,Pelicans,Timberwolves,0,C,20.0,4.0,7.0,3.0,0.0,2.0,0.0,0.0,1.0,5.0,0.0,1.0
 2024-01-05,22300486,Jonas Valanciunas,Pelicans,Clippers,1,C,22.0,13.0,11.0,1.0,1.0,1.0,0.0,1.0,3.0,12.0,0.0,4.0
@@ -43446,7 +43447,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-28,22600460,Jordan Goodwin,Suns,Warriors,1,G,22.8,1.0,5.0,3.0,0.0,4.0,3.0,2.0,0.0,4.0,2.0,1.0
 2026-12-30,22600474,Jordan Goodwin,Suns,76ers,1,G,27.2,3.0,7.0,1.0,1.0,5.0,2.0,0.0,1.0,7.0,0.0,0.0
 2026-12-31,22600485,Jordan Goodwin,Suns,Knicks,1,G,24.7,14.0,4.0,3.0,2.0,6.0,2.0,0.0,0.0,11.0,0.0,1.0
-2023-12-31,22300446,Jordan Hawkins,Pelicans,Lakers,1,G,7.0,1.0,2.0,1.0,0.0,1.0,0.0,0.0,0.0,1.0,1.0,0.0
 2024-01-02,22300461,Jordan Hawkins,Pelicans,Nets,1,G,26.0,11.0,0.0,1.0,2.0,8.0,0.0,2.0,0.0,13.0,4.0,0.0
 2024-01-03,22300471,Jordan Hawkins,Pelicans,Timberwolves,0,G,2.0,2.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-01-05,22300486,Jordan Hawkins,Pelicans,Clippers,1,G,6.0,13.0,1.0,0.0,3.0,3.0,0.0,0.0,0.0,7.0,2.0,0.0
@@ -43789,6 +43789,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-21,22600417,Jordan McLaughlin,Spurs,Bucks,1,G,14.0,4.0,1.0,1.0,1.0,1.0,0.0,1.0,4.0,1.0,2.0,0.0
 2026-12-23,22600427,Jordan McLaughlin,Spurs,Nets,0,G,3.6,0.0,0.0,2.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
 2026-12-29,22600466,Jordan McLaughlin,Spurs,Grizzlies,0,G,8.5,0.0,2.0,2.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0
+2027-01-01,22600486,Jordan McLaughlin,Spurs,Wizards,0,G,19.0,4.0,4.0,4.0,0.0,1.0,1.0,0.0,2.0,4.0,0.0,1.0
 2024-01-12,22300537,Jordan Miller,Clippers,Grizzlies,0,G,4.0,2.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,2.0
 2024-02-12,22300770,Jordan Miller,Clippers,Timberwolves,1,G,4.0,4.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0
 2024-03-12,22300944,Jordan Miller,Clippers,Timberwolves,1,G,4.0,2.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,1.0
@@ -43935,7 +43936,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-04-10,22301160,Jordan Nwora,Raptors,Nets,0,F,18.0,11.0,4.0,2.0,2.0,5.0,0.0,1.0,0.0,10.0,2.0,1.0
 2024-04-12,22301176,Jordan Nwora,Raptors,Heat,0,F,3.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2024-04-14,22301189,Jordan Nwora,Raptors,Heat,0,F,20.0,14.0,11.0,1.0,2.0,4.0,0.0,0.0,2.0,10.0,0.0,2.0
-2023-12-31,22300445,Jordan Poole,Wizards,Hawks,1,G,28.0,13.0,3.0,6.0,1.0,7.0,0.0,1.0,0.0,14.0,0.0,0.0
 2024-01-03,22300465,Jordan Poole,Wizards,Cavaliers,0,G,22.0,8.0,3.0,2.0,2.0,4.0,0.0,0.0,1.0,11.0,0.0,3.0
 2024-01-05,22300482,Jordan Poole,Wizards,Cavaliers,0,G,23.0,2.0,0.0,1.0,0.0,2.0,0.0,1.0,0.0,4.0,2.0,0.0
 2024-01-06,22300494,Jordan Poole,Wizards,Knicks,1,G,29.0,10.0,3.0,4.0,1.0,5.0,2.0,0.0,2.0,10.0,2.0,0.0
@@ -44294,7 +44294,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600011,Jordan Walsh,Celtics,Heat,1,G,19.4,10.0,7.0,1.0,2.0,5.0,1.0,1.0,0.0,7.0,4.0,4.0
 2026-12-28,22600459,Jordan Walsh,Celtics,Cavaliers,1,G,18.0,8.0,3.0,1.0,2.0,5.0,0.0,1.0,0.0,6.0,0.0,0.0
 2026-12-30,22600473,Jordan Walsh,Celtics,Bulls,0,G,7.1,2.0,4.0,0.0,0.0,1.0,1.0,0.0,0.0,2.0,0.0,3.0
-2023-12-31,22300446,Jose Alvarado,Pelicans,Lakers,1,G,20.0,8.0,3.0,1.0,2.0,5.0,4.0,2.0,1.0,8.0,0.0,0.0
+2027-01-01,22600491,Jordan Walsh,Celtics,Jazz,0,G,17.4,12.0,3.0,0.0,2.0,4.0,0.0,0.0,0.0,9.0,0.0,1.0
 2024-01-02,22300461,Jose Alvarado,Pelicans,Nets,1,G,21.0,13.0,3.0,2.0,3.0,6.0,2.0,0.0,1.0,9.0,3.0,1.0
 2024-01-03,22300471,Jose Alvarado,Pelicans,Timberwolves,0,G,27.0,8.0,3.0,3.0,2.0,6.0,0.0,1.0,1.0,8.0,0.0,1.0
 2024-01-05,22300486,Jose Alvarado,Pelicans,Clippers,1,G,18.0,2.0,1.0,2.0,0.0,2.0,0.0,1.0,0.0,7.0,0.0,0.0
@@ -44536,7 +44536,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600433,Josh Dix,Thunder,Pelicans,0,G,11.4,0.0,0.0,1.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
 2026-12-27,22600446,Josh Dix,Thunder,Rockets,0,G,26.0,8.0,6.0,1.0,2.0,3.0,1.0,0.0,0.0,6.0,0.0,1.0
 2026-12-29,22600467,Josh Dix,Thunder,Bucks,1,G,4.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300447,Josh Giddey,Thunder,Nets,1,G,26.0,20.0,6.0,5.0,4.0,8.0,0.0,0.0,2.0,16.0,0.0,1.0
 2024-01-02,22300462,Josh Giddey,Thunder,Celtics,1,G,26.0,23.0,8.0,6.0,4.0,7.0,0.0,0.0,3.0,14.0,3.0,1.0
 2024-01-03,22300467,Josh Giddey,Thunder,Hawks,0,G,22.0,9.0,3.0,4.0,2.0,3.0,1.0,0.0,2.0,7.0,2.0,2.0
 2024-01-05,22300481,Josh Giddey,Thunder,Nets,0,G,23.0,13.0,8.0,5.0,0.0,1.0,1.0,1.0,2.0,9.0,4.0,0.0
@@ -45372,7 +45371,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-07,22501153,Josh Oduro,Pelicans,Jazz,1,C,26.3,9.0,5.0,1.0,0.0,0.0,0.0,0.0,1.0,7.0,2.0,2.0
 2026-04-10,22501174,Josh Oduro,Pelicans,Celtics,0,C,23.6,12.0,12.0,1.0,0.0,2.0,0.0,0.0,0.0,8.0,3.0,6.0
 2026-04-12,22501195,Josh Oduro,Pelicans,Timberwolves,0,C,31.2,4.0,6.0,2.0,0.0,0.0,0.0,0.0,1.0,2.0,1.0,3.0
-2023-12-31,22300450,Josh Okogie,Suns,Magic,1,G,7.0,0.0,2.0,2.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,1.0
 2024-01-01,22300456,Josh Okogie,Suns,Trail Blazers,1,G,18.0,3.0,2.0,3.0,0.0,0.0,0.0,1.0,1.0,2.0,2.0,0.0
 2024-01-03,22300473,Josh Okogie,Suns,Clippers,1,G,15.0,5.0,2.0,1.0,1.0,2.0,0.0,1.0,1.0,3.0,0.0,1.0
 2024-01-05,22300489,Josh Okogie,Suns,Heat,1,G,24.0,7.0,2.0,4.0,0.0,1.0,3.0,2.0,0.0,2.0,8.0,1.0
@@ -45568,6 +45566,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600440,Josh Okogie,Jazz,Pacers,1,G,14.5,3.0,5.0,1.0,1.0,5.0,0.0,1.0,0.0,5.0,0.0,1.0
 2026-12-27,22600451,Josh Okogie,Jazz,Kings,0,G,9.6,5.0,4.0,1.0,1.0,2.0,0.0,0.0,0.0,5.0,0.0,3.0
 2026-12-30,22600475,Josh Okogie,Jazz,Knicks,1,G,16.3,0.0,0.0,0.0,0.0,1.0,2.0,0.0,1.0,1.0,0.0,0.0
+2027-01-01,22600491,Josh Okogie,Jazz,Celtics,1,G,20.6,8.0,4.0,3.0,2.0,3.0,2.0,0.0,1.0,5.0,2.0,2.0
 2024-01-03,22300475,Josh Richardson,Heat,Lakers,0,G,20.0,10.0,1.0,1.0,2.0,3.0,0.0,1.0,0.0,7.0,0.0,0.0
 2024-01-05,22300489,Josh Richardson,Heat,Suns,0,G,28.0,10.0,8.0,7.0,1.0,6.0,2.0,0.0,0.0,9.0,5.0,1.0
 2024-01-08,22300509,Josh Richardson,Heat,Rockets,1,G,29.0,12.0,2.0,2.0,2.0,3.0,0.0,1.0,0.0,6.0,2.0,0.0
@@ -45819,7 +45818,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600438,Jrue Holiday,Trail Blazers,Wizards,0,G,28.9,13.0,4.0,4.0,2.0,5.0,5.0,0.0,3.0,9.0,5.0,1.0
 2026-12-27,22600452,Jrue Holiday,Trail Blazers,Pistons,0,G,29.5,15.0,2.0,4.0,3.0,7.0,1.0,1.0,4.0,9.0,2.0,0.0
 2026-12-29,22600468,Jrue Holiday,Trail Blazers,Nets,1,G,30.2,23.0,4.0,3.0,5.0,11.0,1.0,0.0,1.0,16.0,2.0,1.0
-2023-12-31,22300449,Juan Toscano-Anderson,Kings,Grizzlies,0,F,3.0,0.0,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-09,22300512,Juan Toscano-Anderson,Kings,Pistons,0,F,14.0,0.0,6.0,1.0,0.0,1.0,0.0,0.0,1.0,3.0,0.0,2.0
 2024-01-10,22300518,Juan Toscano-Anderson,Kings,Hornets,0,F,16.0,2.0,3.0,0.0,0.0,1.0,0.0,1.0,0.0,4.0,0.0,1.0
 2024-01-12,22300532,Juan Toscano-Anderson,Kings,76ers,0,F,2.0,3.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
@@ -45839,7 +45837,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-04-07,22301137,Jules Bernard,Wizards,Raptors,0,G,4.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-04-09,22301152,Jules Bernard,Wizards,Timberwolves,0,G,7.0,6.0,3.0,0.0,0.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0
 2024-04-14,22301186,Jules Bernard,Wizards,Celtics,0,G,24.0,13.0,6.0,3.0,2.0,4.0,1.0,0.0,2.0,10.0,1.0,2.0
-2023-12-31,22300448,Julian Champagnie,Spurs,Celtics,1,F,18.0,0.0,2.0,2.0,0.0,2.0,0.0,0.0,1.0,2.0,0.0,0.0
 2024-01-02,22300460,Julian Champagnie,Spurs,Grizzlies,0,F,22.0,12.0,4.0,2.0,3.0,6.0,1.0,0.0,1.0,6.0,3.0,0.0
 2024-01-04,22300477,Julian Champagnie,Spurs,Bucks,1,F,20.0,0.0,0.0,2.0,0.0,2.0,1.0,0.0,0.0,4.0,0.0,0.0
 2024-01-07,22300497,Julian Champagnie,Spurs,Cavaliers,0,F,15.0,2.0,2.0,1.0,0.0,2.0,1.0,0.0,1.0,2.0,2.0,0.0
@@ -46962,6 +46959,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600430,Justin Edwards,76ers,Rockets,1,F,7.0,5.0,2.0,1.0,1.0,2.0,0.0,0.0,0.0,3.0,0.0,0.0
 2026-12-25,22600012,Justin Edwards,76ers,Lakers,0,F,3.5,0.0,1.0,0.0,0.0,1.0,0.0,0.0,2.0,1.0,0.0,0.0
 2026-12-29,22600469,Justin Edwards,76ers,Kings,0,F,10.7,9.0,1.0,0.0,1.0,3.0,0.0,0.0,0.0,6.0,2.0,0.0
+2027-01-01,22600489,Justin Edwards,76ers,Bucks,0,F,8.9,2.0,2.0,1.0,0.0,1.0,0.0,0.0,1.0,2.0,0.0,1.0
 2024-01-05,22300488,Justin Holiday,Nuggets,Magic,1,G-F,10.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-07,22300502,Justin Holiday,Nuggets,Pistons,1,G-F,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-10,22300524,Justin Holiday,Nuggets,Jazz,0,G-F,12.0,3.0,0.0,1.0,1.0,3.0,1.0,0.0,0.0,3.0,0.0,0.0
@@ -47058,7 +47056,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-04-09,22401162,Justin Minaya,Trail Blazers,Jazz,0,F,6.2,0.0,1.0,1.0,0.0,1.0,1.0,0.0,0.0,2.0,0.0,0.0
 2025-04-11,22401183,Justin Minaya,Trail Blazers,Warriors,1,F,15.2,4.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,4.0,0.0,0.0
 2025-04-13,22401199,Justin Minaya,Trail Blazers,Lakers,1,F,18.3,5.0,3.0,2.0,1.0,3.0,1.0,0.0,2.0,5.0,0.0,3.0
-2023-12-31,22300450,Jusuf Nurkic,Suns,Magic,1,C,33.0,19.0,13.0,3.0,0.0,3.0,0.0,0.0,1.0,17.0,5.0,3.0
 2024-01-01,22300456,Jusuf Nurkic,Suns,Trail Blazers,1,C,25.0,18.0,7.0,5.0,1.0,2.0,1.0,2.0,2.0,8.0,6.0,1.0
 2024-01-03,22300473,Jusuf Nurkic,Suns,Clippers,1,C,24.0,9.0,6.0,1.0,0.0,1.0,1.0,0.0,1.0,5.0,3.0,1.0
 2024-01-05,22300489,Jusuf Nurkic,Suns,Heat,1,C,26.0,6.0,9.0,2.0,0.0,1.0,1.0,0.0,0.0,6.0,0.0,1.0
@@ -47826,6 +47823,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Kasparas Jakucionis,Bucks,Magic,0,G,26.5,16.0,4.0,6.0,1.0,5.0,5.0,0.0,2.0,11.0,3.0,1.0
 2026-12-29,22600467,Kasparas Jakucionis,Bucks,Thunder,0,G,17.4,13.0,3.0,2.0,2.0,4.0,0.0,0.0,0.0,7.0,3.0,1.0
 2026-12-31,22600478,Kasparas Jakucionis,Bucks,Hawks,0,G,20.0,9.0,4.0,1.0,2.0,7.0,0.0,0.0,0.0,10.0,2.0,0.0
+2027-01-01,22600489,Kasparas Jakucionis,Bucks,76ers,1,G,18.9,9.0,3.0,2.0,1.0,4.0,0.0,0.0,2.0,6.0,6.0,1.0
 2024-01-01,22300458,Kawhi Leonard,Clippers,Heat,1,F,33.0,24.0,6.0,5.0,2.0,5.0,4.0,1.0,2.0,19.0,3.0,1.0
 2024-01-03,22300473,Kawhi Leonard,Clippers,Suns,0,F,40.0,30.0,8.0,3.0,4.0,6.0,2.0,2.0,2.0,16.0,8.0,2.0
 2024-01-05,22300486,Kawhi Leonard,Clippers,Pelicans,0,F,29.0,19.0,9.0,2.0,2.0,4.0,1.0,1.0,2.0,15.0,4.0,2.0
@@ -48012,6 +48010,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Keaton Wagler,Clippers,76ers,1,G,23.7,19.0,5.0,5.0,4.0,8.0,0.0,0.0,1.0,17.0,4.0,1.0
 2026-12-29,22600464,Keaton Wagler,Clippers,Pacers,0,G,29.2,21.0,3.0,1.0,4.0,6.0,0.0,0.0,2.0,9.0,5.0,0.0
 2026-12-31,22600479,Keaton Wagler,Clippers,Cavaliers,0,G,21.2,15.0,1.0,5.0,1.0,4.0,2.0,0.0,1.0,11.0,5.0,0.0
+2027-01-01,22600488,Keaton Wagler,Clippers,Raptors,0,G,29.7,27.0,4.0,2.0,6.0,11.0,0.0,0.0,4.0,18.0,5.0,1.0
 2024-10-27,22400100,Keaton Wallace,Hawks,Thunder,0,G,3.0,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0
 2024-10-28,22400103,Keaton Wallace,Hawks,Wizards,1,G,2.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-10-30,22400121,Keaton Wallace,Hawks,Wizards,0,G,14.4,8.0,1.0,2.0,2.0,2.0,0.0,0.0,0.0,3.0,0.0,0.0
@@ -48099,7 +48098,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-25,42500124,Keaton Wallace,Hawks,Knicks,1,G,3.9,2.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,2.0,0.0
 2026-04-28,42500125,Keaton Wallace,Hawks,Knicks,0,G,1.8,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-04-30,42500126,Keaton Wallace,Hawks,Knicks,1,G,9.7,4.0,3.0,2.0,0.0,1.0,1.0,0.0,0.0,5.0,0.0,0.0
-2023-12-31,22300449,Keegan Murray,Kings,Grizzlies,0,F,26.0,10.0,3.0,1.0,2.0,4.0,0.0,0.0,1.0,9.0,0.0,1.0
 2024-01-02,22300464,Keegan Murray,Kings,Hornets,1,F,37.0,10.0,3.0,2.0,1.0,6.0,3.0,0.0,1.0,12.0,2.0,1.0
 2024-01-03,22300476,Keegan Murray,Kings,Magic,1,F,45.0,28.0,12.0,1.0,2.0,6.0,1.0,0.0,0.0,21.0,0.0,4.0
 2024-01-05,22300492,Keegan Murray,Kings,Raptors,1,F,34.0,18.0,12.0,1.0,4.0,4.0,1.0,0.0,3.0,11.0,4.0,3.0
@@ -48497,6 +48495,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Kel'el Ware,Bucks,Magic,0,C,31.3,16.0,11.0,2.0,0.0,5.0,0.0,0.0,3.0,16.0,7.0,4.0
 2026-12-29,22600467,Kel'el Ware,Bucks,Thunder,0,C,36.0,17.0,10.0,4.0,0.0,4.0,0.0,1.0,2.0,15.0,4.0,4.0
 2026-12-31,22600478,Kel'el Ware,Bucks,Hawks,0,C,35.6,29.0,13.0,4.0,5.0,6.0,1.0,2.0,3.0,18.0,0.0,2.0
+2027-01-01,22600489,Kel'el Ware,Bucks,76ers,1,C,29.4,17.0,11.0,1.0,1.0,4.0,1.0,1.0,0.0,14.0,2.0,4.0
 2024-01-02,22300460,Keldon Johnson,Spurs,Grizzlies,0,G-F,31.0,19.0,6.0,4.0,1.0,4.0,1.0,0.0,3.0,16.0,5.0,1.0
 2024-01-04,22300477,Keldon Johnson,Spurs,Bucks,1,G-F,29.0,14.0,10.0,1.0,2.0,8.0,0.0,0.0,1.0,17.0,2.0,2.0
 2024-01-07,22300497,Keldon Johnson,Spurs,Cavaliers,0,G-F,32.0,18.0,4.0,2.0,3.0,6.0,1.0,0.0,0.0,16.0,4.0,3.0
@@ -49129,7 +49128,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-04-11,22301168,Kenneth Lofton Jr.,Jazz,Rockets,1,F,27.0,14.0,9.0,5.0,2.0,3.0,2.0,1.0,2.0,7.0,4.0,5.0
 2024-04-12,22301184,Kenneth Lofton Jr.,Jazz,Clippers,0,F,35.0,27.0,9.0,8.0,0.0,5.0,1.0,0.0,3.0,16.0,7.0,4.0
 2024-04-14,22301198,Kenneth Lofton Jr.,Jazz,Warriors,0,F,15.0,7.0,1.0,6.0,1.0,2.0,0.0,1.0,1.0,5.0,0.0,0.0
-2023-12-31,22300447,Kenrich Williams,Thunder,Nets,1,G-F,17.0,2.0,4.0,2.0,0.0,2.0,0.0,0.0,0.0,4.0,0.0,0.0
 2024-01-02,22300462,Kenrich Williams,Thunder,Celtics,1,G-F,13.0,2.0,4.0,2.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,3.0
 2024-01-05,22300481,Kenrich Williams,Thunder,Nets,0,G-F,11.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,3.0,1.0,0.0,0.0
 2024-01-08,22300508,Kenrich Williams,Thunder,Wizards,0,G-F,17.0,2.0,3.0,2.0,0.0,1.0,1.0,0.0,1.0,3.0,0.0,2.0
@@ -49677,7 +49675,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-03-28,22401073,Kenyon Martin Jr.,Jazz,Nuggets,0,F,16.2,0.0,0.0,2.0,0.0,3.0,0.0,0.0,0.0,4.0,0.0,0.0
 2025-03-31,22401089,Kenyon Martin Jr.,Jazz,Hornets,0,F,29.0,5.0,2.0,2.0,1.0,6.0,1.0,0.0,1.0,8.0,0.0,0.0
 2025-04-02,22401107,Kenyon Martin Jr.,Jazz,Rockets,0,F,20.4,13.0,3.0,2.0,0.0,1.0,0.0,0.0,1.0,8.0,1.0,1.0
-2023-12-31,22300449,Keon Ellis,Kings,Grizzlies,0,G,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-07,22300500,Keon Ellis,Kings,Pelicans,1,G,12.0,13.0,2.0,1.0,3.0,3.0,1.0,0.0,0.0,6.0,0.0,2.0
 2024-01-09,22300512,Keon Ellis,Kings,Pistons,0,G,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-10,22300518,Keon Ellis,Kings,Hornets,0,G,9.0,3.0,1.0,1.0,1.0,3.0,0.0,1.0,0.0,3.0,0.0,0.0
@@ -50051,7 +50048,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-02-08,22500758,Keshon Gilbert,Wizards,Heat,1,G,13.2,0.0,1.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0
 2026-02-11,22500776,Keshon Gilbert,Wizards,Cavaliers,0,G,6.1,2.0,1.0,0.0,0.0,0.0,2.0,0.0,2.0,1.0,0.0,1.0
 2026-04-12,22501189,Keshon Gilbert,Hawks,Heat,0,G,25.3,11.0,0.0,9.0,0.0,1.0,1.0,0.0,2.0,8.0,3.0,0.0
-2023-12-31,22300449,Kessler Edwards,Kings,Grizzlies,0,F,3.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-01-07,22300500,Kessler Edwards,Kings,Pelicans,1,F,8.0,10.0,2.0,0.0,2.0,2.0,0.0,0.0,0.0,4.0,2.0,1.0
 2024-01-09,22300512,Kessler Edwards,Kings,Pistons,0,F,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-12,22300532,Kessler Edwards,Kings,76ers,0,F,5.0,2.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,1.0
@@ -50117,7 +50113,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-03-16,22400976,Kessler Edwards,Mavericks,76ers,1,F,26.3,5.0,7.0,1.0,1.0,2.0,0.0,1.0,1.0,3.0,0.0,0.0
 2025-03-19,22400998,Kessler Edwards,Mavericks,Pacers,0,F,21.0,9.0,2.0,1.0,3.0,4.0,1.0,0.0,1.0,5.0,0.0,0.0
 2025-03-25,22401048,Kessler Edwards,Mavericks,Knicks,0,F,18.4,0.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300450,Kevin Durant,Suns,Magic,1,F,38.0,31.0,5.0,5.0,2.0,5.0,3.0,1.0,0.0,21.0,5.0,0.0
 2024-01-07,22300503,Kevin Durant,Suns,Grizzlies,1,F,36.0,23.0,10.0,5.0,0.0,1.0,0.0,1.0,1.0,23.0,1.0,2.0
 2024-01-08,22300511,Kevin Durant,Suns,Clippers,0,F,34.0,30.0,7.0,2.0,3.0,6.0,0.0,1.0,3.0,17.0,8.0,0.0
 2024-01-11,22300531,Kevin Durant,Suns,Lakers,0,F,32.0,18.0,5.0,5.0,2.0,5.0,3.0,1.0,1.0,12.0,2.0,0.0
@@ -50342,7 +50337,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600430,Kevin Durant,Rockets,76ers,0,F,29.8,26.0,6.0,3.0,3.0,6.0,1.0,0.0,3.0,16.0,8.0,2.0
 2026-12-27,22600446,Kevin Durant,Rockets,Thunder,1,F,36.0,18.0,4.0,3.0,0.0,2.0,0.0,1.0,2.0,14.0,6.0,1.0
 2026-12-29,22600470,Kevin Durant,Rockets,Lakers,0,F,32.8,16.0,3.0,5.0,0.0,5.0,1.0,1.0,2.0,13.0,8.0,1.0
-2023-12-31,22300449,Kevin Huerter,Kings,Grizzlies,0,G-F,16.0,9.0,0.0,0.0,1.0,3.0,0.0,0.0,0.0,9.0,0.0,0.0
+2027-01-01,22600490,Kevin Durant,Rockets,Mavericks,1,F,35.3,18.0,4.0,6.0,3.0,10.0,0.0,1.0,7.0,13.0,5.0,1.0
 2024-01-02,22300464,Kevin Huerter,Kings,Hornets,1,G-F,12.0,4.0,2.0,0.0,0.0,2.0,0.0,0.0,0.0,4.0,2.0,0.0
 2024-01-03,22300476,Kevin Huerter,Kings,Magic,1,G-F,17.0,2.0,7.0,2.0,0.0,4.0,0.0,0.0,1.0,5.0,2.0,1.0
 2024-01-05,22300492,Kevin Huerter,Kings,Raptors,1,G-F,14.0,3.0,2.0,3.0,1.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0
@@ -50552,6 +50547,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600443,Kevin Huerter,Pistons,Bulls,0,G-F,28.5,7.0,1.0,3.0,1.0,7.0,1.0,0.0,1.0,10.0,0.0,0.0
 2026-12-27,22600452,Kevin Huerter,Pistons,Trail Blazers,1,G-F,31.8,19.0,6.0,4.0,4.0,6.0,1.0,2.0,1.0,11.0,2.0,0.0
 2026-12-30,22600471,Kevin Huerter,Pistons,Pelicans,1,G-F,23.9,12.0,0.0,2.0,2.0,3.0,2.0,0.0,2.0,6.0,0.0,0.0
+2027-01-01,22600487,Kevin Huerter,Pistons,Magic,1,G-F,29.2,14.0,1.0,5.0,1.0,2.0,0.0,0.0,0.0,9.0,1.0,0.0
 2024-01-01,22300453,Kevin Knox II,Pistons,Rockets,0,F,23.0,11.0,3.0,0.0,1.0,4.0,0.0,0.0,0.0,7.0,2.0,0.0
 2024-01-03,22300474,Kevin Knox II,Pistons,Jazz,0,F,12.0,4.0,1.0,2.0,0.0,2.0,0.0,0.0,0.0,5.0,0.0,1.0
 2024-01-05,22300490,Kevin Knox II,Pistons,Warriors,0,F,23.0,18.0,1.0,3.0,4.0,8.0,1.0,2.0,0.0,13.0,0.0,0.0
@@ -50842,6 +50838,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Kevin Porter Jr.,Magic,Bucks,1,G-F,23.6,27.0,8.0,4.0,4.0,5.0,1.0,0.0,1.0,15.0,3.0,3.0
 2026-12-29,22600463,Kevin Porter Jr.,Magic,Hornets,0,G-F,23.8,19.0,3.0,4.0,0.0,2.0,0.0,0.0,1.0,13.0,8.0,1.0
 2026-12-31,22600480,Kevin Porter Jr.,Magic,Pacers,0,G-F,22.6,15.0,3.0,8.0,2.0,2.0,1.0,0.0,3.0,9.0,4.0,1.0
+2027-01-01,22600487,Kevin Porter Jr.,Magic,Pistons,0,G-F,28.8,20.0,2.0,5.0,4.0,5.0,3.0,0.0,2.0,13.0,6.0,1.0
 2024-01-19,22300585,Kevon Harris,Magic,76ers,1,G,3.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2024-02-14,22300778,Kevon Harris,Magic,Knicks,1,G,2.0,4.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0
 2024-01-02,22300463,Kevon Looney,Warriors,Magic,1,F,17.0,5.0,5.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,4.0,1.0
@@ -51216,6 +51213,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600440,Keyonte George,Jazz,Pacers,1,G,35.0,17.0,3.0,8.0,2.0,7.0,0.0,0.0,4.0,16.0,3.0,0.0
 2026-12-27,22600451,Keyonte George,Jazz,Kings,0,G,38.4,21.0,1.0,14.0,1.0,10.0,1.0,0.0,5.0,23.0,2.0,0.0
 2026-12-30,22600475,Keyonte George,Jazz,Knicks,1,G,36.5,19.0,4.0,11.0,2.0,8.0,1.0,0.0,5.0,12.0,11.0,1.0
+2027-01-01,22600491,Keyonte George,Jazz,Celtics,1,G,28.3,14.0,3.0,5.0,3.0,9.0,0.0,0.0,1.0,12.0,3.0,0.0
 2026-12-03,22600338,Khalifa Diop,Cavaliers,Bulls,0,C,2.7,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0
 2026-12-06,22601207,Khalifa Diop,Cavaliers,Magic,1,C,1.2,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0
 2026-12-27,22600447,Khalifa Diop,Cavaliers,Wizards,1,C,0.8,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -52063,6 +52061,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Kobe Sanders,Clippers,76ers,1,G,28.6,15.0,1.0,1.0,5.0,7.0,1.0,0.0,1.0,10.0,0.0,0.0
 2026-12-29,22600464,Kobe Sanders,Clippers,Pacers,0,G,27.1,6.0,2.0,1.0,2.0,4.0,0.0,0.0,0.0,4.0,0.0,0.0
 2026-12-31,22600479,Kobe Sanders,Clippers,Cavaliers,0,G,27.9,3.0,2.0,3.0,1.0,3.0,1.0,0.0,0.0,6.0,0.0,0.0
+2027-01-01,22600488,Kobe Sanders,Clippers,Raptors,0,G,28.9,2.0,4.0,3.0,0.0,2.0,0.0,0.0,2.0,5.0,0.0,0.0
 2024-03-25,22301036,Kobi Simmons,Raptors,Nets,1,G,17.0,7.0,2.0,0.0,1.0,2.0,2.0,0.0,1.0,6.0,0.0,1.0
 2024-03-27,22301053,Kobi Simmons,Raptors,Knicks,1,G,24.0,2.0,1.0,6.0,0.0,3.0,3.0,1.0,0.0,6.0,0.0,0.0
 2024-03-31,22301080,Kobi Simmons,Raptors,76ers,1,G,15.0,6.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,6.0,0.0,0.0
@@ -52608,7 +52607,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-21,22600416,Kris Murray,Grizzlies,Pelicans,0,F,27.8,7.0,7.0,6.0,1.0,2.0,1.0,0.0,1.0,5.0,0.0,1.0
 2026-12-23,22600431,Kris Murray,Grizzlies,Raptors,1,F,22.2,6.0,1.0,2.0,2.0,3.0,1.0,1.0,2.0,3.0,0.0,0.0
 2026-12-26,22600445,Kris Murray,Grizzlies,Clippers,0,F,23.6,4.0,3.0,3.0,0.0,3.0,1.0,0.0,2.0,5.0,0.0,0.0
-2023-12-31,22300448,Kristaps Porzingis,Celtics,Spurs,0,F-C,29.0,14.0,9.0,2.0,0.0,7.0,1.0,2.0,1.0,14.0,6.0,1.0
 2024-01-02,22300462,Kristaps Porzingis,Celtics,Thunder,0,F-C,34.0,34.0,10.0,2.0,2.0,3.0,0.0,3.0,1.0,18.0,9.0,6.0
 2024-01-05,22300479,Kristaps Porzingis,Celtics,Jazz,1,F-C,26.0,19.0,5.0,2.0,1.0,3.0,0.0,1.0,1.0,7.0,12.0,0.0
 2024-01-06,22300493,Kristaps Porzingis,Celtics,Pacers,0,F-C,6.0,2.0,3.0,0.0,0.0,1.0,1.0,1.0,0.0,2.0,0.0,1.0
@@ -52931,6 +52929,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-18,22600390,Kyle Anderson,Raptors,Warriors,1,G-F,2.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-23,22600431,Kyle Anderson,Raptors,Grizzlies,0,G-F,12.0,0.0,1.0,2.0,0.0,0.0,0.0,0.0,2.0,3.0,0.0,0.0
 2026-12-28,22600458,Kyle Anderson,Raptors,Pelicans,1,G-F,2.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2027-01-01,22600488,Kyle Anderson,Raptors,Clippers,1,G-F,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2024-10-25,22400084,Kyle Filipowski,Jazz,Warriors,1,C,3.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-10-28,22400110,Kyle Filipowski,Jazz,Mavericks,0,C,5.2,0.0,1.0,2.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-10-29,22400115,Kyle Filipowski,Jazz,Kings,1,C,24.6,12.0,8.0,2.0,2.0,5.0,1.0,0.0,2.0,10.0,2.0,2.0
@@ -53101,7 +53100,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-12,22600347,Kyle Filipowski,Jazz,Nuggets,1,C,4.5,7.0,1.0,1.0,1.0,1.0,0.0,0.0,1.0,5.0,0.0,0.0
 2026-12-16,22600375,Kyle Filipowski,Jazz,Bulls,0,C,7.2,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,2.0,0.0
 2026-12-27,22600451,Kyle Filipowski,Jazz,Kings,0,C,4.1,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300445,Kyle Kuzma,Wizards,Hawks,1,F,33.0,38.0,8.0,5.0,7.0,18.0,0.0,0.0,2.0,31.0,1.0,2.0
+2027-01-01,22600491,Kyle Filipowski,Jazz,Celtics,1,C,10.3,5.0,3.0,0.0,1.0,1.0,0.0,0.0,1.0,2.0,0.0,2.0
 2024-01-03,22300465,Kyle Kuzma,Wizards,Cavaliers,0,F,22.0,16.0,2.0,3.0,2.0,6.0,1.0,0.0,1.0,12.0,0.0,0.0
 2024-01-05,22300482,Kyle Kuzma,Wizards,Cavaliers,0,F,25.0,9.0,2.0,2.0,1.0,4.0,1.0,0.0,7.0,14.0,0.0,1.0
 2024-01-06,22300494,Kyle Kuzma,Wizards,Knicks,1,F,31.0,27.0,2.0,2.0,4.0,10.0,0.0,1.0,3.0,21.0,4.0,0.0
@@ -53938,7 +53937,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-09,22501166,Lachlan Olbrich,Bulls,Wizards,0,C,17.2,2.0,7.0,1.0,0.0,3.0,1.0,0.0,0.0,6.0,0.0,5.0
 2026-04-10,22501177,Lachlan Olbrich,Bulls,Magic,1,C,31.4,6.0,9.0,5.0,0.0,3.0,1.0,1.0,2.0,7.0,4.0,3.0
 2026-04-12,22501193,Lachlan Olbrich,Bulls,Mavericks,0,C,30.4,10.0,15.0,10.0,0.0,0.0,2.0,0.0,1.0,7.0,2.0,7.0
-2023-12-31,22300448,Lamar Stevens,Celtics,Spurs,0,F,7.0,2.0,2.0,2.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-05,22300479,Lamar Stevens,Celtics,Jazz,1,F,12.0,4.0,5.0,0.0,0.0,1.0,1.0,1.0,1.0,4.0,0.0,1.0
 2024-01-11,22300528,Lamar Stevens,Celtics,Bucks,0,F,19.0,5.0,4.0,0.0,0.0,0.0,0.0,1.0,0.0,6.0,4.0,1.0
 2024-01-13,22300542,Lamar Stevens,Celtics,Rockets,1,F,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0.0
@@ -53985,7 +53983,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-04-18,52400211,Lamar Stevens,Grizzlies,Mavericks,1,F,1.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2025-04-20,42400141,Lamar Stevens,Grizzlies,Thunder,0,F,12.0,4.0,4.0,1.0,0.0,3.0,0.0,0.0,1.0,9.0,0.0,0.0
 2025-04-26,42400144,Lamar Stevens,Grizzlies,Thunder,1,F,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300445,Landry Shamet,Wizards,Hawks,1,G,18.0,4.0,2.0,2.0,0.0,2.0,1.0,2.0,0.0,6.0,0.0,0.0
 2024-01-03,22300465,Landry Shamet,Wizards,Cavaliers,0,G,15.0,9.0,3.0,2.0,2.0,3.0,1.0,0.0,0.0,6.0,2.0,0.0
 2024-01-08,22300508,Landry Shamet,Wizards,Thunder,1,G,16.0,15.0,2.0,1.0,1.0,4.0,2.0,2.0,3.0,7.0,9.0,1.0
 2024-01-15,22300558,Landry Shamet,Wizards,Pistons,1,G,13.0,11.0,0.0,0.0,2.0,3.0,1.0,1.0,0.0,7.0,1.0,0.0
@@ -54172,7 +54169,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-16,22600377,Landry Shamet,Knicks,Pelicans,0,G,29.4,17.0,3.0,1.0,4.0,9.0,1.0,1.0,0.0,10.0,4.0,1.0
 2026-12-27,22600449,Landry Shamet,Knicks,Nets,1,G,22.7,6.0,3.0,2.0,2.0,6.0,1.0,0.0,0.0,7.0,0.0,1.0
 2026-12-30,22600475,Landry Shamet,Knicks,Jazz,0,G,23.6,5.0,2.0,0.0,0.0,2.0,2.0,0.0,0.0,4.0,3.0,1.0
-2023-12-31,22300446,Larry Nance Jr.,Pelicans,Lakers,1,F-C,23.0,11.0,10.0,3.0,1.0,1.0,0.0,0.0,1.0,4.0,4.0,2.0
 2024-01-02,22300461,Larry Nance Jr.,Pelicans,Nets,1,F-C,19.0,6.0,8.0,0.0,1.0,2.0,2.0,0.0,1.0,4.0,2.0,2.0
 2024-01-03,22300471,Larry Nance Jr.,Pelicans,Timberwolves,0,F-C,22.0,8.0,9.0,2.0,0.0,0.0,1.0,1.0,0.0,6.0,0.0,3.0
 2024-01-05,22300486,Larry Nance Jr.,Pelicans,Clippers,1,F-C,18.0,7.0,6.0,2.0,1.0,2.0,1.0,0.0,0.0,6.0,0.0,3.0
@@ -54455,6 +54451,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600440,Lauri Markkanen,Jazz,Pacers,1,F-C,36.8,19.0,8.0,2.0,3.0,7.0,1.0,0.0,1.0,10.0,6.0,1.0
 2026-12-27,22600451,Lauri Markkanen,Jazz,Kings,0,F-C,37.5,25.0,4.0,3.0,6.0,11.0,1.0,2.0,1.0,13.0,5.0,0.0
 2026-12-30,22600475,Lauri Markkanen,Jazz,Knicks,1,F-C,35.2,24.0,8.0,1.0,5.0,11.0,2.0,0.0,3.0,16.0,5.0,3.0
+2027-01-01,22600491,Lauri Markkanen,Jazz,Celtics,1,F-C,33.8,12.0,2.0,2.0,3.0,11.0,1.0,0.0,1.0,13.0,1.0,0.0
 2026-02-11,22500787,Lawson Lovering,Grizzlies,Nuggets,0,C,17.3,3.0,4.0,0.0,0.0,0.0,2.0,0.0,1.0,2.0,2.0,2.0
 2026-02-20,22500804,Lawson Lovering,Grizzlies,Jazz,1,C,31.4,11.0,11.0,3.0,0.0,0.0,1.0,1.0,1.0,8.0,3.0,4.0
 2026-11-02,22600172,Lawson Lovering,Lakers,Heat,1,C,1.4,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -54464,7 +54461,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-01,22600320,Lawson Lovering,Grizzlies,76ers,0,C,14.3,2.0,3.0,1.0,0.0,0.0,0.0,0.0,1.0,4.0,0.0,2.0
 2026-12-02,22600327,Lawson Lovering,Grizzlies,Pistons,0,C,3.3,2.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,0.0,0.0
 2026-12-05,22601204,Lawson Lovering,Grizzlies,Trail Blazers,0,C,1.7,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300446,LeBron James,Lakers,Pelicans,0,F,36.0,34.0,5.0,8.0,3.0,7.0,0.0,1.0,4.0,24.0,8.0,0.0
 2024-01-03,22300475,LeBron James,Lakers,Heat,1,F,38.0,12.0,6.0,9.0,0.0,6.0,0.0,0.0,2.0,18.0,0.0,0.0
 2024-01-05,22300491,LeBron James,Lakers,Grizzlies,1,F,38.0,32.0,5.0,7.0,4.0,9.0,5.0,0.0,4.0,24.0,10.0,2.0
 2024-01-07,22300505,LeBron James,Lakers,Clippers,1,F,38.0,25.0,8.0,7.0,1.0,3.0,1.0,0.0,4.0,19.0,3.0,1.0
@@ -54681,6 +54677,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-21,22600410,LeBron James,76ers,Hornets,0,F,33.9,21.0,5.0,9.0,5.0,10.0,1.0,0.0,1.0,16.0,0.0,0.0
 2026-12-25,22600012,LeBron James,76ers,Lakers,0,F,32.3,24.0,12.0,6.0,2.0,3.0,1.0,0.0,3.0,14.0,7.0,1.0
 2026-12-29,22600469,LeBron James,76ers,Kings,0,F,23.5,16.0,10.0,11.0,3.0,6.0,3.0,0.0,3.0,10.0,5.0,1.0
+2027-01-01,22600489,LeBron James,76ers,Bucks,0,F,36.6,17.0,11.0,11.0,1.0,5.0,0.0,0.0,5.0,16.0,4.0,1.0
 2024-01-10,22300518,Leaky Black,Hornets,Kings,1,F,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-12,22300541,Leaky Black,Hornets,Spurs,0,F,7.0,2.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-01-14,22300551,Leaky Black,Hornets,Heat,0,F,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -54935,7 +54932,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-01-14,22400558,Liam Robbins,Bucks,Kings,1,C,2.3,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0
 2025-01-15,22400564,Liam Robbins,Bucks,Magic,1,C,5.3,3.0,1.0,0.0,0.0,0.0,1.0,0.0,2.0,0.0,4.0,1.0
 2025-01-17,22400580,Liam Robbins,Bucks,Raptors,1,C,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300447,Lindy Waters III,Thunder,Nets,1,F,1.0,3.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-03,22300467,Lindy Waters III,Thunder,Hawks,0,F,20.0,9.0,3.0,1.0,3.0,6.0,0.0,0.0,1.0,6.0,0.0,0.0
 2024-01-05,22300481,Lindy Waters III,Thunder,Nets,0,F,3.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-11,22300529,Lindy Waters III,Thunder,Trail Blazers,1,F,12.0,6.0,2.0,2.0,2.0,4.0,0.0,1.0,1.0,5.0,0.0,0.0
@@ -55203,7 +55199,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-08,22501162,Lucas Williamson,Grizzlies,Nuggets,0,G,36.4,16.0,6.0,1.0,3.0,8.0,0.0,0.0,2.0,12.0,1.0,3.0
 2026-04-10,22501181,Lucas Williamson,Grizzlies,Jazz,0,G,48.0,13.0,13.0,3.0,2.0,13.0,4.0,0.0,1.0,19.0,1.0,3.0
 2026-04-12,22501194,Lucas Williamson,Grizzlies,Rockets,0,G,34.6,15.0,6.0,3.0,3.0,10.0,3.0,1.0,2.0,14.0,2.0,0.0
-2023-12-31,22300447,Luguentz Dort,Thunder,Nets,1,G,29.0,18.0,4.0,3.0,4.0,5.0,0.0,1.0,0.0,10.0,0.0,0.0
 2024-01-02,22300462,Luguentz Dort,Thunder,Celtics,1,G,37.0,9.0,8.0,1.0,1.0,7.0,1.0,3.0,0.0,14.0,0.0,5.0
 2024-01-03,22300467,Luguentz Dort,Thunder,Hawks,0,G,29.0,14.0,4.0,3.0,2.0,3.0,0.0,0.0,0.0,7.0,6.0,3.0
 2024-01-05,22300481,Luguentz Dort,Thunder,Nets,0,G,28.0,12.0,4.0,3.0,2.0,5.0,3.0,0.0,1.0,8.0,0.0,2.0
@@ -55850,6 +55845,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600011,Luka Garza,Celtics,Heat,1,C,6.6,10.0,5.0,1.0,1.0,1.0,0.0,0.0,0.0,5.0,2.0,3.0
 2026-12-28,22600459,Luka Garza,Celtics,Cavaliers,1,C,4.9,3.0,1.0,1.0,1.0,2.0,0.0,0.0,0.0,2.0,0.0,1.0
 2026-12-30,22600473,Luka Garza,Celtics,Bulls,0,C,5.0,3.0,0.0,0.0,1.0,2.0,0.0,0.0,0.0,2.0,2.0,0.0
+2027-01-01,22600491,Luka Garza,Celtics,Jazz,0,C,14.1,11.0,4.0,2.0,2.0,4.0,0.0,0.0,0.0,6.0,2.0,1.0
 2024-01-01,22300457,Luka Samanic,Jazz,Mavericks,1,F,3.0,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,1.0
 2024-01-05,22300479,Luka Samanic,Jazz,Celtics,0,F,12.0,6.0,5.0,0.0,0.0,1.0,0.0,0.0,2.0,3.0,5.0,2.0
 2024-01-10,22300524,Luka Samanic,Jazz,Nuggets,1,F,3.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0
@@ -55877,7 +55873,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-04-11,22301168,Luka Samanic,Jazz,Rockets,1,F,33.0,22.0,6.0,2.0,1.0,7.0,1.0,0.0,2.0,17.0,9.0,3.0
 2024-04-12,22301184,Luka Samanic,Jazz,Clippers,0,F,27.0,11.0,6.0,2.0,0.0,3.0,1.0,0.0,2.0,9.0,5.0,3.0
 2024-04-14,22301198,Luka Samanic,Jazz,Warriors,0,F,28.0,14.0,5.0,2.0,0.0,5.0,1.0,0.0,7.0,11.0,4.0,1.0
-2023-12-31,22300449,Luke Kennard,Grizzlies,Kings,1,G,19.0,17.0,3.0,2.0,5.0,8.0,0.0,0.0,1.0,9.0,0.0,0.0
 2024-01-02,22300460,Luke Kennard,Grizzlies,Spurs,1,G,20.0,12.0,5.0,3.0,3.0,7.0,0.0,0.0,0.0,7.0,3.0,1.0
 2024-01-03,22300470,Luke Kennard,Grizzlies,Raptors,1,G,18.0,2.0,1.0,0.0,0.0,4.0,0.0,0.0,0.0,5.0,0.0,0.0
 2024-01-05,22300491,Luke Kennard,Grizzlies,Lakers,0,G,20.0,0.0,3.0,4.0,0.0,3.0,1.0,0.0,0.0,4.0,0.0,1.0
@@ -56093,7 +56088,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-28,22600460,Luke Kennard,Suns,Warriors,1,G,14.6,2.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0
 2026-12-30,22600474,Luke Kennard,Suns,76ers,1,G,20.7,9.0,1.0,1.0,3.0,4.0,0.0,0.0,2.0,6.0,0.0,0.0
 2026-12-31,22600485,Luke Kennard,Suns,Knicks,1,G,17.8,5.0,2.0,1.0,1.0,3.0,0.0,0.0,0.0,4.0,0.0,1.0
-2023-12-31,22300448,Luke Kornet,Celtics,Spurs,0,F-C,16.0,12.0,4.0,2.0,0.0,0.0,0.0,2.0,0.0,7.0,2.0,3.0
 2024-01-02,22300462,Luke Kornet,Celtics,Thunder,0,F-C,14.0,0.0,2.0,0.0,0.0,0.0,1.0,1.0,0.0,2.0,0.0,2.0
 2024-01-05,22300479,Luke Kornet,Celtics,Jazz,1,F-C,11.0,2.0,7.0,0.0,0.0,0.0,1.0,1.0,1.0,3.0,0.0,4.0
 2024-01-06,22300493,Luke Kornet,Celtics,Pacers,0,F-C,16.0,4.0,4.0,3.0,0.0,0.0,1.0,0.0,1.0,2.0,2.0,3.0
@@ -56360,6 +56354,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600453,Luke Kornet,Spurs,Hawks,1,F-C,21.6,2.0,6.0,1.0,0.0,0.0,1.0,3.0,1.0,1.0,0.0,1.0
 2026-12-29,22600466,Luke Kornet,Spurs,Grizzlies,0,F-C,20.4,8.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,4.0,1.0
 2026-12-31,22600477,Luke Kornet,Spurs,Hornets,0,F-C,15.0,7.0,3.0,0.0,0.0,0.0,0.0,2.0,1.0,2.0,4.0,1.0
+2027-01-01,22600486,Luke Kornet,Spurs,Wizards,0,F-C,13.0,0.0,2.0,2.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0
 2024-11-01,22400133,Luke Travers,Cavaliers,Magic,1,F,3.6,4.0,2.0,2.0,0.0,0.0,0.0,1.0,0.0,1.0,2.0,1.0
 2024-11-04,22400154,Luke Travers,Cavaliers,Bucks,1,F,3.3,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-11-17,22400236,Luke Travers,Cavaliers,Hornets,1,F,1.3,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
@@ -56464,7 +56459,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600431,Malachi Smith,Raptors,Grizzlies,0,G,14.8,3.0,2.0,4.0,1.0,4.0,2.0,0.0,0.0,5.0,0.0,1.0
 2026-12-26,22600442,Malachi Smith,Raptors,Magic,0,G,11.3,4.0,0.0,1.0,0.0,1.0,1.0,0.0,0.0,4.0,0.0,0.0
 2026-12-28,22600458,Malachi Smith,Raptors,Pelicans,1,G,2.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300448,Malaki Branham,Spurs,Celtics,1,F,22.0,11.0,1.0,0.0,1.0,5.0,0.0,0.0,1.0,9.0,3.0,0.0
+2027-01-01,22600488,Malachi Smith,Raptors,Clippers,1,G,4.0,5.0,1.0,0.0,1.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-01-02,22300460,Malaki Branham,Spurs,Grizzlies,0,F,7.0,2.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,5.0,0.0,0.0
 2024-01-07,22300497,Malaki Branham,Spurs,Cavaliers,0,F,15.0,2.0,1.0,2.0,0.0,3.0,0.0,0.0,1.0,5.0,0.0,0.0
 2024-01-10,22300519,Malaki Branham,Spurs,Pistons,0,F,20.0,7.0,2.0,3.0,1.0,3.0,0.0,0.0,1.0,7.0,2.0,1.0
@@ -56815,7 +56810,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-05-01,42400126,Malik Beasley,Pistons,Knicks,1,G,24.0,20.0,2.0,2.0,6.0,13.0,0.0,0.0,4.0,13.0,2.0,0.0
 2026-11-13,22600038,Malik Dia,Pelicans,Grizzlies,1,F,4.2,2.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,0.0
 2026-11-16,22600251,Malik Dia,Pelicans,Warriors,1,F,5.0,2.0,1.0,0.0,0.0,1.0,0.0,1.0,0.0,3.0,0.0,0.0
-2023-12-31,22300449,Malik Monk,Kings,Grizzlies,0,G,21.0,27.0,4.0,5.0,4.0,5.0,0.0,0.0,0.0,13.0,3.0,0.0
 2024-01-02,22300464,Malik Monk,Kings,Hornets,1,G,19.0,6.0,3.0,2.0,2.0,5.0,0.0,1.0,1.0,7.0,0.0,1.0
 2024-01-03,22300476,Malik Monk,Kings,Magic,1,G,46.0,37.0,3.0,9.0,7.0,13.0,2.0,1.0,3.0,20.0,8.0,0.0
 2024-01-05,22300492,Malik Monk,Kings,Raptors,1,G,31.0,15.0,1.0,9.0,3.0,9.0,1.0,0.0,1.0,16.0,1.0,0.0
@@ -57023,6 +57017,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-10-20,22600003,Maliq Brown,Spurs,Thunder,1,F,1.2,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-11-23,22600296,Maliq Brown,Spurs,Kings,0,F,1.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-16,22600374,Maliq Brown,Spurs,Raptors,0,F,2.3,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2027-01-01,22600486,Maliq Brown,Spurs,Wizards,0,F,5.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-10,22300519,Mamadi Diakite,Spurs,Pistons,0,F,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0
 2024-01-12,22300541,Mamadi Diakite,Spurs,Hornets,1,F,9.0,8.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,3.0,2.0,0.0
 2024-01-17,22300571,Mamadi Diakite,Spurs,Celtics,0,F,4.0,3.0,2.0,1.0,0.0,0.0,0.0,1.0,0.0,2.0,2.0,1.0
@@ -57317,7 +57312,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-17,22600382,Marcus Sasser,Mavericks,76ers,0,G,9.3,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,3.0,0.0,0.0
 2026-12-19,22600398,Marcus Sasser,Mavericks,Bulls,1,G,1.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2026-12-23,22600436,Marcus Sasser,Mavericks,Kings,0,G,2.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300449,Marcus Smart,Grizzlies,Kings,1,G,30.0,12.0,1.0,2.0,0.0,4.0,3.0,0.0,2.0,11.0,7.0,0.0
+2027-01-01,22600490,Marcus Sasser,Mavericks,Rockets,0,G,28.4,20.0,1.0,0.0,1.0,5.0,5.0,0.0,1.0,13.0,6.0,0.0
 2024-01-02,22300460,Marcus Smart,Grizzlies,Spurs,1,G,29.0,5.0,2.0,3.0,0.0,4.0,0.0,0.0,3.0,7.0,4.0,1.0
 2024-01-03,22300470,Marcus Smart,Grizzlies,Raptors,1,G,33.0,6.0,5.0,2.0,0.0,5.0,1.0,0.0,3.0,10.0,3.0,0.0
 2024-01-05,22300491,Marcus Smart,Grizzlies,Lakers,0,G,39.0,29.0,2.0,5.0,8.0,14.0,1.0,0.0,3.0,16.0,4.0,1.0
@@ -58366,7 +58361,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-03-02,22300868,Matthew Hurt,Grizzlies,Trail Blazers,1,F,18.0,7.0,1.0,1.0,1.0,2.0,2.0,1.0,1.0,5.0,0.0,0.0
 2024-03-04,22300879,Matthew Hurt,Grizzlies,Nets,0,F,21.0,5.0,5.0,0.0,1.0,6.0,1.0,0.0,1.0,7.0,0.0,3.0
 2024-03-06,22300896,Matthew Hurt,Grizzlies,76ers,0,F,6.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,1.0
-2023-12-31,22300446,Max Christie,Lakers,Pelicans,0,G,29.0,7.0,7.0,0.0,1.0,6.0,2.0,0.0,2.0,11.0,0.0,1.0
 2024-01-03,22300475,Max Christie,Lakers,Heat,1,G,28.0,14.0,5.0,0.0,2.0,9.0,0.0,0.0,2.0,12.0,2.0,1.0
 2024-01-05,22300491,Max Christie,Lakers,Grizzlies,1,G,20.0,2.0,3.0,0.0,0.0,1.0,1.0,0.0,2.0,3.0,0.0,0.0
 2024-01-07,22300505,Max Christie,Lakers,Clippers,1,G,12.0,7.0,3.0,0.0,1.0,1.0,0.0,2.0,0.0,6.0,0.0,2.0
@@ -58593,6 +58587,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600436,Max Christie,Mavericks,Kings,0,G,22.5,9.0,2.0,0.0,3.0,5.0,0.0,0.0,0.0,6.0,0.0,0.0
 2026-12-26,22600444,Max Christie,Mavericks,Suns,1,G,22.2,11.0,3.0,0.0,3.0,4.0,0.0,0.0,1.0,5.0,0.0,0.0
 2026-12-29,22600465,Max Christie,Mavericks,Heat,1,G,18.7,3.0,3.0,2.0,1.0,3.0,1.0,1.0,1.0,3.0,0.0,1.0
+2027-01-01,22600490,Max Christie,Mavericks,Rockets,0,G,13.9,5.0,2.0,0.0,1.0,5.0,0.0,0.0,1.0,7.0,0.0,0.0
 2026-02-04,22500728,Max Shulga,Celtics,Rockets,0,G,1.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-03-02,22500880,Max Shulga,Celtics,Bucks,0,G,1.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-03-10,22500942,Max Shulga,Celtics,Spurs,0,G,0.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -58772,6 +58767,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Max Strus,Clippers,76ers,1,G-F,32.7,11.0,9.0,4.0,1.0,5.0,4.0,0.0,1.0,9.0,4.0,2.0
 2026-12-29,22600464,Max Strus,Clippers,Pacers,0,G-F,31.0,14.0,5.0,4.0,4.0,7.0,0.0,0.0,1.0,11.0,0.0,2.0
 2026-12-31,22600479,Max Strus,Clippers,Cavaliers,0,G-F,23.1,12.0,3.0,1.0,3.0,7.0,1.0,0.0,1.0,7.0,3.0,0.0
+2027-01-01,22600488,Max Strus,Clippers,Raptors,0,G-F,26.9,9.0,7.0,4.0,1.0,6.0,0.0,0.0,3.0,12.0,0.0,1.0
 2024-01-13,22300547,Maxi Kleber,Mavericks,Pelicans,1,F,11.0,2.0,2.0,1.0,0.0,2.0,1.0,0.0,1.0,3.0,0.0,1.0
 2024-01-15,22300556,Maxi Kleber,Mavericks,Pelicans,1,F,19.0,4.0,5.0,1.0,0.0,2.0,0.0,2.0,1.0,3.0,2.0,0.0
 2024-01-17,22300577,Maxi Kleber,Mavericks,Lakers,0,F,21.0,6.0,1.0,3.0,2.0,3.0,0.0,2.0,1.0,3.0,0.0,1.0
@@ -59497,7 +59493,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600433,Michael Porter Jr.,Pelicans,Thunder,1,F,28.0,11.0,9.0,1.0,1.0,5.0,0.0,0.0,0.0,14.0,0.0,2.0
 2026-12-26,22600441,Michael Porter Jr.,Pelicans,Nets,0,F,32.0,19.0,9.0,3.0,1.0,7.0,1.0,0.0,1.0,17.0,8.0,1.0
 2026-12-28,22600458,Michael Porter Jr.,Pelicans,Raptors,0,F,25.4,10.0,0.0,2.0,2.0,3.0,0.0,0.0,1.0,6.0,0.0,0.0
-2023-12-31,22300447,Mikal Bridges,Nets,Thunder,0,G-F,36.0,22.0,7.0,7.0,3.0,10.0,1.0,0.0,0.0,20.0,3.0,0.0
 2024-01-02,22300461,Mikal Bridges,Nets,Pelicans,0,G-F,29.0,13.0,3.0,2.0,2.0,5.0,0.0,0.0,4.0,11.0,3.0,2.0
 2024-01-03,22300469,Mikal Bridges,Nets,Rockets,0,G-F,36.0,15.0,4.0,3.0,3.0,12.0,1.0,1.0,1.0,18.0,3.0,0.0
 2024-01-05,22300481,Mikal Bridges,Nets,Thunder,1,G-F,39.0,17.0,8.0,3.0,0.0,5.0,0.0,1.0,4.0,13.0,8.0,1.0
@@ -60008,7 +60003,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-14,22600358,Mike Conley,Celtics,Wizards,1,G,10.4,0.0,1.0,5.0,0.0,3.0,1.0,0.0,0.0,3.0,0.0,0.0
 2026-12-16,22600368,Mike Conley,Celtics,Wizards,1,G,28.2,12.0,4.0,8.0,0.0,2.0,2.0,0.0,3.0,7.0,6.0,2.0
 2026-12-25,22600011,Mike Conley,Celtics,Heat,1,G,6.6,0.0,1.0,2.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
-2023-12-31,22300445,Mike Muscala,Wizards,Hawks,1,F-C,19.0,10.0,4.0,3.0,2.0,5.0,0.0,0.0,0.0,8.0,0.0,0.0
 2024-01-03,22300465,Mike Muscala,Wizards,Cavaliers,0,F-C,20.0,12.0,4.0,3.0,2.0,5.0,0.0,0.0,0.0,9.0,0.0,2.0
 2024-01-05,22300482,Mike Muscala,Wizards,Cavaliers,0,F-C,18.0,0.0,6.0,0.0,0.0,2.0,0.0,0.0,1.0,3.0,0.0,1.0
 2024-01-06,22300494,Mike Muscala,Wizards,Knicks,1,F-C,13.0,1.0,6.0,0.0,0.0,3.0,0.0,0.0,1.0,4.0,2.0,3.0
@@ -60787,6 +60781,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-16,22600375,Mo Bamba,Jazz,Bulls,0,C,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-26,22600440,Mo Bamba,Jazz,Pacers,1,C,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-30,22600475,Mo Bamba,Jazz,Knicks,1,C,27.5,6.0,12.0,1.0,0.0,1.0,0.0,2.0,1.0,5.0,0.0,4.0
+2027-01-01,22600491,Mo Bamba,Jazz,Celtics,1,C,25.0,10.0,9.0,1.0,0.0,1.0,0.0,1.0,1.0,7.0,2.0,0.0
 2025-10-28,22500125,Mohamed Diawara,Knicks,Bucks,0,F,0.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2025-11-02,22500153,Mohamed Diawara,Knicks,Bulls,1,F,0.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2025-11-03,22500159,Mohamed Diawara,Knicks,Wizards,1,F,4.2,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,2.0,0.0
@@ -60999,7 +60994,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600436,Morez Johnson Jr.,Mavericks,Kings,0,F,33.2,14.0,5.0,2.0,0.0,0.0,2.0,0.0,3.0,6.0,6.0,2.0
 2026-12-26,22600444,Morez Johnson Jr.,Mavericks,Suns,1,F,29.7,8.0,10.0,2.0,0.0,0.0,0.0,0.0,1.0,7.0,0.0,4.0
 2026-12-29,22600465,Morez Johnson Jr.,Mavericks,Heat,1,F,27.1,9.0,6.0,0.0,1.0,2.0,2.0,1.0,3.0,5.0,2.0,2.0
-2023-12-31,22300450,Moritz Wagner,Magic,Suns,0,F-C,9.0,5.0,4.0,1.0,1.0,2.0,1.0,0.0,0.0,3.0,0.0,1.0
+2027-01-01,22600490,Morez Johnson Jr.,Mavericks,Rockets,0,F,27.8,8.0,8.0,4.0,0.0,1.0,3.0,1.0,0.0,8.0,2.0,6.0
 2024-01-02,22300463,Moritz Wagner,Magic,Warriors,0,F-C,15.0,12.0,5.0,1.0,1.0,2.0,1.0,0.0,1.0,8.0,1.0,3.0
 2024-01-03,22300476,Moritz Wagner,Magic,Kings,0,F-C,12.0,2.0,3.0,2.0,0.0,1.0,0.0,0.0,3.0,2.0,2.0,1.0
 2024-01-05,22300488,Moritz Wagner,Magic,Nuggets,0,F-C,37.0,19.0,11.0,3.0,2.0,4.0,2.0,0.0,0.0,14.0,2.0,3.0
@@ -61551,6 +61546,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-22,22600422,Moussa Cisse,Mavericks,Warriors,0,C,5.5,0.0,5.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0.0,1.0
 2026-12-23,22600436,Moussa Cisse,Mavericks,Kings,0,C,4.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0
 2026-12-26,22600444,Moussa Cisse,Mavericks,Suns,1,C,2.4,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0
+2027-01-01,22600490,Moussa Cisse,Mavericks,Rockets,0,C,26.7,8.0,12.0,1.0,0.0,0.0,3.0,1.0,1.0,6.0,2.0,4.0
 2024-01-01,22300458,Moussa Diabate,Clippers,Heat,1,F,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-03-01,22300865,Moussa Diabate,Clippers,Wizards,1,F,6.0,2.0,4.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,2.0,1.0
 2024-10-23,22400068,Moussa Diabate,Hornets,Rockets,0,F,14.6,2.0,5.0,0.0,0.0,0.0,1.0,2.0,0.0,4.0,0.0,2.0
@@ -62128,7 +62124,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-05-17,42500207,Nae'Qwan Tomlin,Cavaliers,Pistons,0,F,4.0,2.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0
 2026-05-21,42500302,Nae'Qwan Tomlin,Cavaliers,Knicks,0,F,1.2,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
 2026-05-25,42500304,Nae'Qwan Tomlin,Cavaliers,Knicks,1,F,6.9,2.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,1.0
-2023-12-31,22300446,Naji Marshall,Pelicans,Lakers,1,F,21.0,6.0,5.0,3.0,0.0,3.0,0.0,0.0,0.0,8.0,0.0,2.0
 2024-01-02,22300461,Naji Marshall,Pelicans,Nets,1,F,15.0,6.0,2.0,1.0,0.0,2.0,1.0,1.0,0.0,6.0,2.0,1.0
 2024-01-03,22300471,Naji Marshall,Pelicans,Timberwolves,0,F,14.0,2.0,2.0,0.0,0.0,2.0,1.0,0.0,0.0,4.0,0.0,0.0
 2024-01-05,22300486,Naji Marshall,Pelicans,Clippers,1,F,17.0,9.0,3.0,1.0,1.0,1.0,1.0,0.0,2.0,9.0,0.0,3.0
@@ -62348,6 +62343,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-22,22600422,Naji Marshall,Mavericks,Warriors,0,F,12.2,3.0,0.0,1.0,1.0,1.0,1.0,0.0,2.0,1.0,0.0,0.0
 2026-12-26,22600444,Naji Marshall,Mavericks,Suns,1,F,15.2,10.0,1.0,1.0,1.0,3.0,1.0,0.0,0.0,6.0,5.0,0.0
 2026-12-29,22600465,Naji Marshall,Mavericks,Heat,1,F,23.7,15.0,3.0,4.0,2.0,3.0,2.0,0.0,2.0,8.0,3.0,1.0
+2027-01-01,22600490,Naji Marshall,Mavericks,Rockets,0,F,27.5,14.0,3.0,2.0,0.0,3.0,0.0,0.0,3.0,11.0,5.0,1.0
 2024-01-11,22300531,Nassir Little,Suns,Lakers,0,G-F,4.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0
 2024-01-19,22300588,Nassir Little,Suns,Pelicans,0,G-F,3.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-24,22300625,Nassir Little,Suns,Mavericks,0,G-F,3.0,2.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
@@ -62400,6 +62396,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Nate Ament,Bucks,Magic,0,F,18.0,9.0,3.0,0.0,1.0,3.0,0.0,0.0,0.0,5.0,4.0,1.0
 2026-12-29,22600467,Nate Ament,Bucks,Thunder,0,F,27.4,11.0,5.0,0.0,3.0,7.0,1.0,0.0,0.0,10.0,4.0,1.0
 2026-12-31,22600478,Nate Ament,Bucks,Hawks,0,F,25.6,17.0,3.0,1.0,1.0,1.0,1.0,0.0,1.0,9.0,4.0,0.0
+2027-01-01,22600489,Nate Ament,Bucks,76ers,1,F,28.3,11.0,3.0,1.0,0.0,5.0,0.0,0.0,1.0,10.0,2.0,1.0
 2026-12-02,22600339,Nate Bittle,Raptors,Spurs,0,C,9.5,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0.0,0.0
 2026-12-13,22600350,Nate Bittle,Raptors,Thunder,0,C,6.5,2.0,1.0,0.0,0.0,3.0,0.0,0.0,2.0,4.0,0.0,1.0
 2026-12-14,22600355,Nate Bittle,Raptors,Hornets,0,C,11.2,3.0,0.0,1.0,1.0,2.0,0.0,1.0,1.0,3.0,0.0,0.0
@@ -62410,6 +62407,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600442,Nate Bittle,Raptors,Magic,0,C,7.1,4.0,2.0,0.0,0.0,1.0,1.0,2.0,0.0,3.0,0.0,0.0
 2026-12-28,22600458,Nate Bittle,Raptors,Pelicans,1,C,4.9,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-30,22600472,Nate Bittle,Raptors,Wizards,1,C,7.8,0.0,3.0,0.0,0.0,2.0,0.0,0.0,0.0,3.0,0.0,1.0
+2027-01-01,22600488,Nate Bittle,Raptors,Clippers,1,C,18.6,5.0,5.0,4.0,1.0,4.0,0.0,5.0,2.0,5.0,2.0,2.0
 2024-01-26,22300635,Nate Hinton,Rockets,Hornets,0,G-F,6.0,2.0,3.0,1.0,0.0,0.0,0.0,1.0,1.0,2.0,0.0,0.0
 2024-02-02,22300692,Nate Hinton,Rockets,Raptors,1,G-F,3.0,2.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,2.0,0.0,0.0
 2024-02-04,22300709,Nate Hinton,Rockets,Timberwolves,0,G-F,4.0,5.0,1.0,2.0,1.0,2.0,0.0,0.0,0.0,2.0,2.0,0.0
@@ -62771,7 +62769,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600439,Naz Reid,Hornets,Hawks,0,F-C,33.7,31.0,10.0,3.0,3.0,7.0,1.0,0.0,3.0,18.0,7.0,2.0
 2026-12-29,22600463,Naz Reid,Hornets,Magic,1,F-C,30.7,20.0,10.0,5.0,4.0,7.0,2.0,3.0,2.0,14.0,0.0,0.0
 2026-12-31,22600477,Naz Reid,Hornets,Spurs,1,F-C,39.5,15.0,7.0,4.0,1.0,5.0,1.0,1.0,3.0,15.0,6.0,0.0
-2023-12-31,22300448,Neemias Queta,Celtics,Spurs,0,C,5.0,5.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,2.0,1.0,0.0
 2024-01-05,22300479,Neemias Queta,Celtics,Jazz,1,C,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-11,22300528,Neemias Queta,Celtics,Bucks,0,C,12.0,4.0,3.0,0.0,0.0,0.0,0.0,1.0,1.0,4.0,0.0,1.0
 2024-01-17,22300571,Neemias Queta,Celtics,Spurs,1,C,12.0,6.0,8.0,0.0,0.0,0.0,0.0,2.0,0.0,4.0,2.0,4.0
@@ -62970,7 +62967,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600011,Neemias Queta,Celtics,Heat,1,C,27.6,15.0,9.0,3.0,1.0,1.0,0.0,3.0,3.0,7.0,2.0,1.0
 2026-12-28,22600459,Neemias Queta,Celtics,Cavaliers,1,C,23.3,16.0,7.0,1.0,0.0,0.0,0.0,1.0,0.0,9.0,2.0,4.0
 2026-12-30,22600473,Neemias Queta,Celtics,Bulls,0,C,20.0,11.0,5.0,0.0,1.0,1.0,1.0,2.0,0.0,9.0,4.0,2.0
-2023-12-31,22300447,Nic Claxton,Nets,Thunder,0,C,36.0,15.0,16.0,5.0,0.0,0.0,1.0,1.0,0.0,11.0,10.0,6.0
+2027-01-01,22600491,Neemias Queta,Celtics,Jazz,0,C,18.5,4.0,5.0,1.0,0.0,3.0,1.0,2.0,1.0,5.0,2.0,1.0
 2024-01-02,22300461,Nic Claxton,Nets,Pelicans,0,C,22.0,8.0,3.0,1.0,0.0,0.0,0.0,2.0,0.0,7.0,0.0,0.0
 2024-01-03,22300469,Nic Claxton,Nets,Rockets,0,C,27.0,12.0,13.0,0.0,0.0,0.0,1.0,2.0,1.0,8.0,0.0,5.0
 2024-01-05,22300481,Nic Claxton,Nets,Thunder,1,C,33.0,23.0,13.0,3.0,0.0,0.0,1.0,0.0,3.0,11.0,10.0,8.0
@@ -64662,6 +64659,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Nikola Vucevic,Magic,Bucks,1,C,26.1,2.0,7.0,4.0,0.0,3.0,2.0,1.0,2.0,6.0,0.0,1.0
 2026-12-29,22600463,Nikola Vucevic,Magic,Hornets,0,C,25.2,11.0,7.0,1.0,2.0,5.0,1.0,1.0,0.0,8.0,2.0,2.0
 2026-12-31,22600480,Nikola Vucevic,Magic,Pacers,0,C,27.6,13.0,9.0,4.0,3.0,3.0,0.0,1.0,0.0,6.0,0.0,0.0
+2027-01-01,22600487,Nikola Vucevic,Magic,Pistons,0,C,26.8,15.0,6.0,4.0,1.0,3.0,0.0,0.0,0.0,10.0,2.0,0.0
 2025-10-22,22500088,Nique Clifford,Kings,Suns,0,G,23.4,2.0,8.0,2.0,0.0,0.0,2.0,1.0,1.0,3.0,0.0,3.0
 2025-11-01,22500142,Nique Clifford,Kings,Bucks,0,G,15.5,0.0,3.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0
 2025-11-03,22500162,Nique Clifford,Kings,Nuggets,0,G,18.4,8.0,1.0,3.0,0.0,2.0,0.0,1.0,0.0,9.0,0.0,1.0
@@ -66501,7 +66499,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-11-18,22600259,Oscar Tshiebwe,Rockets,Pacers,0,F-C,10.8,4.0,4.0,3.0,0.0,0.0,1.0,0.0,0.0,2.0,2.0,2.0
 2026-11-28,22600301,Oscar Tshiebwe,Rockets,76ers,1,F-C,7.1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
 2026-12-27,22600446,Oscar Tshiebwe,Rockets,Thunder,1,F-C,1.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300448,Oshae Brissett,Celtics,Spurs,0,G-F,21.0,4.0,6.0,0.0,0.0,0.0,2.0,0.0,0.0,5.0,1.0,3.0
 2024-01-05,22300479,Oshae Brissett,Celtics,Jazz,1,G-F,17.0,6.0,3.0,2.0,0.0,2.0,2.0,0.0,0.0,5.0,2.0,1.0
 2024-01-06,22300493,Oshae Brissett,Celtics,Pacers,0,G-F,19.0,8.0,8.0,0.0,1.0,3.0,0.0,1.0,0.0,9.0,1.0,5.0
 2024-01-08,22300507,Oshae Brissett,Celtics,Pacers,0,G-F,15.0,6.0,6.0,0.0,1.0,4.0,2.0,0.0,0.0,4.0,6.0,2.0
@@ -66879,6 +66876,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-21,22600417,Ousmane Dieng,Bucks,Spurs,0,F,27.2,12.0,4.0,6.0,0.0,3.0,1.0,0.0,4.0,10.0,2.0,1.0
 2026-12-29,22600467,Ousmane Dieng,Bucks,Thunder,0,F,23.4,9.0,3.0,5.0,1.0,2.0,0.0,0.0,3.0,8.0,0.0,0.0
 2026-12-31,22600478,Ousmane Dieng,Bucks,Hawks,0,F,24.2,3.0,7.0,8.0,1.0,4.0,0.0,1.0,2.0,6.0,0.0,4.0
+2027-01-01,22600489,Ousmane Dieng,Bucks,76ers,1,F,23.6,7.0,4.0,3.0,1.0,4.0,0.0,1.0,2.0,7.0,0.0,2.0
 2024-02-23,22300807,P.J. Tucker,Clippers,Grizzlies,0,F,14.0,0.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
 2024-02-25,22300827,P.J. Tucker,Clippers,Kings,1,F,5.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-02-28,22300848,P.J. Tucker,Clippers,Lakers,1,F,11.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
@@ -67229,7 +67227,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600449,Pacome Dadiet,Knicks,Nets,1,F,5.9,2.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,1.0
 2026-12-30,22600475,Pacome Dadiet,Knicks,Jazz,0,F,2.8,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-31,22600485,Pacome Dadiet,Knicks,Suns,0,F,30.8,12.0,1.0,2.0,2.0,7.0,1.0,0.0,0.0,10.0,0.0,0.0
-2023-12-31,22300450,Paolo Banchero,Magic,Suns,0,F,37.0,28.0,9.0,7.0,2.0,6.0,0.0,1.0,3.0,23.0,2.0,0.0
 2024-01-02,22300463,Paolo Banchero,Magic,Warriors,0,F,34.0,27.0,12.0,6.0,3.0,8.0,2.0,1.0,5.0,20.0,11.0,4.0
 2024-01-03,22300476,Paolo Banchero,Magic,Kings,0,F,45.0,43.0,4.0,5.0,6.0,9.0,0.0,0.0,8.0,25.0,14.0,1.0
 2024-01-05,22300488,Paolo Banchero,Magic,Nuggets,0,F,40.0,32.0,10.0,11.0,1.0,4.0,3.0,0.0,5.0,21.0,19.0,1.0
@@ -68231,7 +68228,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-21,22600414,Patrick Williams,Bulls,Heat,0,F,18.4,9.0,4.0,0.0,3.0,4.0,2.0,0.0,0.0,6.0,0.0,0.0
 2026-12-29,22600462,Patrick Williams,Bulls,Hawks,0,F,5.8,6.0,1.0,1.0,2.0,2.0,0.0,0.0,0.0,3.0,0.0,0.0
 2026-12-30,22600473,Patrick Williams,Bulls,Celtics,1,F,19.1,5.0,2.0,1.0,1.0,2.0,0.0,1.0,0.0,3.0,0.0,0.0
-2023-12-31,22300445,Patty Mills,Hawks,Wizards,0,G,8.0,0.0,2.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-10,22300521,Patty Mills,Hawks,76ers,1,G,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-12,22300533,Patty Mills,Hawks,Pacers,1,G,14.0,2.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,3.0,0.0,1.0
 2024-01-19,22300587,Patty Mills,Hawks,Heat,0,G,18.0,11.0,3.0,2.0,3.0,5.0,1.0,0.0,1.0,6.0,0.0,0.0
@@ -68459,6 +68455,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600011,Paul George,Celtics,Heat,1,F,25.3,6.0,3.0,2.0,2.0,7.0,1.0,0.0,2.0,10.0,0.0,0.0
 2026-12-28,22600459,Paul George,Celtics,Cavaliers,1,F,34.6,20.0,8.0,6.0,4.0,8.0,5.0,1.0,2.0,16.0,0.0,0.0
 2026-12-30,22600473,Paul George,Celtics,Bulls,0,F,33.5,25.0,5.0,3.0,4.0,7.0,2.0,0.0,3.0,15.0,3.0,1.0
+2027-01-01,22600491,Paul George,Celtics,Jazz,0,F,34.8,33.0,8.0,4.0,4.0,9.0,1.0,0.0,2.0,16.0,10.0,0.0
 2024-01-02,22300459,Paul Reed,76ers,Bulls,1,F,12.0,2.0,4.0,0.0,0.0,0.0,2.0,0.0,0.0,3.0,0.0,0.0
 2024-01-05,22300483,Paul Reed,76ers,Knicks,1,F,11.0,6.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,5.0,0.0,0.0
 2024-01-06,22300495,Paul Reed,76ers,Jazz,1,F,24.0,16.0,6.0,1.0,0.0,0.0,0.0,0.0,1.0,12.0,4.0,3.0
@@ -68667,7 +68664,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600443,Paul Reed,Pistons,Bulls,0,F,21.2,8.0,5.0,3.0,0.0,0.0,2.0,1.0,0.0,7.0,4.0,2.0
 2026-12-27,22600452,Paul Reed,Pistons,Trail Blazers,1,F,25.6,15.0,11.0,1.0,1.0,2.0,2.0,3.0,2.0,11.0,0.0,4.0
 2026-12-30,22600471,Paul Reed,Pistons,Pelicans,1,F,22.1,2.0,5.0,2.0,0.0,1.0,2.0,3.0,1.0,5.0,0.0,0.0
-2023-12-31,22300448,Payton Pritchard,Celtics,Spurs,0,G,18.0,9.0,3.0,7.0,1.0,5.0,0.0,0.0,0.0,8.0,2.0,1.0
+2027-01-01,22600487,Paul Reed,Pistons,Magic,1,F,5.5,2.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,2.0,0.0,0.0
 2024-01-02,22300462,Payton Pritchard,Celtics,Thunder,0,G,25.0,5.0,3.0,4.0,1.0,4.0,2.0,0.0,0.0,5.0,0.0,1.0
 2024-01-05,22300479,Payton Pritchard,Celtics,Jazz,1,G,23.0,7.0,2.0,4.0,1.0,7.0,1.0,0.0,3.0,10.0,0.0,1.0
 2024-01-06,22300493,Payton Pritchard,Celtics,Pacers,0,G,15.0,5.0,2.0,0.0,1.0,3.0,1.0,0.0,0.0,5.0,0.0,0.0
@@ -68944,6 +68941,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600011,Payton Pritchard,Celtics,Heat,1,G,26.9,19.0,2.0,6.0,3.0,6.0,0.0,0.0,3.0,11.0,0.0,1.0
 2026-12-28,22600459,Payton Pritchard,Celtics,Cavaliers,1,G,34.4,28.0,3.0,5.0,7.0,12.0,1.0,0.0,3.0,16.0,1.0,1.0
 2026-12-30,22600473,Payton Pritchard,Celtics,Bulls,0,G,35.0,27.0,5.0,2.0,5.0,12.0,1.0,0.0,2.0,19.0,2.0,3.0
+2027-01-01,22600491,Payton Pritchard,Celtics,Jazz,0,G,30.8,10.0,4.0,6.0,2.0,7.0,0.0,1.0,2.0,11.0,0.0,1.0
 2026-03-18,22501000,Payton Sandfort,Thunder,Nets,0,F,4.4,3.0,1.0,0.0,1.0,2.0,0.0,0.0,1.0,3.0,0.0,0.0
 2026-03-27,22501070,Payton Sandfort,Thunder,Bulls,1,F,2.1,1.0,1.0,0.0,0.0,2.0,0.0,0.0,0.0,2.0,2.0,0.0
 2026-04-10,22501182,Payton Sandfort,Thunder,Nuggets,0,F,28.2,8.0,4.0,0.0,1.0,4.0,0.0,0.0,0.0,8.0,2.0,0.0
@@ -69193,6 +69191,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Pete Nance,Bucks,Magic,0,F,16.5,3.0,1.0,0.0,1.0,2.0,0.0,0.0,2.0,2.0,0.0,0.0
 2026-12-29,22600467,Pete Nance,Bucks,Thunder,0,F,11.2,3.0,2.0,0.0,1.0,2.0,0.0,1.0,1.0,2.0,0.0,1.0
 2026-12-31,22600478,Pete Nance,Bucks,Hawks,0,F,19.6,5.0,4.0,4.0,1.0,1.0,0.0,0.0,1.0,3.0,0.0,2.0
+2027-01-01,22600489,Pete Nance,Bucks,76ers,1,F,9.4,2.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,0.0
 2024-01-01,22300455,Peyton Watson,Nuggets,Hornets,1,G,19.0,8.0,4.0,1.0,2.0,4.0,1.0,1.0,0.0,6.0,0.0,0.0
 2024-01-04,22300478,Peyton Watson,Nuggets,Warriors,0,G,19.0,19.0,5.0,0.0,2.0,4.0,0.0,0.0,0.0,10.0,6.0,1.0
 2024-01-05,22300488,Peyton Watson,Nuggets,Magic,1,G,12.0,4.0,1.0,0.0,0.0,2.0,0.0,0.0,0.0,6.0,0.0,1.0
@@ -70282,6 +70281,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600442,RJ Barrett,Raptors,Magic,0,G-F,38.4,28.0,9.0,5.0,1.0,5.0,0.0,0.0,2.0,21.0,6.0,2.0
 2026-12-28,22600458,RJ Barrett,Raptors,Pelicans,1,G-F,35.8,27.0,4.0,5.0,1.0,4.0,0.0,1.0,6.0,20.0,11.0,1.0
 2026-12-30,22600472,RJ Barrett,Raptors,Wizards,1,G-F,35.7,35.0,5.0,6.0,2.0,7.0,0.0,0.0,3.0,20.0,13.0,0.0
+2027-01-01,22600488,RJ Barrett,Raptors,Clippers,1,G-F,26.2,25.0,5.0,5.0,1.0,4.0,0.0,0.0,0.0,16.0,9.0,0.0
 2026-12-27,22600453,Rafael Castro,Hawks,Spurs,0,C,4.2,3.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,1.0
 2024-04-09,22301151,RaiQuan Gray,Spurs,Grizzlies,0,F,3.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2024-04-10,22301163,RaiQuan Gray,Spurs,Thunder,0,F,12.0,13.0,0.0,2.0,3.0,5.0,1.0,0.0,0.0,8.0,0.0,0.0
@@ -70556,6 +70556,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-11-28,22600301,Rayan Rupert,76ers,Rockets,0,G-F,26.7,10.0,7.0,1.0,1.0,5.0,1.0,0.0,2.0,9.0,2.0,2.0
 2026-12-02,22600328,Rayan Rupert,76ers,Nuggets,1,G-F,3.6,0.0,3.0,1.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-23,22600430,Rayan Rupert,76ers,Rockets,1,G-F,5.5,2.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0
+2027-01-01,22600489,Rayan Rupert,76ers,Bucks,0,G-F,2.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-10-29,22400116,Reece Beekman,Warriors,Pelicans,1,G,2.4,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
 2024-10-30,22400126,Reece Beekman,Warriors,Pelicans,1,G,1.2,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
 2024-12-19,22400364,Reece Beekman,Nets,Raptors,0,G,3.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
@@ -70766,6 +70767,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600446,Reed Sheppard,Rockets,Thunder,1,G,16.4,4.0,1.0,0.0,0.0,4.0,2.0,0.0,1.0,8.0,4.0,0.0
 2026-12-29,22600470,Reed Sheppard,Rockets,Lakers,0,G,23.3,23.0,1.0,1.0,7.0,9.0,2.0,0.0,0.0,12.0,0.0,0.0
 2026-12-30,22600476,Reed Sheppard,Rockets,Warriors,0,G,31.2,15.0,2.0,5.0,3.0,6.0,4.0,2.0,3.0,10.0,2.0,0.0
+2027-01-01,22600490,Reed Sheppard,Rockets,Mavericks,1,G,11.6,5.0,0.0,1.0,1.0,5.0,0.0,1.0,2.0,6.0,0.0,0.0
 2024-01-01,22300453,Reggie Bullock,Rockets,Pistons,1,G-F,14.0,7.0,2.0,2.0,1.0,2.0,0.0,0.0,1.0,5.0,0.0,0.0
 2024-01-03,22300469,Reggie Bullock,Rockets,Nets,1,G-F,7.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-01-05,22300485,Reggie Bullock,Rockets,Timberwolves,1,G-F,7.0,5.0,1.0,0.0,1.0,2.0,0.0,0.0,0.0,4.0,0.0,0.0
@@ -71359,6 +71361,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-18,22600387,Ron Harper Jr.,Celtics,Jazz,1,G-F,12.0,6.0,1.0,0.0,2.0,4.0,0.0,0.0,0.0,4.0,0.0,1.0
 2026-12-25,22600011,Ron Harper Jr.,Celtics,Heat,1,G-F,6.6,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,1.0
 2026-12-30,22600473,Ron Harper Jr.,Celtics,Bulls,0,G-F,0.7,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2027-01-01,22600491,Ron Harper Jr.,Celtics,Jazz,0,G-F,5.5,5.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,2.0,0.0,0.0
 2024-10-23,22400063,Ronald Holland II,Pistons,Pacers,1,F,15.2,6.0,3.0,0.0,0.0,3.0,2.0,0.0,1.0,6.0,2.0,1.0
 2024-10-25,22400080,Ronald Holland II,Pistons,Cavaliers,0,F,17.1,4.0,7.0,1.0,0.0,2.0,0.0,1.0,1.0,6.0,0.0,0.0
 2024-10-26,22400089,Ronald Holland II,Pistons,Celtics,1,F,6.1,5.0,1.0,1.0,1.0,3.0,0.0,0.0,0.0,4.0,0.0,0.0
@@ -71562,7 +71565,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600443,Ronald Holland II,Pistons,Bulls,0,F,22.9,16.0,8.0,1.0,1.0,1.0,1.0,2.0,1.0,8.0,4.0,2.0
 2026-12-27,22600452,Ronald Holland II,Pistons,Trail Blazers,1,F,16.6,15.0,2.0,0.0,0.0,1.0,2.0,0.0,1.0,8.0,8.0,0.0
 2026-12-30,22600471,Ronald Holland II,Pistons,Pelicans,1,F,24.2,11.0,6.0,0.0,1.0,2.0,1.0,1.0,3.0,9.0,2.0,1.0
-2023-12-31,22300447,Royce O'Neale,Nets,Thunder,0,F,20.0,5.0,3.0,2.0,1.0,7.0,1.0,0.0,0.0,9.0,0.0,1.0
+2027-01-01,22600487,Ronald Holland II,Pistons,Magic,1,F,18.9,11.0,3.0,6.0,2.0,3.0,1.0,0.0,1.0,8.0,2.0,0.0
 2024-01-02,22300461,Royce O'Neale,Nets,Pelicans,0,F,27.0,0.0,8.0,5.0,0.0,5.0,1.0,0.0,3.0,6.0,0.0,4.0
 2024-01-03,22300469,Royce O'Neale,Nets,Rockets,0,F,29.0,13.0,4.0,3.0,2.0,8.0,2.0,0.0,1.0,13.0,2.0,1.0
 2024-01-05,22300481,Royce O'Neale,Nets,Thunder,1,F,16.0,5.0,4.0,2.0,1.0,2.0,1.0,0.0,5.0,4.0,0.0,2.0
@@ -72061,7 +72064,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600455,Rudy Gobert,Timberwolves,Warriors,0,C,35.9,17.0,14.0,0.0,0.0,0.0,1.0,0.0,1.0,8.0,9.0,3.0
 2026-12-28,22600461,Rudy Gobert,Timberwolves,Nuggets,0,C,35.6,17.0,20.0,6.0,0.0,0.0,1.0,0.0,2.0,7.0,11.0,6.0
 2026-12-31,22600481,Rudy Gobert,Timberwolves,Nuggets,1,C,40.2,20.0,16.0,4.0,0.0,1.0,0.0,4.0,1.0,13.0,6.0,6.0
-2023-12-31,22300446,Rui Hachimura,Lakers,Pelicans,0,F,7.0,4.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0,2.0,0.0
 2024-01-13,22300549,Rui Hachimura,Lakers,Jazz,0,F,18.0,17.0,3.0,1.0,0.0,2.0,1.0,0.0,0.0,12.0,6.0,1.0
 2024-01-15,22300565,Rui Hachimura,Lakers,Thunder,1,F,20.0,12.0,3.0,0.0,2.0,3.0,0.0,2.0,1.0,8.0,0.0,1.0
 2024-01-17,22300577,Rui Hachimura,Lakers,Mavericks,1,F,22.0,6.0,4.0,1.0,1.0,4.0,2.0,0.0,0.0,6.0,2.0,1.0
@@ -73058,7 +73060,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-04-03,22301110,Saben Lee,Suns,Cavaliers,1,G,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-04-10,22301165,Saben Lee,Suns,Clippers,0,G,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-04-14,22301194,Saben Lee,Suns,Timberwolves,0,G,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300445,Saddiq Bey,Hawks,Wizards,0,G-F,32.0,11.0,11.0,0.0,2.0,5.0,0.0,1.0,1.0,10.0,3.0,3.0
 2024-01-03,22300467,Saddiq Bey,Hawks,Thunder,1,G-F,35.0,10.0,8.0,2.0,2.0,8.0,0.0,1.0,0.0,12.0,2.0,2.0
 2024-01-05,22300480,Saddiq Bey,Hawks,Pacers,0,G-F,30.0,9.0,4.0,2.0,1.0,6.0,0.0,0.0,1.0,7.0,4.0,3.0
 2024-01-07,22300499,Saddiq Bey,Hawks,Magic,0,G-F,38.0,16.0,7.0,2.0,2.0,4.0,1.0,0.0,0.0,10.0,5.0,1.0
@@ -73197,7 +73198,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600441,Saddiq Bey,Pelicans,Nets,0,G-F,25.3,17.0,8.0,2.0,2.0,6.0,2.0,0.0,0.0,10.0,5.0,2.0
 2026-12-28,22600458,Saddiq Bey,Pelicans,Raptors,0,G-F,22.6,16.0,3.0,2.0,2.0,5.0,1.0,0.0,1.0,11.0,2.0,0.0
 2026-12-31,22600483,Saddiq Bey,Pelicans,Lakers,1,G-F,31.0,13.0,6.0,0.0,0.0,4.0,1.0,0.0,0.0,11.0,3.0,3.0
-2023-12-31,22300448,Sam Hauser,Celtics,Spurs,0,F,20.0,11.0,4.0,1.0,3.0,5.0,0.0,0.0,1.0,6.0,0.0,0.0
 2024-01-02,22300462,Sam Hauser,Celtics,Thunder,0,F,10.0,6.0,1.0,0.0,2.0,3.0,0.0,0.0,0.0,3.0,0.0,0.0
 2024-01-05,22300479,Sam Hauser,Celtics,Jazz,1,F,23.0,13.0,5.0,1.0,3.0,7.0,1.0,0.0,0.0,10.0,0.0,1.0
 2024-01-06,22300493,Sam Hauser,Celtics,Pacers,0,F,16.0,5.0,4.0,1.0,1.0,5.0,0.0,0.0,1.0,6.0,0.0,0.0
@@ -73461,6 +73461,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600011,Sam Hauser,Celtics,Heat,1,F,15.0,3.0,1.0,0.0,1.0,2.0,0.0,0.0,1.0,2.0,0.0,0.0
 2026-12-28,22600459,Sam Hauser,Celtics,Cavaliers,1,F,17.4,6.0,2.0,1.0,2.0,6.0,1.0,0.0,1.0,6.0,0.0,1.0
 2026-12-30,22600473,Sam Hauser,Celtics,Bulls,0,F,17.7,6.0,3.0,0.0,2.0,6.0,1.0,0.0,1.0,7.0,0.0,0.0
+2027-01-01,22600491,Sam Hauser,Celtics,Jazz,0,F,23.6,0.0,1.0,3.0,0.0,5.0,0.0,0.0,0.0,6.0,0.0,0.0
 2024-01-01,22300452,Sam Merrill,Cavaliers,Raptors,0,G,16.0,16.0,3.0,1.0,4.0,8.0,0.0,0.0,1.0,11.0,0.0,0.0
 2024-01-03,22300465,Sam Merrill,Cavaliers,Wizards,1,G,28.0,11.0,5.0,6.0,3.0,9.0,0.0,0.0,0.0,11.0,0.0,1.0
 2024-01-05,22300482,Sam Merrill,Cavaliers,Wizards,1,G,26.0,11.0,2.0,2.0,3.0,9.0,1.0,0.0,0.0,12.0,0.0,0.0
@@ -73690,7 +73691,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600447,Sam Merrill,Cavaliers,Wizards,1,G,28.6,10.0,8.0,2.0,2.0,4.0,1.0,0.0,3.0,8.0,0.0,3.0
 2026-12-28,22600459,Sam Merrill,Cavaliers,Celtics,0,G,31.5,15.0,6.0,3.0,5.0,10.0,0.0,0.0,0.0,11.0,0.0,3.0
 2026-12-31,22600479,Sam Merrill,Cavaliers,Clippers,1,G,30.6,8.0,6.0,3.0,2.0,8.0,1.0,0.0,0.0,9.0,0.0,2.0
-2023-12-31,22300448,Sandro Mamukelashvili,Spurs,Celtics,1,F-C,19.0,7.0,7.0,4.0,1.0,5.0,0.0,0.0,0.0,9.0,0.0,2.0
 2024-01-02,22300460,Sandro Mamukelashvili,Spurs,Grizzlies,0,F-C,2.0,3.0,0.0,0.0,1.0,1.0,0.0,1.0,1.0,1.0,0.0,0.0
 2024-01-04,22300477,Sandro Mamukelashvili,Spurs,Bucks,1,F-C,2.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-10,22300519,Sandro Mamukelashvili,Spurs,Pistons,0,F-C,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -73900,7 +73900,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600457,Sandro Mamukelashvili,Lakers,Grizzlies,1,F-C,15.8,6.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,5.0,0.0,2.0
 2026-12-29,22600470,Sandro Mamukelashvili,Lakers,Rockets,1,F-C,20.2,8.0,5.0,2.0,0.0,3.0,0.0,0.0,2.0,7.0,1.0,1.0
 2026-12-31,22600483,Sandro Mamukelashvili,Lakers,Pelicans,0,F-C,15.2,2.0,2.0,2.0,0.0,1.0,1.0,1.0,0.0,3.0,0.0,0.0
-2023-12-31,22300449,Santi Aldama,Grizzlies,Kings,1,F-C,14.0,5.0,2.0,1.0,1.0,5.0,0.0,0.0,0.0,6.0,2.0,0.0
 2024-01-02,22300460,Santi Aldama,Grizzlies,Spurs,1,F-C,28.0,13.0,11.0,0.0,1.0,2.0,0.0,1.0,0.0,6.0,2.0,2.0
 2024-01-03,22300470,Santi Aldama,Grizzlies,Raptors,1,F-C,21.0,7.0,8.0,3.0,2.0,4.0,1.0,0.0,1.0,6.0,2.0,1.0
 2024-01-05,22300491,Santi Aldama,Grizzlies,Lakers,0,F-C,9.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0
@@ -74073,7 +74072,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600436,Santi Aldama,Mavericks,Kings,0,F-C,24.2,2.0,5.0,2.0,0.0,3.0,1.0,0.0,1.0,4.0,0.0,2.0
 2026-12-26,22600444,Santi Aldama,Mavericks,Suns,1,F-C,26.0,18.0,3.0,2.0,3.0,4.0,0.0,0.0,3.0,8.0,3.0,2.0
 2026-12-29,22600465,Santi Aldama,Mavericks,Heat,1,F-C,32.0,24.0,5.0,2.0,4.0,6.0,1.0,0.0,2.0,16.0,3.0,4.0
-2023-12-31,22300449,Sasha Vezenkov,Kings,Grizzlies,0,F,3.0,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0
+2027-01-01,22600490,Santi Aldama,Mavericks,Rockets,0,F-C,34.0,23.0,7.0,5.0,2.0,4.0,1.0,0.0,1.0,13.0,3.0,3.0
 2024-01-07,22300500,Sasha Vezenkov,Kings,Pelicans,1,F,20.0,11.0,2.0,0.0,1.0,5.0,0.0,0.0,0.0,9.0,0.0,1.0
 2024-01-12,22300532,Sasha Vezenkov,Kings,76ers,0,F,8.0,2.0,5.0,0.0,0.0,1.0,0.0,0.0,1.0,5.0,0.0,5.0
 2024-01-14,22300552,Sasha Vezenkov,Kings,Bucks,0,F,6.0,4.0,1.0,0.0,0.0,2.0,0.0,0.0,0.0,4.0,0.0,0.0
@@ -74612,6 +74611,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600436,Sergio de Larrea,Mavericks,Kings,0,G,8.7,1.0,3.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0
 2026-12-26,22600444,Sergio de Larrea,Mavericks,Suns,1,G,9.0,2.0,2.0,2.0,0.0,1.0,0.0,0.0,1.0,2.0,0.0,1.0
 2026-12-29,22600465,Sergio de Larrea,Mavericks,Heat,1,G,9.3,4.0,1.0,2.0,0.0,0.0,0.0,0.0,1.0,2.0,1.0,0.0
+2027-01-01,22600490,Sergio de Larrea,Mavericks,Rockets,0,G,22.1,12.0,2.0,3.0,1.0,4.0,1.0,1.0,2.0,10.0,5.0,1.0
 2024-01-03,22300472,Seth Curry,Mavericks,Trail Blazers,1,G,15.0,0.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-01-05,22300487,Seth Curry,Mavericks,Trail Blazers,1,G,20.0,9.0,2.0,1.0,1.0,4.0,0.0,0.0,0.0,9.0,0.0,1.0
 2024-01-07,22300501,Seth Curry,Mavericks,Timberwolves,1,G,11.0,0.0,3.0,0.0,0.0,2.0,1.0,0.0,1.0,3.0,0.0,0.0
@@ -74849,7 +74849,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-24,42500153,Shaedon Sharpe,Trail Blazers,Spurs,1,G,13.8,4.0,3.0,1.0,0.0,0.0,0.0,1.0,0.0,5.0,2.0,2.0
 2026-04-26,42500154,Shaedon Sharpe,Trail Blazers,Spurs,1,G,12.7,8.0,3.0,0.0,1.0,2.0,1.0,0.0,0.0,6.0,2.0,1.0
 2026-04-28,42500155,Shaedon Sharpe,Trail Blazers,Spurs,0,G,6.0,5.0,0.0,0.0,1.0,2.0,0.0,0.0,0.0,5.0,0.0,0.0
-2023-12-31,22300447,Shai Gilgeous-Alexander,Thunder,Nets,1,G,34.0,24.0,4.0,6.0,1.0,2.0,0.0,0.0,1.0,15.0,9.0,0.0
 2024-01-02,22300462,Shai Gilgeous-Alexander,Thunder,Celtics,1,G,36.0,36.0,6.0,7.0,3.0,5.0,1.0,0.0,0.0,22.0,8.0,0.0
 2024-01-03,22300467,Shai Gilgeous-Alexander,Thunder,Hawks,0,G,35.0,33.0,13.0,8.0,2.0,3.0,0.0,0.0,2.0,24.0,11.0,1.0
 2024-01-05,22300481,Shai Gilgeous-Alexander,Thunder,Nets,0,G,35.0,34.0,9.0,6.0,2.0,5.0,0.0,0.0,2.0,19.0,15.0,1.0
@@ -75241,7 +75240,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-09,22501166,Sharife Cooper,Wizards,Bulls,1,G,13.4,9.0,2.0,4.0,1.0,1.0,3.0,1.0,2.0,6.0,0.0,1.0
 2026-04-10,22501172,Sharife Cooper,Wizards,Heat,1,G,21.0,11.0,1.0,7.0,1.0,1.0,1.0,0.0,0.0,7.0,0.0,0.0
 2026-04-12,22501187,Sharife Cooper,Wizards,Cavaliers,0,G,28.1,20.0,2.0,6.0,2.0,4.0,0.0,0.0,3.0,11.0,2.0,2.0
-2023-12-31,22300448,Sidy Cissoko,Spurs,Celtics,1,G,8.0,0.0,2.0,0.0,0.0,2.0,1.0,0.0,0.0,2.0,0.0,0.0
 2024-04-02,22301099,Sidy Cissoko,Spurs,Nuggets,0,G,5.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-04-05,22301123,Sidy Cissoko,Spurs,Pelicans,0,G,5.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0
 2024-04-09,22301151,Sidy Cissoko,Spurs,Grizzlies,0,G,21.0,10.0,3.0,2.0,0.0,1.0,1.0,1.0,0.0,6.0,2.0,2.0
@@ -75719,7 +75717,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-04-07,22301143,Skylar Mays,Lakers,Timberwolves,1,G,2.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
 2024-04-09,22301155,Skylar Mays,Lakers,Warriors,1,G,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-04-14,22301195,Skylar Mays,Lakers,Pelicans,0,G,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
-2023-12-31,22300447,Spencer Dinwiddie,Nets,Thunder,0,G,36.0,13.0,3.0,5.0,1.0,6.0,1.0,0.0,1.0,13.0,4.0,3.0
 2024-01-02,22300461,Spencer Dinwiddie,Nets,Pelicans,0,G,21.0,0.0,0.0,5.0,0.0,4.0,0.0,0.0,1.0,6.0,0.0,0.0
 2024-01-03,22300469,Spencer Dinwiddie,Nets,Rockets,0,G,28.0,11.0,1.0,5.0,2.0,3.0,2.0,0.0,1.0,5.0,5.0,0.0
 2024-01-05,22300481,Spencer Dinwiddie,Nets,Thunder,1,G,33.0,23.0,3.0,4.0,3.0,7.0,0.0,1.0,2.0,12.0,6.0,0.0
@@ -76494,7 +76491,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600430,Steven Adams,Rockets,76ers,0,C,12.9,2.0,4.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,4.0,2.0
 2026-12-27,22600446,Steven Adams,Rockets,Thunder,1,C,6.5,1.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,4.0,0.0
 2026-12-29,22600470,Steven Adams,Rockets,Lakers,0,C,12.8,2.0,3.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0
-2023-12-31,22300448,Svi Mykhailiuk,Celtics,Spurs,0,G-F,8.0,0.0,1.0,0.0,0.0,4.0,1.0,0.0,1.0,4.0,0.0,0.0
+2027-01-01,22600490,Steven Adams,Rockets,Mavericks,1,C,10.4,4.0,6.0,0.0,0.0,0.0,1.0,0.0,0.0,4.0,0.0,4.0
 2024-01-05,22300479,Svi Mykhailiuk,Celtics,Jazz,1,G-F,14.0,3.0,3.0,0.0,1.0,6.0,0.0,0.0,0.0,7.0,0.0,0.0
 2024-01-06,22300493,Svi Mykhailiuk,Celtics,Pacers,0,G-F,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-08,22300507,Svi Mykhailiuk,Celtics,Pacers,0,G-F,4.0,2.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,4.0,1.0
@@ -76646,6 +76643,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600440,Svi Mykhailiuk,Jazz,Pacers,1,G-F,20.9,6.0,0.0,0.0,2.0,6.0,0.0,1.0,1.0,7.0,0.0,0.0
 2026-12-27,22600451,Svi Mykhailiuk,Jazz,Kings,0,G-F,27.5,10.0,3.0,1.0,2.0,2.0,0.0,1.0,0.0,4.0,0.0,2.0
 2026-12-30,22600475,Svi Mykhailiuk,Jazz,Knicks,1,G-F,27.0,23.0,6.0,3.0,7.0,9.0,1.0,0.0,1.0,10.0,2.0,1.0
+2027-01-01,22600491,Svi Mykhailiuk,Jazz,Celtics,1,G-F,29.2,14.0,4.0,4.0,4.0,10.0,1.0,0.0,2.0,12.0,2.0,1.0
 2024-01-01,22300454,T.J. McConnell,Pacers,Bucks,0,G,21.0,16.0,4.0,9.0,0.0,1.0,1.0,0.0,0.0,9.0,8.0,1.0
 2024-01-03,22300466,T.J. McConnell,Pacers,Bucks,1,G,18.0,6.0,6.0,3.0,0.0,1.0,0.0,0.0,1.0,6.0,2.0,0.0
 2024-01-05,22300480,T.J. McConnell,Pacers,Hawks,1,G,22.0,10.0,3.0,10.0,0.0,0.0,3.0,0.0,1.0,6.0,0.0,2.0
@@ -77253,6 +77251,8 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-20,22600401,Tari Eason,Rockets,Raptors,0,F,28.3,13.0,3.0,2.0,3.0,6.0,2.0,2.0,3.0,10.0,0.0,0.0
 2026-12-23,22600430,Tari Eason,Rockets,76ers,0,F,28.3,12.0,7.0,1.0,3.0,5.0,2.0,1.0,1.0,8.0,2.0,0.0
 2026-12-27,22600446,Tari Eason,Rockets,Thunder,1,F,25.3,11.0,7.0,1.0,0.0,0.0,3.0,0.0,2.0,5.0,3.0,2.0
+2027-01-01,22600490,Tari Eason,Rockets,Mavericks,1,F,27.1,15.0,6.0,2.0,3.0,6.0,0.0,0.0,1.0,9.0,3.0,0.0
+2027-01-01,22600490,Tarik Biberovic,Mavericks,Rockets,0,F,3.1,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
 2026-10-20,22600003,Tarris Reed Jr.,Spurs,Thunder,1,C,1.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-10-24,22600109,Tarris Reed Jr.,Spurs,Mavericks,0,C,6.6,2.0,3.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,2.0
 2026-10-27,22600130,Tarris Reed Jr.,Spurs,Kings,1,C,4.6,4.0,5.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,0.0,2.0
@@ -77276,7 +77276,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600427,Tarris Reed Jr.,Spurs,Nets,0,C,10.5,3.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,1.0
 2026-12-27,22600453,Tarris Reed Jr.,Spurs,Hawks,1,C,17.4,7.0,9.0,2.0,0.0,0.0,0.0,1.0,0.0,5.0,1.0,4.0
 2026-12-31,22600477,Tarris Reed Jr.,Spurs,Hornets,0,C,2.2,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300446,Taurean Prince,Lakers,Pelicans,0,F,34.0,15.0,1.0,4.0,4.0,7.0,2.0,2.0,2.0,9.0,1.0,0.0
+2027-01-01,22600486,Tarris Reed Jr.,Spurs,Wizards,0,C,7.0,2.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,2.0
 2024-01-03,22300475,Taurean Prince,Lakers,Heat,1,F,28.0,0.0,5.0,2.0,0.0,5.0,0.0,0.0,1.0,6.0,0.0,0.0
 2024-01-05,22300491,Taurean Prince,Lakers,Grizzlies,1,F,34.0,10.0,2.0,2.0,3.0,7.0,2.0,1.0,1.0,9.0,2.0,1.0
 2024-01-07,22300505,Taurean Prince,Lakers,Clippers,1,F,30.0,13.0,1.0,2.0,3.0,6.0,1.0,0.0,0.0,8.0,2.0,0.0
@@ -78927,6 +78927,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600453,Tobias Harris,Spurs,Hawks,1,F,27.8,11.0,7.0,3.0,2.0,6.0,1.0,1.0,2.0,9.0,4.0,0.0
 2026-12-29,22600466,Tobias Harris,Spurs,Grizzlies,0,F,25.3,12.0,7.0,1.0,2.0,4.0,0.0,0.0,0.0,9.0,2.0,2.0
 2026-12-31,22600477,Tobias Harris,Spurs,Hornets,0,F,21.2,13.0,4.0,0.0,1.0,1.0,0.0,0.0,0.0,6.0,0.0,1.0
+2027-01-01,22600486,Tobias Harris,Spurs,Wizards,0,F,17.6,18.0,2.0,2.0,2.0,5.0,1.0,0.0,1.0,12.0,2.0,1.0
 2026-04-03,22501125,Toby Okani,Grizzlies,Raptors,1,F,28.2,7.0,7.0,0.0,1.0,3.0,1.0,1.0,0.0,8.0,0.0,3.0
 2026-04-05,22501135,Toby Okani,Grizzlies,Bucks,0,F,41.1,9.0,3.0,0.0,1.0,4.0,1.0,0.0,1.0,12.0,2.0,2.0
 2026-04-06,22501145,Toby Okani,Grizzlies,Cavaliers,1,F,31.5,3.0,2.0,1.0,1.0,5.0,0.0,0.0,1.0,8.0,2.0,1.0
@@ -78972,6 +78973,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600423,Tolu Smith,Pistons,Hawks,0,F,11.1,2.0,3.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
 2026-12-26,22600443,Tolu Smith,Pistons,Bulls,0,F,24.0,8.0,9.0,0.0,0.0,0.0,0.0,0.0,1.0,4.0,6.0,1.0
 2026-12-30,22600471,Tolu Smith,Pistons,Pelicans,1,F,9.8,1.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0
+2027-01-01,22600487,Tolu Smith,Pistons,Magic,1,F,23.3,5.0,8.0,0.0,0.0,0.0,1.0,0.0,0.0,5.0,2.0,3.0
 2025-03-02,22400868,Tony Bradley,Pacers,Bulls,1,F-C,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2025-03-04,22400882,Tony Bradley,Pacers,Rockets,1,F-C,0.6,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2025-03-10,22400933,Tony Bradley,Pacers,Bulls,0,F-C,7.3,6.0,2.0,1.0,0.0,0.0,0.0,1.0,0.0,3.0,2.0,2.0
@@ -79396,7 +79398,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600438,Toumani Camara,Trail Blazers,Wizards,0,F,34.8,16.0,7.0,2.0,2.0,9.0,2.0,0.0,1.0,17.0,1.0,1.0
 2026-12-27,22600452,Toumani Camara,Trail Blazers,Pistons,0,F,36.8,24.0,11.0,3.0,6.0,14.0,0.0,0.0,2.0,20.0,2.0,4.0
 2026-12-29,22600468,Toumani Camara,Trail Blazers,Nets,1,F,36.5,8.0,4.0,4.0,2.0,6.0,2.0,0.0,2.0,9.0,0.0,1.0
-2023-12-31,22300445,Trae Young,Hawks,Wizards,0,G,39.0,40.0,3.0,13.0,4.0,8.0,3.0,0.0,5.0,19.0,19.0,0.0
 2024-01-03,22300467,Trae Young,Hawks,Thunder,1,G,33.0,24.0,4.0,11.0,2.0,9.0,2.0,0.0,6.0,13.0,11.0,0.0
 2024-01-05,22300480,Trae Young,Hawks,Pacers,0,G,28.0,13.0,2.0,6.0,1.0,11.0,2.0,0.0,3.0,18.0,5.0,0.0
 2024-01-07,22300499,Trae Young,Hawks,Magic,0,G,42.0,31.0,4.0,9.0,2.0,9.0,1.0,1.0,5.0,23.0,10.0,0.0
@@ -79549,6 +79550,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600438,Trae Young,Wizards,Trail Blazers,1,G,34.0,13.0,5.0,10.0,1.0,2.0,4.0,0.0,4.0,8.0,6.0,0.0
 2026-12-27,22600447,Trae Young,Wizards,Cavaliers,0,G,34.2,24.0,5.0,13.0,5.0,11.0,1.0,0.0,3.0,21.0,1.0,1.0
 2026-12-30,22600472,Trae Young,Wizards,Raptors,0,G,32.5,17.0,1.0,9.0,2.0,8.0,1.0,0.0,3.0,11.0,8.0,0.0
+2027-01-01,22600486,Trae Young,Wizards,Spurs,1,G,32.8,14.0,3.0,8.0,1.0,9.0,2.0,0.0,4.0,15.0,3.0,0.0
 2024-01-02,22300463,Trayce Jackson-Davis,Warriors,Magic,1,F,23.0,10.0,4.0,2.0,0.0,0.0,1.0,2.0,3.0,4.0,6.0,2.0
 2024-01-04,22300478,Trayce Jackson-Davis,Warriors,Nuggets,1,F,20.0,4.0,2.0,2.0,0.0,0.0,0.0,0.0,2.0,4.0,0.0,2.0
 2024-01-05,22300490,Trayce Jackson-Davis,Warriors,Pistons,1,F,22.0,11.0,9.0,0.0,0.0,0.0,0.0,1.0,2.0,5.0,1.0,2.0
@@ -79832,7 +79834,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-26,22600438,Tre Johnson,Wizards,Trail Blazers,1,G,23.1,13.0,2.0,2.0,3.0,7.0,0.0,0.0,1.0,11.0,0.0,1.0
 2026-12-27,22600447,Tre Johnson,Wizards,Cavaliers,0,G,17.8,7.0,2.0,1.0,1.0,4.0,0.0,0.0,1.0,8.0,2.0,0.0
 2026-12-30,22600472,Tre Johnson,Wizards,Raptors,0,G,28.0,12.0,3.0,5.0,2.0,7.0,2.0,0.0,2.0,12.0,2.0,1.0
-2023-12-31,22300448,Tre Jones,Spurs,Celtics,1,G,22.0,8.0,4.0,2.0,0.0,5.0,0.0,0.0,1.0,10.0,0.0,1.0
+2027-01-01,22600486,Tre Johnson,Wizards,Spurs,1,G,28.5,21.0,2.0,2.0,4.0,5.0,0.0,0.0,1.0,13.0,1.0,0.0
 2024-01-02,22300460,Tre Jones,Spurs,Grizzlies,0,G,25.0,2.0,4.0,4.0,0.0,3.0,1.0,0.0,0.0,6.0,0.0,0.0
 2024-01-04,22300477,Tre Jones,Spurs,Bucks,1,G,35.0,18.0,5.0,6.0,0.0,2.0,1.0,0.0,3.0,13.0,4.0,2.0
 2024-01-07,22300497,Tre Jones,Spurs,Cavaliers,0,G,34.0,18.0,2.0,4.0,2.0,2.0,2.0,0.0,2.0,8.0,2.0,0.0
@@ -80137,7 +80139,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-20,22600400,Tre Mann,Wizards,Nets,0,G,2.5,3.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0
 2026-12-27,22600447,Tre Mann,Wizards,Cavaliers,0,G,8.9,3.0,1.0,1.0,1.0,3.0,0.0,0.0,1.0,3.0,0.0,0.0
 2026-12-30,22600472,Tre Mann,Wizards,Raptors,0,G,21.7,6.0,5.0,2.0,1.0,3.0,1.0,0.0,1.0,7.0,2.0,1.0
-2023-12-31,22300447,Trendon Watford,Nets,Thunder,0,G-F,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+2027-01-01,22600486,Tre Mann,Wizards,Spurs,1,G,22.0,0.0,1.0,3.0,0.0,3.0,0.0,0.0,0.0,6.0,0.0,0.0
 2024-01-02,22300461,Trendon Watford,Nets,Pelicans,0,G-F,6.0,4.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,4.0,1.0,1.0
 2024-01-03,22300469,Trendon Watford,Nets,Rockets,0,G-F,20.0,11.0,7.0,1.0,2.0,2.0,2.0,0.0,0.0,6.0,4.0,4.0
 2024-01-11,22300527,Trendon Watford,Nets,Cavaliers,0,G-F,12.0,8.0,4.0,1.0,0.0,1.0,1.0,0.0,0.0,5.0,0.0,2.0
@@ -80530,7 +80532,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-02-27,22500860,Trey Jemison III,Knicks,Bucks,0,C,4.1,0.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0
 2026-04-10,22501176,Trey Jemison III,Knicks,Raptors,1,C,2.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2026-04-12,22501190,Trey Jemison III,Knicks,Hornets,1,C,17.6,4.0,2.0,2.0,0.0,0.0,0.0,0.0,3.0,3.0,0.0,0.0
-2023-12-31,22300449,Trey Lyles,Kings,Grizzlies,0,F,18.0,12.0,3.0,0.0,3.0,3.0,1.0,0.0,1.0,4.0,1.0,0.0
 2024-01-02,22300464,Trey Lyles,Kings,Hornets,1,F,16.0,9.0,3.0,1.0,3.0,5.0,0.0,0.0,0.0,6.0,0.0,0.0
 2024-01-03,22300476,Trey Lyles,Kings,Magic,1,F,22.0,10.0,3.0,0.0,2.0,3.0,0.0,1.0,0.0,6.0,0.0,3.0
 2024-01-05,22300492,Trey Lyles,Kings,Raptors,1,F,15.0,12.0,3.0,1.0,4.0,5.0,0.0,0.0,0.0,6.0,0.0,0.0
@@ -81246,6 +81247,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Tristan da Silva,Magic,Bucks,1,F,28.3,16.0,3.0,2.0,2.0,7.0,1.0,0.0,2.0,13.0,0.0,3.0
 2026-12-29,22600463,Tristan da Silva,Magic,Hornets,0,F,34.7,10.0,8.0,1.0,2.0,10.0,0.0,1.0,1.0,17.0,0.0,5.0
 2026-12-31,22600480,Tristan da Silva,Magic,Pacers,0,F,27.0,11.0,2.0,1.0,3.0,7.0,0.0,0.0,2.0,8.0,0.0,1.0
+2027-01-01,22600487,Tristan da Silva,Magic,Pistons,0,F,34.3,7.0,3.0,2.0,1.0,5.0,1.0,1.0,1.0,8.0,0.0,1.0
 2024-11-18,22400247,Tristen Newton,Pacers,Raptors,0,G,0.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 2024-11-22,22400029,Tristen Newton,Pacers,Bucks,0,G,1.3,3.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,1.0,0.0
 2024-11-29,22400045,Tristen Newton,Pacers,Pistons,1,G,3.1,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,2.0,0.0,0.0
@@ -81642,6 +81644,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Tyler Herro,Bucks,Magic,0,G,30.3,13.0,7.0,4.0,3.0,7.0,0.0,0.0,3.0,17.0,0.0,1.0
 2026-12-29,22600467,Tyler Herro,Bucks,Thunder,0,G,36.2,21.0,7.0,4.0,5.0,9.0,0.0,0.0,2.0,15.0,0.0,0.0
 2026-12-31,22600478,Tyler Herro,Bucks,Hawks,0,G,34.1,13.0,3.0,6.0,0.0,7.0,1.0,0.0,2.0,16.0,5.0,0.0
+2027-01-01,22600489,Tyler Herro,Bucks,76ers,1,G,37.0,35.0,4.0,1.0,6.0,9.0,0.0,0.0,3.0,19.0,4.0,0.0
 2024-10-22,22400061,Tyler Kolek,Knicks,Celtics,0,G,5.2,3.0,0.0,0.0,1.0,1.0,0.0,0.0,2.0,2.0,0.0,0.0
 2024-10-25,22400081,Tyler Kolek,Knicks,Pacers,1,G,3.4,4.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,4.0,0.0
 2024-11-01,22400134,Tyler Kolek,Knicks,Pistons,0,G,5.1,4.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,3.0,0.0,0.0
@@ -82306,6 +82309,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Tyrese Maxey,76ers,Clippers,0,G,38.6,39.0,5.0,8.0,7.0,14.0,3.0,1.0,2.0,24.0,2.0,0.0
 2026-12-29,22600469,Tyrese Maxey,76ers,Kings,0,G,23.1,18.0,2.0,9.0,3.0,7.0,2.0,1.0,1.0,11.0,3.0,0.0
 2026-12-30,22600474,Tyrese Maxey,76ers,Suns,0,G,38.4,34.0,5.0,8.0,1.0,8.0,2.0,1.0,3.0,23.0,11.0,0.0
+2027-01-01,22600489,Tyrese Maxey,76ers,Bucks,0,G,34.7,28.0,4.0,5.0,3.0,9.0,2.0,1.0,0.0,14.0,9.0,0.0
 2025-10-22,22500003,Tyrese Proctor,Cavaliers,Knicks,0,G,16.1,5.0,1.0,2.0,1.0,3.0,0.0,0.0,0.0,5.0,0.0,0.0
 2025-10-24,22500091,Tyrese Proctor,Cavaliers,Nets,0,G,11.6,0.0,1.0,0.0,0.0,3.0,1.0,0.0,2.0,4.0,0.0,0.0
 2025-10-27,22500007,Tyrese Proctor,Cavaliers,Pistons,0,G,10.1,3.0,2.0,1.0,1.0,3.0,1.0,0.0,2.0,5.0,0.0,0.0
@@ -82419,7 +82423,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-04-09,22501167,Tyson Etienne,Nets,Pacers,1,G,38.5,14.0,5.0,4.0,3.0,7.0,0.0,0.0,3.0,17.0,3.0,1.0
 2026-04-10,22501179,Tyson Etienne,Nets,Bucks,0,G,32.3,23.0,4.0,2.0,6.0,12.0,0.0,0.0,1.0,12.0,5.0,2.0
 2026-04-12,22501192,Tyson Etienne,Nets,Raptors,0,G,36.4,20.0,1.0,4.0,2.0,10.0,2.0,0.0,1.0,16.0,8.0,0.0
-2023-12-31,22300445,Tyus Jones,Wizards,Hawks,1,G,27.0,14.0,0.0,8.0,3.0,7.0,1.0,1.0,1.0,11.0,1.0,0.0
 2024-01-03,22300465,Tyus Jones,Wizards,Cavaliers,0,G,20.0,9.0,2.0,2.0,1.0,2.0,1.0,1.0,0.0,11.0,0.0,0.0
 2024-01-05,22300482,Tyus Jones,Wizards,Cavaliers,0,G,26.0,16.0,1.0,5.0,4.0,6.0,2.0,0.0,1.0,10.0,0.0,0.0
 2024-01-06,22300494,Tyus Jones,Wizards,Knicks,1,G,27.0,11.0,1.0,8.0,2.0,6.0,0.0,0.0,2.0,13.0,2.0,0.0
@@ -82628,7 +82631,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600435,Tyus Jones,Nuggets,Lakers,0,G,2.6,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0
 2026-12-27,22600454,Tyus Jones,Nuggets,Pacers,1,G,2.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-12-28,22600461,Tyus Jones,Nuggets,Timberwolves,1,G,2.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300450,Udoka Azubuike,Suns,Magic,1,F-C,7.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0
 2024-01-01,22300456,Udoka Azubuike,Suns,Trail Blazers,1,F-C,3.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,0.0
 2024-01-03,22300473,Udoka Azubuike,Suns,Clippers,1,F-C,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2024-01-11,22300531,Udoka Azubuike,Suns,Lakers,0,F-C,5.0,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
@@ -82770,7 +82772,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,VJ Edgecombe,76ers,Clippers,0,G,37.1,16.0,5.0,4.0,4.0,7.0,1.0,1.0,3.0,11.0,0.0,1.0
 2026-12-29,22600469,VJ Edgecombe,76ers,Kings,0,G,30.0,16.0,4.0,4.0,2.0,6.0,3.0,2.0,0.0,12.0,2.0,0.0
 2026-12-30,22600474,VJ Edgecombe,76ers,Suns,0,G,28.4,8.0,4.0,2.0,0.0,1.0,1.0,1.0,2.0,4.0,4.0,0.0
-2023-12-31,22300447,Vasilije Micic,Thunder,Nets,1,G,12.0,2.0,3.0,4.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0
 2024-01-02,22300462,Vasilije Micic,Thunder,Celtics,1,G,10.0,3.0,1.0,5.0,1.0,4.0,0.0,0.0,0.0,5.0,0.0,0.0
 2024-01-05,22300481,Vasilije Micic,Thunder,Nets,0,G,12.0,6.0,0.0,3.0,0.0,1.0,1.0,1.0,0.0,4.0,0.0,0.0
 2024-01-10,22300522,Vasilije Micic,Thunder,Heat,0,G,14.0,4.0,1.0,5.0,0.0,0.0,1.0,0.0,0.0,2.0,0.0,0.0
@@ -82859,7 +82860,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2025-03-26,22401058,Vasilije Micic,Suns,Celtics,1,G,3.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0
 2025-03-30,22401088,Vasilije Micic,Suns,Rockets,1,G,7.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
 2025-04-04,22401120,Vasilije Micic,Suns,Celtics,0,G,1.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-2023-12-31,22300448,Victor Wembanyama,Spurs,Celtics,1,F-C,23.0,21.0,7.0,3.0,3.0,8.0,0.0,1.0,3.0,16.0,2.0,2.0
 2024-01-02,22300460,Victor Wembanyama,Spurs,Grizzlies,0,F-C,26.0,20.0,7.0,1.0,2.0,5.0,0.0,4.0,1.0,16.0,4.0,0.0
 2024-01-04,22300477,Victor Wembanyama,Spurs,Bucks,1,F-C,26.0,27.0,9.0,1.0,2.0,8.0,1.0,5.0,5.0,18.0,6.0,3.0
 2024-01-07,22300497,Victor Wembanyama,Spurs,Cavaliers,0,F-C,24.0,24.0,10.0,3.0,2.0,5.0,1.0,5.0,3.0,13.0,11.0,0.0
@@ -83068,7 +83068,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-25,22600010,Victor Wembanyama,Spurs,Knicks,0,F-C,34.9,41.0,13.0,0.0,2.0,6.0,2.0,2.0,4.0,24.0,22.0,3.0
 2026-12-29,22600466,Victor Wembanyama,Spurs,Grizzlies,0,F-C,27.6,25.0,9.0,4.0,3.0,8.0,0.0,7.0,4.0,16.0,8.0,0.0
 2026-12-31,22600477,Victor Wembanyama,Spurs,Hornets,0,F-C,28.3,31.0,13.0,3.0,3.0,7.0,1.0,4.0,4.0,22.0,5.0,2.0
-2023-12-31,22300449,Vince Williams Jr.,Grizzlies,Kings,1,G,17.0,0.0,6.0,1.0,0.0,4.0,0.0,0.0,0.0,4.0,0.0,0.0
+2027-01-01,22600486,Victor Wembanyama,Spurs,Wizards,0,F-C,27.9,24.0,10.0,1.0,1.0,6.0,2.0,2.0,3.0,19.0,5.0,2.0
 2024-01-02,22300460,Vince Williams Jr.,Grizzlies,Spurs,1,G,21.0,8.0,5.0,2.0,2.0,5.0,0.0,0.0,2.0,6.0,0.0,1.0
 2024-01-07,22300503,Vince Williams Jr.,Grizzlies,Suns,0,G,36.0,19.0,9.0,1.0,3.0,4.0,0.0,2.0,0.0,11.0,4.0,4.0
 2024-01-09,22300515,Vince Williams Jr.,Grizzlies,Mavericks,0,G,29.0,6.0,6.0,6.0,2.0,5.0,3.0,0.0,3.0,8.0,0.0,2.0
@@ -83583,7 +83583,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600436,Walter Clayton Jr.,Mavericks,Kings,0,G,10.1,0.0,0.0,2.0,0.0,1.0,0.0,0.0,2.0,2.0,0.0,0.0
 2026-12-26,22600444,Walter Clayton Jr.,Mavericks,Suns,1,G,7.5,0.0,0.0,2.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0
 2026-12-29,22600465,Walter Clayton Jr.,Mavericks,Heat,1,G,9.0,1.0,1.0,0.0,0.0,1.0,1.0,0.0,1.0,1.0,2.0,0.0
-2023-12-31,22300450,Wendell Carter Jr.,Magic,Suns,0,F-C,23.0,17.0,5.0,2.0,3.0,3.0,0.0,0.0,3.0,7.0,2.0,1.0
+2027-01-01,22600490,Walter Clayton Jr.,Mavericks,Rockets,0,G,22.9,9.0,2.0,8.0,2.0,5.0,1.0,0.0,2.0,8.0,4.0,0.0
 2024-01-02,22300463,Wendell Carter Jr.,Magic,Warriors,0,F-C,19.0,6.0,2.0,1.0,0.0,1.0,1.0,1.0,0.0,5.0,4.0,0.0
 2024-01-03,22300476,Wendell Carter Jr.,Magic,Kings,0,F-C,21.0,9.0,7.0,3.0,3.0,3.0,0.0,0.0,1.0,7.0,0.0,1.0
 2024-01-15,22300557,Wendell Carter Jr.,Magic,Knicks,0,F-C,18.0,17.0,3.0,0.0,1.0,3.0,0.0,1.0,0.0,11.0,2.0,1.0
@@ -83828,6 +83828,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600450,Wendell Carter Jr.,Magic,Bucks,1,F-C,28.3,13.0,8.0,6.0,2.0,4.0,0.0,2.0,0.0,11.0,1.0,3.0
 2026-12-29,22600463,Wendell Carter Jr.,Magic,Hornets,0,F-C,28.4,6.0,6.0,1.0,0.0,3.0,0.0,0.0,0.0,5.0,4.0,3.0
 2026-12-31,22600480,Wendell Carter Jr.,Magic,Pacers,0,F-C,24.9,16.0,5.0,2.0,3.0,4.0,0.0,0.0,0.0,6.0,4.0,1.0
+2027-01-01,22600487,Wendell Carter Jr.,Magic,Pistons,0,F-C,35.0,20.0,6.0,3.0,4.0,6.0,0.0,2.0,1.0,12.0,2.0,2.0
 2024-01-05,22300485,Wendell Moore Jr.,Timberwolves,Rockets,0,G,2.0,0.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
 2024-01-12,22300538,Wendell Moore Jr.,Timberwolves,Trail Blazers,1,G,8.0,4.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,2.0,0.0,0.0
 2024-01-31,22300680,Wendell Moore Jr.,Timberwolves,Mavericks,1,G,5.0,2.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -84131,7 +84132,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2024-04-10,22301165,Xavier Moon,Clippers,Suns,1,G,15.0,6.0,3.0,4.0,0.0,1.0,0.0,0.0,0.0,5.0,0.0,1.0
 2024-04-12,22301184,Xavier Moon,Clippers,Jazz,1,G,16.0,2.0,3.0,4.0,0.0,2.0,0.0,1.0,1.0,4.0,0.0,2.0
 2024-04-14,22301199,Xavier Moon,Clippers,Rockets,1,G,46.0,14.0,6.0,6.0,2.0,9.0,2.0,1.0,0.0,22.0,0.0,2.0
-2023-12-31,22300449,Xavier Tillman,Grizzlies,Kings,1,F,8.0,2.0,2.0,0.0,0.0,2.0,0.0,0.0,0.0,4.0,0.0,1.0
 2024-01-03,22300470,Xavier Tillman,Grizzlies,Raptors,1,F,23.0,4.0,5.0,2.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,2.0
 2024-01-05,22300491,Xavier Tillman,Grizzlies,Lakers,0,F,11.0,1.0,5.0,1.0,0.0,0.0,2.0,0.0,1.0,1.0,2.0,1.0
 2024-01-07,22300503,Xavier Tillman,Grizzlies,Suns,0,F,3.0,0.0,3.0,0.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,3.0
@@ -84291,6 +84291,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600456,Yanic Konan Niederhauser,Clippers,76ers,1,C,13.2,9.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,4.0,2.0
 2026-12-29,22600464,Yanic Konan Niederhauser,Clippers,Pacers,0,C,16.6,6.0,7.0,0.0,0.0,1.0,1.0,2.0,1.0,4.0,2.0,2.0
 2026-12-31,22600479,Yanic Konan Niederhauser,Clippers,Cavaliers,0,C,19.9,21.0,9.0,1.0,1.0,1.0,0.0,1.0,2.0,11.0,4.0,3.0
+2027-01-01,22600488,Yanic Konan Niederhauser,Clippers,Raptors,0,C,18.1,9.0,7.0,0.0,0.0,0.0,0.0,1.0,2.0,6.0,5.0,3.0
 2026-10-21,22600005,Yaxel Lendeborg,Warriors,Lakers,0,F,28.7,12.0,3.0,2.0,1.0,4.0,1.0,0.0,0.0,11.0,3.0,2.0
 2026-10-23,22600101,Yaxel Lendeborg,Warriors,Grizzlies,1,F,37.5,18.0,13.0,6.0,1.0,3.0,3.0,0.0,6.0,11.0,12.0,7.0
 2026-10-24,22600111,Yaxel Lendeborg,Warriors,Suns,0,F,36.4,26.0,9.0,5.0,6.0,11.0,0.0,1.0,2.0,19.0,3.0,5.0
@@ -84719,6 +84720,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-23,22600436,Zaccharie Risacher,Mavericks,Kings,0,F,34.6,14.0,7.0,0.0,0.0,6.0,0.0,2.0,3.0,15.0,0.0,2.0
 2026-12-26,22600444,Zaccharie Risacher,Mavericks,Suns,1,F,19.9,3.0,2.0,1.0,1.0,2.0,0.0,0.0,0.0,5.0,0.0,1.0
 2026-12-29,22600465,Zaccharie Risacher,Mavericks,Heat,1,F,27.4,13.0,4.0,1.0,2.0,4.0,3.0,0.0,2.0,8.0,4.0,1.0
+2027-01-01,22600490,Zaccharie Risacher,Mavericks,Rockets,0,F,33.6,15.0,7.0,2.0,0.0,1.0,2.0,0.0,0.0,9.0,2.0,0.0
 2024-01-19,22300584,Zach Collins,Spurs,Hornets,0,F-C,25.0,16.0,4.0,4.0,1.0,3.0,1.0,0.0,4.0,10.0,6.0,2.0
 2024-01-20,22300594,Zach Collins,Spurs,Wizards,0,F-C,20.0,8.0,3.0,3.0,0.0,1.0,0.0,0.0,1.0,9.0,0.0,1.0
 2024-01-22,22300608,Zach Collins,Spurs,76ers,0,F-C,19.0,1.0,6.0,4.0,0.0,5.0,0.0,0.0,1.0,7.0,2.0,2.0
@@ -85279,7 +85281,7 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-10,22601223,Zeke Nnaji,Nuggets,Warriors,0,F-C,4.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0,0.0
 2026-12-12,22600347,Zeke Nnaji,Nuggets,Jazz,0,F-C,3.4,2.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0
 2026-12-26,22600445,Zeke Nnaji,Clippers,Grizzlies,1,F-C,6.6,2.0,3.0,0.0,0.0,1.0,0.0,1.0,0.0,3.0,0.0,1.0
-2023-12-31,22300449,Ziaire Williams,Grizzlies,Kings,1,F,4.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0.0
+2027-01-01,22600488,Zeke Nnaji,Clippers,Raptors,0,F-C,5.2,3.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,1.0,1.0
 2024-01-03,22300470,Ziaire Williams,Grizzlies,Raptors,1,F,18.0,18.0,6.0,0.0,4.0,7.0,1.0,0.0,0.0,12.0,0.0,2.0
 2024-01-05,22300491,Ziaire Williams,Grizzlies,Lakers,0,F,20.0,15.0,1.0,1.0,2.0,6.0,1.0,0.0,2.0,11.0,1.0,0.0
 2024-01-07,22300503,Ziaire Williams,Grizzlies,Suns,0,F,27.0,9.0,4.0,3.0,1.0,5.0,2.0,0.0,1.0,10.0,1.0,2.0
@@ -85450,7 +85452,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600457,Ziaire Williams,Lakers,Grizzlies,1,F,17.8,10.0,4.0,2.0,2.0,4.0,1.0,0.0,0.0,7.0,2.0,1.0
 2026-12-29,22600470,Ziaire Williams,Lakers,Rockets,1,F,16.3,2.0,1.0,0.0,0.0,3.0,0.0,1.0,0.0,3.0,2.0,0.0
 2026-12-31,22600483,Ziaire Williams,Lakers,Pelicans,0,F,11.5,0.0,3.0,0.0,0.0,2.0,0.0,0.0,1.0,2.0,0.0,0.0
-2023-12-31,22300446,Zion Williamson,Pelicans,Lakers,1,F,31.0,26.0,4.0,6.0,0.0,0.0,0.0,0.0,4.0,12.0,12.0,2.0
 2024-01-02,22300461,Zion Williamson,Pelicans,Nets,1,F,25.0,10.0,3.0,5.0,0.0,0.0,0.0,1.0,4.0,9.0,0.0,1.0
 2024-01-03,22300471,Zion Williamson,Pelicans,Timberwolves,0,F,28.0,27.0,4.0,6.0,0.0,0.0,1.0,1.0,2.0,15.0,6.0,1.0
 2024-01-05,22300486,Zion Williamson,Pelicans,Clippers,1,F,19.0,12.0,6.0,1.0,0.0,0.0,1.0,1.0,1.0,9.0,8.0,2.0
@@ -85672,7 +85673,6 @@ date,game_id,player,team,opponent,home,position,minutes,points,rebounds,assists,
 2026-12-27,22600455,Zyon Pullin,Timberwolves,Warriors,0,G,18.5,4.0,2.0,4.0,0.0,1.0,2.0,0.0,3.0,5.0,1.0,0.0
 2026-12-28,22600461,Zyon Pullin,Timberwolves,Nuggets,0,G,16.6,5.0,2.0,4.0,1.0,3.0,0.0,0.0,1.0,6.0,0.0,0.0
 2026-12-31,22600481,Zyon Pullin,Timberwolves,Nuggets,1,G,20.2,5.0,7.0,5.0,0.0,1.0,0.0,0.0,1.0,8.0,1.0,0.0
-2023-12-31,22300450,ga Bitadze,Magic,Suns,0,F-C,21.0,6.0,7.0,1.0,0.0,0.0,0.0,1.0,2.0,5.0,0.0,4.0
 2024-01-02,22300463,ga Bitadze,Magic,Warriors,0,F-C,26.0,13.0,7.0,1.0,1.0,1.0,1.0,1.0,0.0,6.0,0.0,3.0
 2024-01-03,22300476,ga Bitadze,Magic,Kings,0,F-C,28.0,6.0,6.0,2.0,0.0,1.0,1.0,3.0,1.0,5.0,2.0,1.0
 2024-01-07,22300499,ga Bitadze,Magic,Hawks,1,F-C,27.0,11.0,14.0,3.0,0.0,0.0,0.0,2.0,0.0,6.0,2.0,7.0
